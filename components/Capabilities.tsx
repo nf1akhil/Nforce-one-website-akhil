@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { motion, useReducedMotion } from "framer-motion";
-import { Sparkle } from "./icons";
+import { AccentMark } from "./icons";
 
 type Capability = {
   title: string;
@@ -80,7 +80,7 @@ export default function Capabilities() {
               >
                 {/* Node on the spine — points back toward the hand */}
                 <span className="relative z-10 mt-1 flex h-3.5 w-3.5 items-center justify-center">
-                  <Sparkle
+                  <AccentMark
                     className={`h-3.5 w-3.5 ${
                       cap.differentiator ? "text-accent" : "text-ink/45"
                     }`}

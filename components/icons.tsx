@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
-/** Four-point sparkle / star used across the hero as a signature mark. */
-export function Sparkle(props: SVGProps<SVGSVGElement>) {
+/** Diamond accent mark used across the hero and section bullets as a signature mark. */
+export function AccentMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -9,7 +9,7 @@ export function Sparkle(props: SVGProps<SVGSVGElement>) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M12 0.5c0.9 6.1 4.5 9.7 10.5 10.6v1.8C16.5 13.8 12.9 17.4 12 23.5c-0.9-6.1-4.5-9.7-10.5-10.6v-1.8C7.5 10.2 11.1 6.6 12 0.5Z" />
+      <path d="M12 2 22 12 12 22 2 12Z" />
     </svg>
   );
 }

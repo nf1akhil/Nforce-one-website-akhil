@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import HeroArtwork from "./HeroArtwork";
 import HeroDecor from "./HeroDecor";
-import { Sparkle } from "./icons";
+import { AccentMark } from "./icons";
 
 const RIGHT_LABELS = [
   ["Quality", "Engineering"],
@@ -31,7 +31,7 @@ export default function Hero() {
 
       {/* Left annotation */}
       <div className="absolute left-[3.5%] top-[64%] z-20 hidden items-start gap-2 xl:flex">
-        <Sparkle className="mt-0.5 h-2.5 w-2.5 shrink-0 text-ink/45" />
+        <AccentMark className="mt-0.5 h-2.5 w-2.5 shrink-0 text-ink/45" />
         <span className="text-[11px] font-bold uppercase leading-[1.5] tracking-[0.16em] text-ink/55">
           AI &amp;
           <br />
@@ -50,7 +50,7 @@ export default function Hero() {
           />
           {RIGHT_LABELS.map((label) => (
             <div key={label.join(" ")} className="contents">
-              <Sparkle className="relative z-10 h-3 w-3 text-ink/45" />
+              <AccentMark className="relative z-10 h-3 w-3 text-ink/45" />
               <span className="text-[11px] font-bold uppercase leading-[1.35] tracking-[0.16em] text-ink/55">
                 {label[0]}
                 <br />
@@ -69,12 +69,12 @@ export default function Hero() {
           className="flex items-center justify-center gap-3 sm:gap-4"
         >
           <span className="hidden h-px w-10 bg-ink/20 sm:block md:w-16" />
-          <Sparkle className="h-2.5 w-2.5 text-ink/40" />
+          <AccentMark className="h-2.5 w-2.5 text-ink/40" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500 sm:text-[12.5px] sm:tracking-[0.24em]">
             AI <span className="mx-0.5 text-ink/30">·</span> Quality Engineering{" "}
             <span className="mx-0.5 text-ink/30">·</span> Digital Transformation
           </span>
-          <Sparkle className="h-2.5 w-2.5 text-ink/40" />
+          <AccentMark className="h-2.5 w-2.5 text-ink/40" />
           <span className="hidden h-px w-10 bg-ink/20 sm:block md:w-16" />
         </motion.div>
 

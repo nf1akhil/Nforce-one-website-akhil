@@ -1,19 +1,41 @@
+"use client";
+
+import { useRef } from "react";
+import { useScroll } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Capabilities from "@/components/Capabilities";
 import SharedHand from "@/components/SharedHand";
+import AboutHero from "@/components/AboutHero";
+import AboutBody from "@/components/AboutBody";
 
 export default function Home() {
+  const aboutRef = useRef<HTMLElement>(null);
+
+  // Single scroll driver for the Capabilities → About handoff, shared by the
+  // robot's exit (SharedHand) and the About entrance (AboutHero) so they move
+  // in lockstep: progress 0 when About reaches the top of the viewport (after
+  // Capabilities is fully seen) → 1 across the pinned hold.
+  const { scrollYProgress } = useScroll({
+    target: aboutRef,
+    offset: ["start start", "end end"],
+  });
+
   return (
     <main className="relative min-h-screen w-full overflow-x-clip bg-paper">
       <Navbar />
-      {/* Hero + following sections share one robotic hand: it sits in a sticky
-          layer behind them (SharedHand) and rides down as the user scrolls. */}
+      {/* Hero + Capabilities share one robotic hand: it sits in a sticky layer
+          behind them (SharedHand) and rides down as the user scrolls. */}
       <div className="relative">
-        <SharedHand />
+        <SharedHand progress={scrollYProgress} />
         <Hero />
         <Capabilities />
       </div>
+      {/* About → How we work — as it pins, the robot slides out to the left and
+          the human hand points at three thumbnails, which then zoom open into
+          full-size cards, all in one continuous pinned scene. */}
+      <AboutHero sectionRef={aboutRef} progress={scrollYProgress} />
+      <AboutBody />
     </main>
   );
 }

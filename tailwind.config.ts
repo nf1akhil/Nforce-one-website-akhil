@@ -9,6 +9,7 @@ const config: Config = {
     extend: {
       colors: {
         ink: "#080808",
+        graphite: "#333333",
         paper: "#F5F5F5",
         accent: {
           DEFAULT: "#D90000",

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Sparkle } from "./icons";
+import { AccentMark } from "./icons";
 
 type Star = {
   top: string;
@@ -91,7 +91,7 @@ export default function HeroDecor() {
                 }
           }
         >
-          <Sparkle style={{ width: s.size, height: s.size }} />
+          <AccentMark style={{ width: s.size, height: s.size }} />
         </motion.span>
       ))}
     </div>
