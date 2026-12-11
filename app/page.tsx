@@ -7,7 +7,7 @@ import Hero from "@/components/Hero";
 import Capabilities from "@/components/Capabilities";
 import SharedHand from "@/components/SharedHand";
 import AboutHero from "@/components/AboutHero";
-import AboutBody from "@/components/AboutBody";
+import InnovationProducts from "@/components/InnovationProducts";
 
 export default function Home() {
   const aboutRef = useRef<HTMLElement>(null);
@@ -35,7 +35,9 @@ export default function Home() {
           the human hand points at three thumbnails, which then zoom open into
           full-size cards, all in one continuous pinned scene. */}
       <AboutHero sectionRef={aboutRef} progress={scrollYProgress} />
-      <AboutBody />
+      {/* Innovation & products — the own-built products and accelerators, shown
+          with honest "pending" media until each product's UI is confirmed. */}
+      <InnovationProducts />
     </main>
   );
 }
