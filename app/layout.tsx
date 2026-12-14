@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -47,6 +48,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={manrope.variable}>
       <body className="bg-paper font-sans text-ink antialiased">
+        <SmoothScroll />
         <div
           hidden
           aria-hidden="true"

@@ -20,6 +20,24 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Lenis smooth scroll — required styles (see components/SmoothScroll.tsx) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 /* Keyboard focus — visible, on-brand, never removed */
 :focus-visible {
   outline: 2px solid var(--accent);
