@@ -8,6 +8,13 @@ import Capabilities from "@/components/Capabilities";
 import SharedHand from "@/components/SharedHand";
 import AboutHero from "@/components/AboutHero";
 import InnovationProducts from "@/components/InnovationProducts";
+import WhyNForceOne from "@/components/WhyNForceOne";
+import TelecomHighlight from "@/components/TelecomHighlight";
+import CaseStudies from "@/components/CaseStudies";
+import DeliveryModel from "@/components/DeliveryModel";
+import Testimonials from "@/components/Testimonials";
+import ContactCTA from "@/components/ContactCTA";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   const aboutRef = useRef<HTMLElement>(null);
@@ -38,6 +45,18 @@ export default function Home() {
       {/* Innovation & products — the own-built products and accelerators, shown
           with honest "pending" media until each product's UI is confirmed. */}
       <InnovationProducts />
+      {/* Appended homepage sections from the redesign brief (home page outline).
+          Case studies & testimonials ship as honest "pending" scaffolds until
+          approved client content is supplied. */}
+      <WhyNForceOne />
+      <TelecomHighlight />
+      <CaseStudies />
+      <DeliveryModel />
+      <Testimonials />
+      <ContactCTA
+        secondary={{ label: "Explore Our Capabilities", href: "/capabilities" }}
+      />
+      <Footer />
     </main>
   );
 }

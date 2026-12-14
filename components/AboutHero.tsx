@@ -25,7 +25,7 @@ export const CULTURE = [
 /** The 4th image: the office photo revealed in the same row, then handed off. */
 const OFFICE = {
   src: "/images/team/nforceone-team-office.jpg",
-  caption: "NForce One — at the office",
+  caption: "NForce One at the office",
 } as const;
 
 /** All four scenes as one filmstrip: three culture scenes + the office. */
@@ -43,7 +43,7 @@ const STATS = [
 const EVOLUTION = {
   label: "Our evolution",
   heading: ["Built on quality. ", "Grown into AI."] as const,
-  body: "We started where reliability is non-negotiable — quality and testing at enterprise scale — and grew into the AI and digital engineering work that depends on exactly that discipline.",
+  body: "We started where reliability is non-negotiable, quality and testing at enterprise scale, and grew into the AI and digital engineering work that depends on exactly that discipline.",
 } as const;
 
 /**
@@ -183,7 +183,7 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
               <figure key={c.src} className={CARD_SHELL}>
                 <Image
                   src={c.src}
-                  alt={`NForce One — ${c.caption}`}
+                  alt={`NForce One: ${c.caption}`}
                   fill
                   sizes="(max-width: 640px) 90vw, 33vw"
                   className="object-cover"
@@ -200,7 +200,7 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
             <figure className={CARD_SHELL}>
               <Image
                 src={OFFICE.src}
-                alt={`NForce One — ${OFFICE.caption}`}
+                alt={OFFICE.caption}
                 fill
                 sizes="(max-width: 1024px) 90vw, 34vw"
                 className="object-cover"
@@ -210,11 +210,10 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
                 {OFFICE.caption}
               </figcaption>
             </figure>
-            <div className="flex items-center gap-[clamp(1.5rem,3vw,3.5rem)]">
-              <div className="min-w-0 flex-1">
-                <EvolutionCopy />
-              </div>
-              <ProductOrbit className="hidden w-[clamp(300px,24vw,430px)] shrink-0 xl:block" />
+            <div className="relative min-w-0">
+              <EvolutionCopy />
+              {/* Products orbit — left half of the ring, anchored to the right edge. */}
+              <ProductOrbit className="pointer-events-none absolute right-0 top-1/2 hidden h-[clamp(420px,52vw,640px)] -translate-y-1/2 xl:block" />
             </div>
           </div>
 
@@ -339,7 +338,7 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
                   >
                     <Image
                       src={c.src}
-                      alt={`NForce One — ${c.caption}`}
+                      alt={`NForce One: ${c.caption}`}
                       fill
                       sizes="33vw"
                       className="object-cover"
@@ -363,23 +362,25 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
           style={{ opacity: contentOpacity, x: contentX }}
           className="absolute inset-0 z-[22] flex items-center"
         >
-          <div className="mx-auto grid w-full max-w-shell grid-cols-[42%_1fr] gap-[4%] px-5 lg:px-10">
-            <div aria-hidden="true" />
-            <div className="flex items-center gap-[clamp(1.5rem,3vw,3.5rem)]">
-              <div className="min-w-0 flex-1">
-                <EvolutionCopy />
-              </div>
-              <ProductOrbit className="hidden w-[clamp(300px,24vw,430px)] shrink-0 xl:block" />
+          <div className="w-full px-5 lg:px-10">
+            {/* Copy is pushed clear of the settled office photo on its left (≈40vw
+                wide) and sits left of the orbit on the right. Offset is viewport-
+                relative so it tracks the photo at every width — no overlap. */}
+            <div className="ml-[46vw]">
+              <EvolutionCopy />
             </div>
           </div>
+          {/* Products orbit — the left half of the ring, bleeding off the screen's
+              right edge; names scroll up the visible arc as the ring turns. */}
+          <ProductOrbit className="pointer-events-none absolute right-0 top-1/2 hidden h-[clamp(560px,86vh,920px)] -translate-y-1/2 xl:block" />
         </motion.div>
 
         <span className="sr-only">
-          How we work at NForce One — from a Quality Engineering foundation to AI
+          How we work at NForce One, from a Quality Engineering foundation to AI
           and Digital Engineering. As the robotic hand slides away, a human hand
-          reaches in and points to three scenes of the team at work — engineers
+          reaches in and points to three scenes of the team at work: engineers
           collaborating, the support and operations desk, and engineering
-          workstations — which open to full size. The row then slides to reveal
+          workstations, which open to full size. The row then slides to reveal
           the NForce One office as a fourth image before it settles to the left
           beside how the company evolved: built on quality, grown into AI.
         </span>

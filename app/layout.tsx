@@ -10,9 +10,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "NForce One — One Engineering Team, Multiple Solutions",
+  title: "NForce One | One Engineering Team, Multiple Solutions",
   description:
-    "We build, test and modernize AI-powered applications, digital platforms and enterprise systems — with Quality Engineering at the core.",
+    "We build, test and modernize AI-powered applications, digital platforms and enterprise systems, with Quality Engineering at the core.",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },

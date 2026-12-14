@@ -91,7 +91,7 @@ export default function InnovationProducts() {
             </Reveal>
             <Reveal delay={0.08}>
               <p className="mt-6 max-w-[54ch] text-[clamp(1rem,1.2vw,1.18rem)] font-medium leading-[1.6] text-ink/70">
-                Actual products — not generic innovation statements. Screenshots
+                Actual products, not generic innovation statements. Screenshots
                 and demos follow once each product&rsquo;s UI is confirmed.
               </p>
             </Reveal>

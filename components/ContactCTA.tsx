@@ -28,7 +28,7 @@ export default function ContactCTA({ secondary }: ContactCTAProps) {
         </h2>
         <p className="mt-6 max-w-[58ch] text-[clamp(1.05rem,1.3vw,1.25rem)] font-medium leading-[1.6] text-ink/65">
           Building a new product, modernizing a platform, improving software
-          quality or taking AI into production — tell us what you&rsquo;re trying
+          quality or taking AI into production, tell us what you&rsquo;re trying
           to solve.
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

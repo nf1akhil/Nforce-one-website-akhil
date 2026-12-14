@@ -5,7 +5,7 @@ import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Capabilities — NForce One",
+  title: "Capabilities | NForce One",
   description:
     "Four capabilities that build, test and modernize enterprise technology: AI & Agentic Solutions, Quality Engineering & AI Assurance, Digital Engineering, and Data, Cloud & Enterprise Platforms.",
 };

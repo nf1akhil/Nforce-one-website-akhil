@@ -37,7 +37,7 @@ const CAPABILITIES: Capability[] = [
     id: "quality-engineering-ai-assurance",
     title: "Quality Engineering & AI Assurance",
     value: "Quality Engineering for software and AI you can trust.",
-    body: "We improve software quality, reliability and release confidence through comprehensive testing, automation and AI assurance — for traditional software and emerging AI systems alike.",
+    body: "We improve software quality, reliability and release confidence through comprehensive testing, automation and AI assurance, for traditional software and emerging AI systems alike.",
     differentiator: true,
     groups: [
       {
@@ -70,7 +70,7 @@ const CAPABILITIES: Capability[] = [
     id: "digital-engineering",
     title: "Digital Engineering",
     value: "Build, modernize and integrate enterprise software.",
-    body: "From concept to development, integration and ongoing improvement — we engineer the applications and platforms enterprises run on.",
+    body: "From concept to development, integration and ongoing improvement, we engineer the applications and platforms enterprises run on.",
     groups: [
       {
         skills: [
@@ -146,7 +146,7 @@ export default function CapabilitiesView() {
           className="mt-6 max-w-[62ch] text-[clamp(1.05rem,1.35vw,1.25rem)] font-medium leading-[1.6] text-ink/65"
         >
           Consolidated from dozens of service pages into four that work as one.
-          Each explains the business value — not just a list of technologies.
+          Each explains the business value, not just a list of technologies.
         </motion.p>
       </div>
 

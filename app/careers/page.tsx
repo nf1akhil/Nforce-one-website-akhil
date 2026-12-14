@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ComingSoon from "@/components/ComingSoon";
 
 export const metadata: Metadata = {
-  title: "Careers — NForce One",
-  description: "Careers at NForce One — open roles and life on the team. Page coming soon.",
+  title: "Careers | NForce One",
+  description: "Careers at NForce One: open roles and life on the team. Page coming soon.",
 };
 
 export default function CareersPage() {

@@ -61,7 +61,7 @@ export default function Footer() {
             />
             <p className="mt-5 text-[14px] font-medium leading-[1.6] text-paper/60">
               We build, test and modernize AI-powered applications, digital
-              platforms and enterprise systems — with Quality Engineering at the
+              platforms and enterprise systems, with Quality Engineering at the
               core.
             </p>
           </div>

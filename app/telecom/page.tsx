@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ComingSoon from "@/components/ComingSoon";
 
 export const metadata: Metadata = {
-  title: "Telecom — NForce One",
+  title: "Telecom | NForce One",
   description: "NForce One telecom engineering and OSS/BSS capabilities. Page coming soon.",
 };
 

@@ -31,7 +31,7 @@ export default function Navbar() {
         <Link
           href="/"
           className="flex items-center pl-2 transition-transform duration-200 hover:-translate-y-0.5 lg:pl-4"
-          aria-label="NForce One — Let's Do IT!, home"
+          aria-label="NForce One, Let's Do IT!, home"
         >
           <Image
             src="/images/NForce-logo-transparent.png"
