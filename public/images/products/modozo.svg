@@ -1,0 +1,44 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fashion garment moving through a design-to-delivery pipeline">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+
+  <!-- garment (t-shirt) -->
+  <path d="M152 128 L116 150 L124 180 L146 172 L146 300 L204 300 L204 172 L226 180 L234 150 L198 128 C190 144 160 144 152 128 Z"
+        fill="#080808" fill-opacity="0.05" stroke="#080808" stroke-opacity="0.8" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="168" y="150" width="14" height="20" rx="3" fill="#D90000"/>
+
+  <!-- pipeline connector -->
+  <line x1="290" y1="168" x2="545" y2="168" stroke="#080808" stroke-opacity="0.2" stroke-width="2"/>
+
+  <!-- stage nodes -->
+  <circle cx="290" cy="168" r="20" fill="#080808" fill-opacity="0.06" stroke="#080808" stroke-opacity="0.16"/>
+  <line x1="283" y1="175" x2="297" y2="161" stroke="#080808" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="375" cy="168" r="20" fill="#080808" fill-opacity="0.06" stroke="#080808" stroke-opacity="0.16"/>
+  <rect x="368" y="161" width="14" height="14" rx="2" stroke="#080808" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="460" cy="168" r="20" fill="#D90000"/>
+  <path d="M452 168 L458 174 L469 161" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="545" cy="168" r="20" fill="#080808" fill-opacity="0.06" stroke="#080808" stroke-opacity="0.16"/>
+  <rect x="537" y="161" width="16" height="14" rx="2" fill="#080808" fill-opacity="0.35"/>
+
+  <!-- stage labels -->
+  <rect x="268" y="202" width="44" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+  <rect x="353" y="202" width="44" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+  <rect x="438" y="202" width="44" height="8" rx="4" fill="#D90000" fill-opacity="0.4"/>
+  <rect x="523" y="202" width="44" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+
+  <!-- delivery list -->
+  <rect x="268" y="248" width="292" height="36" rx="9" fill="#080808" fill-opacity="0.04" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="288" cy="266" r="6" fill="#D90000"/>
+  <rect x="306" y="261" width="150" height="9" rx="4.5" fill="#080808" fill-opacity="0.12"/>
+  <rect x="488" y="261" width="56" height="9" rx="4.5" fill="#080808" fill-opacity="0.07"/>
+
+  <rect x="268" y="292" width="292" height="36" rx="9" fill="#080808" fill-opacity="0.04" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="288" cy="310" r="6" fill="#080808" fill-opacity="0.25"/>
+  <rect x="306" y="305" width="120" height="9" rx="4.5" fill="#080808" fill-opacity="0.12"/>
+  <rect x="488" y="305" width="56" height="9" rx="4.5" fill="#080808" fill-opacity="0.07"/>
+</svg>
