@@ -3,6 +3,8 @@
 /out
 /build
 /.worktrees
+/shots
+/.taste-skill
 .DS_Store
 *.pem
 npm-debug.log*

@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/components/ComingSoon";
+import Navbar from "@/components/Navbar";
+import TelecomView from "@/components/TelecomView";
+import ContactCTA from "@/components/ContactCTA";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Telecom | NForce One",
-  description: "NForce One telecom engineering and OSS/BSS capabilities. Page coming soon.",
+  description:
+    "Engineering the systems telecom companies depend on. Deep domain experience across OSS/BSS, telecom Quality Engineering, AI & customer experience, network and field operations, and telecom data and analytics.",
 };
 
 export default function TelecomPage() {
   return (
-    <ComingSoon
-      title="Telecom"
-      blurb="Our telecom engineering and OSS/BSS capabilities page is on its way. In the meantime, explore what we build, test and modernize."
-    />
+    <main className="relative min-h-screen w-full overflow-x-clip bg-paper">
+      <Navbar />
+      <TelecomView />
+      <ContactCTA
+        secondary={{ label: "Explore Our Capabilities", href: "/capabilities" }}
+      />
+      <Footer />
+    </main>
   );
 }

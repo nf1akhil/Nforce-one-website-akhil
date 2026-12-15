@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/components/ComingSoon";
+import Navbar from "@/components/Navbar";
+import CareersView from "@/components/CareersView";
+import ContactCTA from "@/components/ContactCTA";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Careers | NForce One",
-  description: "Careers at NForce One: open roles and life on the team. Page coming soon.",
+  description:
+    "Build things that have to work. Engineering careers at NForce One across AI, Quality Engineering and Digital Engineering, with teams in the US and India.",
 };
 
 export default function CareersPage() {
   return (
-    <ComingSoon
-      title="Careers"
-      blurb="Open roles and life at NForce One are on their way. In the meantime, explore the engineering work our teams do."
-    />
+    <main className="relative min-h-screen w-full overflow-x-clip bg-paper">
+      <Navbar />
+      <CareersView />
+      <ContactCTA secondary={{ label: "See Open Roles", href: "/careers#open-roles" }} />
+      <Footer />
+    </main>
   );
 }
