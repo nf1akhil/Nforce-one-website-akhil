@@ -89,7 +89,7 @@ export default function CareersView() {
             transition={{ duration: 0.85, ease: EASE, delay: 0.16 }}
             className="mt-6 max-w-[60ch] text-[clamp(1.05rem,1.35vw,1.25rem)] font-medium leading-[1.6] text-ink/65"
           >
-            We engineer software enterprises can't afford to get wrong — telecom,
+            We engineer software enterprises can&apos;t afford to get wrong — telecom,
             payments, AI in production. If you want your work to matter and your
             standards to be the default, build it here.
           </motion.p>

@@ -4,8 +4,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ShieldCheck,
   Compass,
-  LayoutDashboard,
+  Trophy,
   Zap,
+  ListChecks,
+  Eye,
+  Clock,
+  Shirt,
   type LucideIcon,
 } from "lucide-react";
 import { AccentMark } from "./icons";
@@ -15,28 +19,34 @@ type OrbitProduct = {
   icon: LucideIcon;
 };
 
-/** Our own-built products, each with a symbol designated from what it is. */
+/** Every own-built product, each with a symbol designated from what it is. */
 const PRODUCTS: OrbitProduct[] = [
   { name: "QForce AI", icon: ShieldCheck },
   { name: "Ask Navi", icon: Compass },
-  { name: "NForce Arena", icon: LayoutDashboard },
+  { name: "NForce Arena", icon: Trophy },
   { name: "AIKTRA", icon: Zap },
+  { name: "NForce Traction", icon: ListChecks },
+  { name: "NForce Sync", icon: Eye },
+  { name: "NForce Pulse", icon: Clock },
+  { name: "Modozo", icon: Shirt },
 ];
 
 /** One full revolution, seconds. Slow enough to read each name as it comes round. */
-const DURATION = 36;
+const DURATION = 56;
 
 /**
- * ProductOrbit — the four products ride a circular path and rotate from one to
- * the next, continuously. Only the LEFT HALF of the ring is shown: the circle's
- * centre sits on the right edge of this box, so the right half bleeds off and is
- * clipped away. Cards that swing past that seam disappear and come round again,
- * reading as a vertical scroll of product names along the visible arc.
+ * ProductOrbit — the products ride a circular path and rotate from one to the next,
+ * continuously. They are spaced evenly around the WHOLE ring, but only the LEFT HALF
+ * is shown: the circle's centre sits on the right edge of this box, so the right half
+ * bleeds off and is clipped away. Cards swing past that seam, disappear, and come
+ * round again, reading as a vertical scroll of product names along the visible arc.
+ * Spacing therefore comes from the full-circle distribution, never from cramming
+ * every node onto the visible arc.
  *
- * The ring spins; each card counter-spins so its name stays upright. Framer
- * writes an inline transform, so the card's centering translate lives on a
- * static parent and only the rotation is animated (never the two on one
- * element). Respects prefers-reduced-motion (settles, no spin).
+ * The ring spins; each card counter-spins so its name stays upright. Framer writes an
+ * inline transform, so the card's centering translate lives on a static parent and
+ * only the rotation is animated (never the two on one element). Respects
+ * prefers-reduced-motion (settles, no spin).
  */
 export default function ProductOrbit({ className = "" }: { className?: string }) {
   const reduce = useReducedMotion();
@@ -53,21 +63,19 @@ export default function ProductOrbit({ className = "" }: { className?: string })
     <div
       className={`relative aspect-[1/2] overflow-hidden ${className}`}
       role="img"
-      aria-label="NForce One products orbiting: QForce AI, Ask Navi, NForce Arena, AIKTRA"
+      aria-label={`NForce One products orbiting: ${PRODUCTS.map((p) => p.name).join(", ")}`}
     >
       {/* Full-circle 'world' whose centre sits on the right edge of the box, so
           only the left half is visible; the rest is clipped by overflow-hidden. */}
       <div className="absolute right-0 top-1/2 aspect-square w-[200%] -translate-y-1/2 translate-x-1/2">
-        {/* Orbit path + bold accent arcs, echoing the design's heavy strokes */}
+        {/* Orbit path + bold accent arc, echoing the design's heavy strokes */}
         <svg
           viewBox="0 0 100 100"
           className="absolute inset-0 h-full w-full -rotate-90"
           fill="none"
           aria-hidden="true"
         >
-          {/* One broad arc tracing the visible left half of the ring (round caps),
-              matching the heavy single stroke in the reference. Circumference of
-              r=38 is ~238.76; the drawn 111.4 ≈ 168deg is centred on 9 o'clock. */}
+          {/* One broad arc tracing the visible left half of the ring (round caps). */}
           <circle
             cx="50"
             cy="50"

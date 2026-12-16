@@ -1,14 +1,20 @@
 "use client";
 
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   ShieldCheck,
   Compass,
-  LayoutDashboard,
+  Trophy,
   Zap,
+  ListChecks,
+  Eye,
+  Clock,
+  Shirt,
   type LucideIcon,
 } from "lucide-react";
 import { AccentMark } from "./icons";
@@ -19,20 +25,28 @@ type Product = {
   name: string;
   blurb: string;
   icon: LucideIcon;
+  image: string;
 };
 
 /**
- * The four own-built products. Names and UI are still being confirmed (PRD §15),
- * so each card ships an honest "pending" media slot rather than a mock screenshot.
+ * NForce One's own-built products. Each card carries a purpose-built vector graphic
+ * (public/images/products/*.svg) that depicts what the product does, drawn in the
+ * house monochrome + single-red palette — a stand-in until real product screenshots
+ * land. The lineup scrolls horizontally (prev/next controls) so it can grow without
+ * reflowing the section.
  */
 const PRODUCTS: Product[] = [
-  { name: "QForce AI", blurb: "AI-assisted Quality Engineering platform.", icon: ShieldCheck },
-  { name: "Ask Navi", blurb: "Enterprise knowledge assistant.", icon: Compass },
-  { name: "NForce Arena", blurb: "Delivery & engineering workspace.", icon: LayoutDashboard },
-  { name: "AIKTRA", blurb: "AI accelerator.", icon: Zap },
+  { name: "QForce AI", blurb: "Automation testing tool.", icon: ShieldCheck, image: "/images/products/qforce-ai.svg" },
+  { name: "Ask Navi", blurb: "Enterprise knowledge assistant.", icon: Compass, image: "/images/products/ask-navi.svg" },
+  { name: "NForce Arena", blurb: "Tournament management application.", icon: Trophy, image: "/images/products/nforce-arena.svg" },
+  { name: "AIKTRA", blurb: "Assistant platform & software management tools.", icon: Zap, image: "/images/products/aiktra.svg" },
+  { name: "NForce Traction", blurb: "Keep track of all your tasks.", icon: ListChecks, image: "/images/products/nforce-traction.svg" },
+  { name: "NForce Sync", blurb: "Employee work visibility, kept in sync.", icon: Eye, image: "/images/products/nforce-sync.svg" },
+  { name: "NForce Pulse", blurb: "Keep track of employee timesheets.", icon: Clock, image: "/images/products/nforce-pulse.svg" },
+  { name: "Modozo", blurb: "Fashion design-to-delivery management.", icon: Shirt, image: "/images/products/modozo.svg" },
 ];
 
-const META = "Name to be confirmed · PRD §15";
+const META = "NForce One Product";
 
 function Reveal({
   children,
@@ -59,6 +73,33 @@ function Reveal({
 
 export default function InnovationProducts() {
   const reduce = useReducedMotion();
+  const scrollerRef = useRef<HTMLUListElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const sync = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      setAtStart(el.scrollLeft <= 1);
+      setAtEnd(el.scrollLeft >= max - 1);
+    };
+    sync();
+    el.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      el.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, []);
+
+  const page = (dir: 1 | -1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: reduce ? "auto" : "smooth" });
+  };
+
   return (
     <section
       id="products"
@@ -111,34 +152,62 @@ export default function InnovationProducts() {
           </Reveal>
         </div>
 
-        {/* Product cards */}
-        <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {/* Scroll controls — the lineup grows horizontally instead of reflowing */}
+        <div className="mt-14 flex justify-end">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => page(-1)}
+              disabled={atStart}
+              aria-label="Scroll to previous products"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/35 disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => page(1)}
+              disabled={atEnd}
+              aria-label="Scroll to next products"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/35 disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Product cards — one horizontal row, scrolled by the controls above */}
+        <div className="relative mt-6">
+          <ul
+            ref={scrollerRef}
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
           {PRODUCTS.map((p, i) => {
             const Icon = p.icon;
             return (
               <motion.li
                 key={p.name}
+                data-card
                 initial={reduce ? false : { opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={reduce ? undefined : { y: -6 }}
                 viewport={{ once: true, margin: "-12% 0px" }}
                 transition={{ duration: 0.7, ease: EASE, delay: 0.08 * i }}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper"
+                className="group flex w-[80vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper transition-colors duration-300 hover:border-ink/25 sm:w-[300px] lg:w-[320px]"
               >
-                  {/* Media slot — honest placeholder until the real product UI lands */}
-                  <div className="relative flex aspect-[16/10] flex-col items-center justify-center gap-3 border-b border-ink/10 bg-ink/[0.035]">
-                    <Icon
-                      className="h-7 w-7 text-ink/25"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
+                  {/* Media slot — a purpose-built vector graphic of the product,
+                      drawn in the house palette. Swap for a real screenshot later. */}
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-ink/10 bg-ink/[0.02]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.image}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
-                    <div className="text-center">
-                      <div className="text-[12px] font-bold uppercase tracking-[0.16em] text-ink/55">
-                        Product UI
-                      </div>
-                      <div className="mt-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/35">
-                        Pending confirmation
-                      </div>
-                    </div>
+                    <span className="absolute bottom-3 left-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-paper text-ink shadow-sm">
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
+                    </span>
                   </div>
 
                   {/* Copy */}
@@ -159,7 +228,18 @@ export default function InnovationProducts() {
                 </motion.li>
             );
           })}
-        </ul>
+          </ul>
+
+          {/* Edge fades — hint there is more of the row in either direction */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-paper to-transparent transition-opacity duration-300 ${atStart ? "opacity-0" : "opacity-100"}`}
+          />
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-paper to-transparent transition-opacity duration-300 ${atEnd ? "opacity-0" : "opacity-100"}`}
+          />
+        </div>
       </div>
     </section>
   );

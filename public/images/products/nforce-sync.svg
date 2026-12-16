@@ -1,0 +1,49 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Team work-visibility board with member rows, activity and status">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+
+  <!-- 4 employee rows -->
+  <g font-family="sans-serif">
+    <!-- template per row: avatar, name, sub, activity bars, status -->
+    <!-- row 1 -->
+    <circle cx="104" cy="128" r="18" fill="#080808" fill-opacity="0.1"/>
+    <circle cx="104" cy="122" r="6" fill="#080808" fill-opacity="0.3"/>
+    <path d="M92 138 a12 10 0 0 1 24 0" fill="#080808" fill-opacity="0.3"/>
+    <rect x="138" y="118" width="150" height="11" rx="5.5" fill="#080808" fill-opacity="0.16"/>
+    <rect x="138" y="135" width="96" height="9" rx="4.5" fill="#080808" fill-opacity="0.07"/>
+    <g fill="#080808" fill-opacity="0.2"><rect x="340" y="120" width="8" height="22" rx="2"/><rect x="354" y="112" width="8" height="30" rx="2"/><rect x="368" y="126" width="8" height="16" rx="2"/><rect x="382" y="108" width="8" height="34" rx="2"/><rect x="396" y="118" width="8" height="24" rx="2"/></g>
+    <circle cx="544" cy="128" r="7" fill="#080808"/>
+
+    <!-- row 2 -->
+    <circle cx="104" cy="186" r="18" fill="#080808" fill-opacity="0.1"/>
+    <circle cx="104" cy="180" r="6" fill="#080808" fill-opacity="0.3"/>
+    <path d="M92 196 a12 10 0 0 1 24 0" fill="#080808" fill-opacity="0.3"/>
+    <rect x="138" y="176" width="130" height="11" rx="5.5" fill="#080808" fill-opacity="0.16"/>
+    <rect x="138" y="193" width="110" height="9" rx="4.5" fill="#080808" fill-opacity="0.07"/>
+    <g fill="#080808" fill-opacity="0.2"><rect x="340" y="182" width="8" height="18" rx="2"/><rect x="354" y="174" width="8" height="26" rx="2"/><rect x="368" y="166" width="8" height="34" rx="2"/><rect x="382" y="180" width="8" height="20" rx="2"/><rect x="396" y="172" width="8" height="28" rx="2"/></g>
+    <circle cx="544" cy="186" r="7" fill="#080808"/>
+
+    <!-- row 3 (attention) -->
+    <circle cx="104" cy="244" r="18" fill="#080808" fill-opacity="0.1"/>
+    <circle cx="104" cy="238" r="6" fill="#080808" fill-opacity="0.3"/>
+    <path d="M92 254 a12 10 0 0 1 24 0" fill="#080808" fill-opacity="0.3"/>
+    <rect x="138" y="234" width="160" height="11" rx="5.5" fill="#080808" fill-opacity="0.16"/>
+    <rect x="138" y="251" width="80" height="9" rx="4.5" fill="#080808" fill-opacity="0.07"/>
+    <g fill="#D90000" fill-opacity="0.35"><rect x="340" y="246" width="8" height="12" rx="2"/><rect x="354" y="242" width="8" height="16" rx="2"/><rect x="368" y="248" width="8" height="10" rx="2"/><rect x="382" y="244" width="8" height="14" rx="2"/><rect x="396" y="250" width="8" height="8" rx="2"/></g>
+    <circle cx="544" cy="244" r="7" fill="#D90000"/>
+
+    <!-- row 4 -->
+    <circle cx="104" cy="302" r="18" fill="#080808" fill-opacity="0.1"/>
+    <circle cx="104" cy="296" r="6" fill="#080808" fill-opacity="0.3"/>
+    <path d="M92 312 a12 10 0 0 1 24 0" fill="#080808" fill-opacity="0.3"/>
+    <rect x="138" y="292" width="140" height="11" rx="5.5" fill="#080808" fill-opacity="0.16"/>
+    <rect x="138" y="309" width="104" height="9" rx="4.5" fill="#080808" fill-opacity="0.07"/>
+    <g fill="#080808" fill-opacity="0.2"><rect x="340" y="298" width="8" height="24" rx="2"/><rect x="354" y="290" width="8" height="32" rx="2"/><rect x="368" y="302" width="8" height="20" rx="2"/><rect x="382" y="296" width="8" height="26" rx="2"/><rect x="396" y="306" width="8" height="16" rx="2"/></g>
+    <circle cx="544" cy="302" r="7" fill="#080808"/>
+  </g>
+</svg>
