@@ -38,6 +38,26 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* Oversized number clipped to a team photograph (About › What we stand for).
+   Solid ink is the fallback; the photo shows through the glyphs only where
+   background-clip:text is supported. A gentle desaturation keeps the five
+   numbers reading as one sophisticated, consistent treatment. */
+.num-photo {
+  color: var(--ink);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .num-photo {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: grayscale(0.55) contrast(1.06) brightness(0.97);
+  }
+}
+
 /* Keyboard focus — visible, on-brand, never removed */
 :focus-visible {
   outline: 2px solid var(--accent);

@@ -2,17 +2,9 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  ShieldCheck,
-  Cpu,
-  Radio,
-  Boxes,
-  Globe,
-  MapPin,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import Reveal, { EASE } from "./Reveal";
+import PrincipleRow, { type Principle } from "./PrincipleRow";
 import { AccentMark } from "./icons";
 
 /* The evolution the brief asks us to make explicit (section 9):
@@ -37,33 +29,39 @@ const EVOLUTION: Phase[] = [
 ];
 
 /* Concrete differentiators from the brief (section D), used as what we stand
-   for — deliberately not generic "innovation and excellence" statements. */
-type Principle = { title: string; body: string; icon: LucideIcon };
+   for — deliberately not generic "innovation and excellence" statements. Each
+   number is filled with a real NForce One team photograph; `focus` frames the
+   faces inside the glyphs. */
 const PRINCIPLES: Principle[] = [
   {
     title: "Quality Engineering is in our DNA",
     body: "Two decades of it. Reliability and release confidence are where we started, not an afterthought.",
-    icon: ShieldCheck,
+    image: "/images/team/nforceone-team-office.jpg",
+    focus: "48% 42%",
   },
   {
     title: "We build AI and we test AI",
     body: "We ship AI applications and agents, and we bring real assurance to them — evaluation, safety and regression.",
-    icon: Cpu,
+    image: "/images/team/team-collaboration.jpg",
+    focus: "36% 64%",
   },
   {
     title: "Deep telecom domain experience",
     body: "OSS/BSS, customer experience, network and field operations — we know the systems telecom runs on.",
-    icon: Radio,
+    image: "/images/team/team-support-desk.jpg",
+    focus: "45% 50%",
   },
   {
     title: "We develop our own products",
     body: "Our own products and accelerators, built from the same engineering we bring to clients.",
-    icon: Boxes,
+    image: "/images/team/team-workstations.jpg",
+    focus: "40% 42%",
   },
   {
     title: "US leadership, India delivery scale",
     body: "US-based client leadership with engineering and delivery teams in India — accountability and scale together.",
-    icon: Globe,
+    image: "/images/team/nforceone-team-office.jpg",
+    focus: "74% 46%",
   },
 ];
 
@@ -222,44 +220,31 @@ export default function AboutView() {
         className="relative w-full bg-paper py-[clamp(4.5rem,11vh,7.5rem)]"
       >
         <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
-          <Reveal>
-            <div className="flex items-center gap-4">
-              <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
-                What we stand for
-              </span>
-              <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2
-              id="principles-heading"
-              className="mt-10 max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
-            >
-              Five things that actually make us different.
-            </h2>
-          </Reveal>
+          <div className="mx-auto max-w-5xl">
+            <Reveal>
+              <div className="flex items-center gap-4">
+                <AccentMark className="h-3 w-3 shrink-0 text-accent" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
+                  What we stand for
+                </span>
+                <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
+              </div>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <h2
+                id="principles-heading"
+                className="mt-10 max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
+              >
+                Five things that actually make us different.
+              </h2>
+            </Reveal>
 
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PRINCIPLES.map((p, i) => {
-              const Icon = p.icon;
-              return (
-                <Reveal key={p.title} delay={0.05 * i}>
-                  <li className="flex h-full flex-col gap-4 rounded-2xl border border-ink/12 bg-ink/[0.015] p-6 transition-colors duration-200 hover:border-ink/25">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-ink/15 bg-paper">
-                      <Icon className="h-6 w-6 text-accent" strokeWidth={1.9} aria-hidden="true" />
-                    </div>
-                    <h3 className="text-[clamp(1.1rem,1.5vw,1.3rem)] font-extrabold leading-[1.2] tracking-[-0.02em] text-ink">
-                      {p.title}
-                    </h3>
-                    <p className="text-[14.5px] font-medium leading-[1.55] text-ink/65">
-                      {p.body}
-                    </p>
-                  </li>
-                </Reveal>
-              );
-            })}
-          </ul>
+            <div className="mt-14 border-t border-ink/12">
+              {PRINCIPLES.map((principle, i) => (
+                <PrincipleRow key={principle.title} principle={principle} index={i} />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
