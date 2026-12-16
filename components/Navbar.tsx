@@ -5,14 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Capabilities", href: "/capabilities", hasMenu: true },
-  { label: "About", href: "/about", hasMenu: false },
-  { label: "Careers", href: "/careers", hasMenu: false },
-  { label: "Contact", href: "/contact", hasMenu: false },
-  { label: "Telecom", href: "/telecom", hasMenu: false },
+  { label: "Capabilities", href: "/capabilities" },
+  { label: "About", href: "/about" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact", href: "/contact" },
+  { label: "Telecom", href: "/telecom" },
 ];
 
 export default function Navbar() {
@@ -59,14 +59,6 @@ export default function Navbar() {
                   }`}
                 >
                   {item.label}
-                  {item.hasMenu && (
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5 ${
-                        active ? "text-paper/80" : "text-paper/45"
-                      }`}
-                      strokeWidth={2.4}
-                    />
-                  )}
                 </Link>
               </li>
             );
@@ -117,9 +109,6 @@ export default function Navbar() {
                     className="flex items-center justify-between border-b border-paper/10 py-3.5 text-[15px] font-extrabold uppercase tracking-[0.08em] text-paper"
                   >
                     {item.label}
-                    {item.hasMenu && (
-                      <ChevronDown className="h-4 w-4 text-paper/50" />
-                    )}
                   </Link>
                 </li>
               ))}
