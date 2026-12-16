@@ -50,6 +50,22 @@ html.lenis body {
   color: #fff;
 }
 
+/* Product marquee — a seamless, continuously auto-scrolling row of cards.
+   The track holds two identical copies of the lineup; translating it by exactly
+   one copy (50% of the doubled width) and looping gives an endless conveyor.
+   from -50% → 0 moves the cards left-to-right. */
+@keyframes marquee-x {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-marquee {
+  animation: marquee-x var(--marquee-duration, 48s) linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

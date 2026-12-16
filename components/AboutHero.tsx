@@ -57,8 +57,11 @@ const EVOLUTION = {
  *   2. teaser    — the human hand points at the three thumbnails; it holds.
  *   3. zoom      — the SAME three images scale up in place into full cards (the
  *      office is the hidden 4th card of a filmstrip, just off the right edge).
- *   4. reveal    — the 4-card strip slides left by exactly one card-step, so the
- *      office appears as an equal 4th image in the SAME row (1·2·3 → 2·3·4).
+ *   3b. name     — once the three cards are full size and still, their captions
+ *      fade in, then the row HOLDS so all three names read clearly before
+ *      anything moves on.
+ *   4. reveal    — only after that hold does the 4-card strip slide left by one
+ *      card-step, so the office appears as an equal 4th image (1·2·3 → 2·3·4).
  *   5. hand-off  — the strip slides on until the office lands at the far left,
  *      the three culture cards fade, and the Our Evolution copy slides in on the
  *      right — the scene resolves into the next section.
@@ -128,31 +131,33 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
 
   // 3. Zoom — the filmstrip scales up in place and settles at full size, showing
   //    cards 1·2·3 (the office sits just off the right edge, clipped).
-  const gScale = useTransform(progress, [0.36, 0.56], [0.47, 1]);
+  const gScale = useTransform(progress, [0.36, 0.52], [0.47, 1]);
   // While small (entrance + teaser) the thumbnail group sits to the LEFT, under
   // the heading; it eases to center as it zooms up to full width.
-  const gX = useTransform(progress, [0.36, 0.56], ["-25%", "0%"]);
-  const gY = useTransform(progress, [0.36, 0.56], ["-7%", "0%"]);
+  const gX = useTransform(progress, [0.36, 0.52], ["-25%", "0%"]);
+  const gY = useTransform(progress, [0.36, 0.52], ["-7%", "0%"]);
 
-  // 4. Reveal — slide the strip left by one card-step. Each card occupies 32% of
-  //    the window with a 2% gap, so one card-step is 34%. -34% shows cards 2·3·4
-  //    (office revealed as the 4th image, same row, same size).
-  // 4. Reveal → 5. Hand-off — slide the single strip left. -34% reveals cards
-  //    2·3·4 (the office as the 4th image); -102% carries the office all the way
-  //    to the left gutter while the other three slide off-screen to the left.
-  const stripX = useTransform(progress, [0.56, 0.74, 1], ["0%", "-34%", "-102%"]);
+  // 4. Reveal → 5. Hand-off — slide the single strip left, but only AFTER the
+  //    three cards have settled at full size and their names have read (see the
+  //    hold below). Each card occupies 32% of the window with a 2% gap, so one
+  //    card-step is 34%: -34% reveals cards 2·3·4 (the office as an equal 4th
+  //    image); -102% carries the office all the way to the left gutter while the
+  //    other three slide off-screen to the left.
+  const stripX = useTransform(progress, [0.68, 0.80, 1], ["0%", "-34%", "-102%"]);
 
-  // Captions fade in once the row has settled at full size.
-  const caption = useTransform(progress, [0.66, 0.74], [0, 1]);
+  // 3b. Name + hold — once the row is full size and still, the captions fade in
+  //     (0.54→0.61); the strip then holds (nothing moves) until 0.68 so all three
+  //     names are clearly visible before the slide to the 4th image begins.
+  const caption = useTransform(progress, [0.54, 0.61], [0, 1]);
 
   // The office card itself grows into a larger image during the hand-off — the
   // exact same element, no crossfade. Left-center origin keeps its left edge and
   // vertical center anchored as it enlarges. 1.3125 = 42% target / 32% card width.
-  const officeScale = useTransform(progress, [0.74, 1], [1, 1.3125]);
+  const officeScale = useTransform(progress, [0.80, 1], [1, 1.3125]);
 
   // Color grade — images are black & white while small and gain full color as
-  // the row settles at size.
-  const cultureGray = useTransform(progress, [0.44, 0.6], [1, 0]);
+  // the row settles at size (done by the time the names read).
+  const cultureGray = useTransform(progress, [0.4, 0.54], [1, 0]);
   const cultureFilter = useTransform(cultureGray, (v) => `grayscale(${v})`);
 
   // Our Evolution copy (Frame 7) — slides in from the right once the office lands.
@@ -238,7 +243,7 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-[20] -mt-[60svh] h-[560svh] w-full"
+      className="relative z-[20] -mt-[60svh] h-[680svh] w-full"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* Paper backdrop + human hand + scrims */}
