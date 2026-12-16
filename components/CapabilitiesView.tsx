@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { AccentMark } from "./icons";
 
 type SkillGroup = { label?: string; skills: string[] };
@@ -11,6 +13,8 @@ type Capability = {
   value: string;
   body: string;
   differentiator?: boolean;
+  /** Set once a dedicated detail page exists for this capability. */
+  href?: string;
   groups: SkillGroup[];
 };
 
@@ -39,6 +43,7 @@ const CAPABILITIES: Capability[] = [
     value: "Quality Engineering for software and AI you can trust.",
     body: "We improve software quality, reliability and release confidence through comprehensive testing, automation and AI assurance, for traditional software and emerging AI systems alike.",
     differentiator: true,
+    href: "/capabilities/quality-engineering",
     groups: [
       {
         label: "Software Quality Engineering",
@@ -223,6 +228,18 @@ export default function CapabilitiesView() {
                       </div>
                     ))}
                   </div>
+                  {cap.href && (
+                    <Link
+                      href={cap.href}
+                      className="group mt-7 inline-flex items-center gap-2 text-[14px] font-bold text-ink transition-colors duration-200 hover:text-accent"
+                    >
+                      Explore {cap.title}
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                        strokeWidth={2.2}
+                      />
+                    </Link>
+                  )}
                 </div>
               </div>
             </motion.li>
