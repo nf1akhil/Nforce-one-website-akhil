@@ -1,55 +1,67 @@
 "use client";
 
-import {
-  ShieldCheck,
-  Bot,
-  RadioTower,
-  Boxes,
-  Globe2,
-  type LucideIcon,
-} from "lucide-react";
 import Reveal from "./Reveal";
 import { AccentMark } from "./icons";
 
-type Differentiator = {
+type Strength = {
   title: string;
   detail: string;
-  icon: LucideIcon;
 };
 
-/** Actual differentiators from the brief — strengths we can prove, not generic claims. */
-const DIFFERENTIATORS: Differentiator[] = [
+/** Actual differentiators from the brief — strengths we can prove, shown as a
+ *  big red index, a bold title, and a line of supporting copy. */
+const STRENGTHS: Strength[] = [
   {
     title: "Quality Engineering is in our DNA.",
     detail:
       "Two decades of QE experience, built into everything we design, build and ship.",
-    icon: ShieldCheck,
   },
   {
     title: "We build AI and test AI.",
     detail:
       "We ship AI products and assure them: model, RAG and agent behavior included.",
-    icon: Bot,
   },
   {
     title: "Deep telecom domain experience.",
     detail:
       "OSS/BSS, network operations and customer experience at carrier scale.",
-    icon: RadioTower,
   },
   {
     title: "We develop our own products and accelerators.",
     detail:
       "QForce AI, NForce Arena and more, engineered in-house, not just integrated.",
-    icon: Boxes,
   },
   {
     title: "US client leadership with India delivery scale.",
-    detail:
-      "Plano-led accountability paired with Hyderabad engineering depth.",
-    icon: Globe2,
+    detail: "Plano-led accountability paired with Hyderabad engineering depth.",
   },
 ];
+
+function StrengthItem({ index, strength }: { index: number; strength: Strength }) {
+  return (
+    <li>
+      <Reveal delay={0.06 * index}>
+        <div className="flex items-start gap-3 sm:gap-4">
+          {/* Big red index with a soft drop shadow. */}
+          <span
+            aria-hidden="true"
+            className="shrink-0 select-none text-[clamp(2.75rem,3.4vw,3.75rem)] font-extrabold leading-[0.85] tracking-[-0.04em] text-accent [text-shadow:3px_5px_10px_rgba(8,8,8,0.22)]"
+          >
+            {index + 1}
+          </span>
+          <div className="min-w-0 pt-0.5">
+            <h3 className="text-[clamp(1.05rem,1.25vw,1.3rem)] font-extrabold leading-[1.15] tracking-[-0.02em] text-ink">
+              {strength.title}
+            </h3>
+            <p className="mt-3 text-[clamp(0.85rem,0.95vw,0.95rem)] font-medium leading-[1.5] text-ink/55">
+              {strength.detail}
+            </p>
+          </div>
+        </div>
+      </Reveal>
+    </li>
+  );
+}
 
 export default function WhyNForceOne() {
   return (
@@ -87,44 +99,13 @@ export default function WhyNForceOne() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.45fr_1fr] lg:items-start lg:gap-16">
-          {/* Differentiator list */}
-          <ul className="flex flex-col">
-            {DIFFERENTIATORS.map((d, i) => {
-              const Icon = d.icon;
-              return (
-                <Reveal key={d.title} delay={0.06 * i}>
-                  <li className="flex items-start gap-5 border-t border-ink/10 py-6 first:border-t-0 first:pt-0">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ink/10 bg-ink/[0.035]">
-                      <Icon className="h-5 w-5 text-ink/70" strokeWidth={1.9} aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="text-[clamp(1.1rem,1.5vw,1.35rem)] font-extrabold leading-[1.15] tracking-[-0.02em] text-ink">
-                        {d.title}
-                      </h3>
-                      <p className="mt-1.5 text-[clamp(0.95rem,1.05vw,1.05rem)] font-medium leading-[1.55] text-ink/65">
-                        {d.detail}
-                      </p>
-                    </div>
-                  </li>
-                </Reveal>
-              );
-            })}
-          </ul>
-
-          {/* Real-examples visual — honest pending slot (brief: show actual pictures) */}
-          <Reveal delay={0.1} className="lg:sticky lg:top-28">
-            <div className="flex aspect-[4/5] flex-col items-center justify-center gap-3 rounded-2xl border border-ink/10 bg-ink/[0.035] p-6 text-center">
-              <AccentMark className="h-5 w-5 text-ink/25" />
-              <div className="text-[12px] font-bold uppercase tracking-[0.16em] text-ink/55">
-                Real examples
-              </div>
-              <div className="max-w-[26ch] text-[11px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-ink/35">
-                Approved team &amp; project photos to be added
-              </div>
-            </div>
-          </Reveal>
-        </div>
+        {/* Strengths — big red index, bold title, supporting copy below. All
+            five sit on a single row on wide screens, wrapping below. */}
+        <ol className="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-5">
+          {STRENGTHS.map((s, i) => (
+            <StrengthItem key={s.title} index={i} strength={s} />
+          ))}
+        </ol>
       </div>
     </section>
   );
