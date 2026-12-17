@@ -1,9 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { AccentMark } from "./icons";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import {
+  ArrowRight,
+  BrainCircuit,
+  ChevronDown,
+  Code2,
+  Database,
+  Plus,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 
 type SkillGroup = { label?: string; skills: string[] };
 
@@ -12,6 +27,7 @@ type Capability = {
   title: string;
   value: string;
   body: string;
+  icon: LucideIcon;
   differentiator?: boolean;
   /** Set once a dedicated detail page exists for this capability. */
   href?: string;
@@ -24,6 +40,7 @@ const CAPABILITIES: Capability[] = [
     title: "AI & Agentic Solutions",
     value: "AI that solves real business problems.",
     body: "We design and build AI-powered applications, intelligent agents and automation that improve operations, customer experience and business processes.",
+    icon: BrainCircuit,
     groups: [
       {
         skills: [
@@ -42,6 +59,7 @@ const CAPABILITIES: Capability[] = [
     title: "Quality Engineering & AI Assurance",
     value: "Quality Engineering for software and AI you can trust.",
     body: "We improve software quality, reliability and release confidence through comprehensive testing, automation and AI assurance, for traditional software and emerging AI systems alike.",
+    icon: ShieldCheck,
     differentiator: true,
     href: "/capabilities/quality-engineering",
     groups: [
@@ -76,6 +94,7 @@ const CAPABILITIES: Capability[] = [
     title: "Digital Engineering",
     value: "Build, modernize and integrate enterprise software.",
     body: "From concept to development, integration and ongoing improvement, we engineer the applications and platforms enterprises run on.",
+    icon: Code2,
     groups: [
       {
         skills: [
@@ -95,6 +114,7 @@ const CAPABILITIES: Capability[] = [
     title: "Data, Cloud & Enterprise Platforms",
     value: "The foundation that powers modern enterprise technology.",
     body: "The data, cloud and platform backbone that supports AI and digital transformation across the enterprise.",
+    icon: Database,
     groups: [
       {
         skills: [
@@ -113,13 +133,47 @@ const CAPABILITIES: Capability[] = [
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-function SkillPills({ skills }: { skills: string[] }) {
+/**
+ * Cramped-cluster start pose per card, index-aligned to the resolved row order.
+ * x is a percentage of the card's own width so the cluster converges without any
+ * measurement; the overlap is a loose fan (not a tight stack) so each card's
+ * iconed face stays legible. The red hero (1) and card 3 sit highest.
+ */
+const START = [
+  { x: "124%", y: 44, rot: -9, scale: 1.06, z: 10 },
+  { x: "40%", y: -32, rot: 5, scale: 1.07, z: 40 },
+  { x: "-40%", y: 38, rot: -6, scale: 1.06, z: 20 },
+  { x: "-124%", y: -28, rot: 8, scale: 1.07, z: 30 },
+] as const;
+
+/** The scroll fraction by which the cluster has fully resolved into the row. */
+const RESOLVE = 0.6;
+
+/** Enable the scroll choreography only where it belongs: wide, motion-allowed. */
+function useChoreoEnabled() {
+  const reduce = useReducedMotion();
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return wide && !reduce;
+}
+
+function SkillPills({ skills, dark }: { skills: string[]; dark: boolean }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {skills.map((skill) => (
         <li
           key={skill}
-          className="rounded-full border border-ink/15 px-3.5 py-1.5 text-[12.5px] font-semibold leading-none tracking-[-0.005em] text-ink/70 transition-colors duration-200 hover:border-ink/35 hover:text-ink"
+          className={`rounded-full border px-3 py-1.5 text-[12px] font-semibold leading-none tracking-[-0.005em] transition-colors duration-200 ${
+            dark
+              ? "border-white/30 text-white/85 hover:border-white/65 hover:text-white"
+              : "border-ink/15 text-ink/70 hover:border-accent/45 hover:text-ink"
+          }`}
         >
           {skill}
         </li>
@@ -128,18 +182,238 @@ function SkillPills({ skills }: { skills: string[] }) {
   );
 }
 
+function SkillGroups({ groups, dark }: { groups: SkillGroup[]; dark: boolean }) {
+  return (
+    <div className="flex flex-col gap-4">
+      {groups.map((group, gi) => (
+        <div key={group.label ?? `group-${gi}`}>
+          {group.label && (
+            <p
+              className={`mb-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] ${
+                dark ? "text-white/65" : "text-ink/55"
+              }`}
+            >
+              {group.label}
+            </p>
+          )}
+          <SkillPills skills={group.skills} dark={dark} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function IconTile({ Icon, dark }: { Icon: LucideIcon; dark: boolean }) {
+  return (
+    <span
+      className={`inline-flex h-12 w-12 items-center justify-center rounded-xl transition-colors duration-300 ${
+        dark
+          ? "bg-white/15 text-white"
+          : "bg-accent/10 text-accent group-hover:bg-accent/[0.18] group-focus-within:bg-accent/[0.18]"
+      }`}
+    >
+      <Icon className="h-6 w-6" strokeWidth={1.6} />
+    </span>
+  );
+}
+
+function CardFooter({
+  cap,
+  dark,
+  skillCount,
+  enabled,
+}: {
+  cap: Capability;
+  dark: boolean;
+  skillCount: number;
+  enabled: boolean;
+}) {
+  return (
+    <div
+      className={`flex items-center justify-between gap-3 ${
+        enabled ? "mt-auto pt-6" : "mt-6"
+      }`}
+    >
+      {cap.href ? (
+        <Link
+          href={cap.href}
+          className={`inline-flex items-center gap-2 text-[13.5px] font-bold transition-colors duration-200 ${
+            dark ? "text-white hover:text-white/75" : "text-ink hover:text-accent"
+          }`}
+        >
+          Explore
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+            strokeWidth={2.2}
+          />
+        </Link>
+      ) : (
+        <span
+          className={`text-[13px] font-semibold ${
+            dark ? "text-white/70" : "text-ink/45"
+          }`}
+        >
+          {skillCount} capabilities
+        </span>
+      )}
+      {enabled && (
+        <span
+          aria-hidden="true"
+          className={`inline-flex h-7 w-7 items-center justify-center rounded-full border transition-colors duration-200 ${
+            dark
+              ? "border-white/30 text-white/80 group-hover:border-white group-hover:text-white group-focus-within:border-white group-focus-within:text-white"
+              : "border-ink/15 text-ink/55 group-hover:border-accent group-hover:text-accent group-focus-within:border-accent group-focus-within:text-accent"
+          }`}
+        >
+          <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
+        </span>
+      )}
+    </div>
+  );
+}
+
+function CapabilityCard({
+  cap,
+  index,
+  progress,
+  enabled,
+}: {
+  cap: Capability;
+  index: number;
+  progress: MotionValue<number>;
+  enabled: boolean;
+}) {
+  const s = START[index];
+  // One red hero (the differentiator) anchors an otherwise light deck. `hero`
+  // drives the full inverted treatment: white foreground on the signal-red surface.
+  const hero = !!cap.differentiator;
+  const skillCount = cap.groups.reduce((n, g) => n + g.skills.length, 0);
+
+  // Hooks are called unconditionally; values bind to style only when enabled.
+  const x = useTransform(progress, [0, RESOLVE], [s.x, "0%"]);
+  const y = useTransform(progress, [0, RESOLVE], [s.y, 0]);
+  const rotate = useTransform(progress, [0, RESOLVE], [s.rot, 0]);
+  const scale = useTransform(progress, [0, RESOLVE], [s.scale, 1]);
+  // The iconed face stays lit through the whole cluster; only the detail region
+  // fades up as the card settles, so nothing ever reads as an empty box.
+  const detailOpacity = useTransform(progress, [0.3, 0.58], [0, 1]);
+
+  return (
+    <motion.article
+      tabIndex={0}
+      aria-label={`${cap.title} — ${cap.value}`}
+      style={enabled ? { x, y, rotate, scale, zIndex: s.z } : undefined}
+      className={`group relative flex flex-col rounded-2xl p-7 outline-none transition-[box-shadow,transform] duration-300 lg:h-full ${
+        enabled ? "" : "hover:-translate-y-1"
+      } ${
+        hero
+          ? "bg-accent text-white shadow-[0_24px_62px_-22px_rgba(217,0,0,0.55)] hover:shadow-[0_38px_88px_-26px_rgba(217,0,0,0.62)]"
+          : "bg-white text-ink shadow-[0_18px_46px_-24px_rgba(8,8,8,0.24)] hover:shadow-[0_30px_70px_-26px_rgba(8,8,8,0.36)]"
+      }`}
+    >
+      {/* Card face — always visible, so the cluster reads as a designed deck */}
+      <div className="flex items-start justify-between gap-3">
+        <IconTile Icon={cap.icon} dark={hero} />
+        {cap.differentiator && (
+          <span className="inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-accent">
+            Key differentiator
+          </span>
+        )}
+      </div>
+
+      <h3 className="mt-6 text-[clamp(1.25rem,1.5vw,1.6rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
+        {cap.title}
+      </h3>
+      <span
+        aria-hidden="true"
+        className={`mt-4 block h-[2px] w-10 rounded-full transition-all duration-300 group-hover:w-16 group-focus-within:w-16 ${
+          hero ? "bg-white" : "bg-accent"
+        }`}
+      />
+
+      {/* Detail region. On the choreographed row it fades up as the card settles,
+          then the value + body crossfade to the full skill set on hover/focus —
+          both share one stage, so the resolved row never reflows (a soft bottom
+          mask keeps any overflow graceful). On static layouts it all stacks. */}
+      {enabled ? (
+        <motion.div
+          style={{ opacity: detailOpacity }}
+          className="flex flex-1 flex-col"
+        >
+          <div className="relative mt-5 min-h-[clamp(186px,26vh,252px)] flex-1">
+            <div className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0">
+              <p
+                className={`text-[clamp(0.98rem,1vw,1.1rem)] font-bold leading-[1.3] tracking-[-0.015em] ${
+                  hero ? "text-white" : "text-ink"
+                }`}
+              >
+                {cap.value}
+              </p>
+              <p
+                className={`mt-3 text-[13.5px] font-medium leading-[1.55] ${
+                  hero ? "text-white/85" : "text-ink/60"
+                }`}
+              >
+                {cap.body}
+              </p>
+            </div>
+            <div className="absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-300 [mask-image:linear-gradient(to_bottom,#000_92%,transparent)] group-hover:opacity-100 group-focus-within:opacity-100">
+              <SkillGroups groups={cap.groups} dark={hero} />
+            </div>
+          </div>
+          <CardFooter cap={cap} dark={hero} skillCount={skillCount} enabled />
+        </motion.div>
+      ) : (
+        <>
+          <p
+            className={`mt-5 text-[clamp(0.98rem,1vw,1.1rem)] font-bold leading-[1.3] tracking-[-0.015em] ${
+              hero ? "text-white" : "text-ink"
+            }`}
+          >
+            {cap.value}
+          </p>
+          <p
+            className={`mt-3 text-[13.5px] font-medium leading-[1.55] ${
+              hero ? "text-white/85" : "text-ink/60"
+            }`}
+          >
+            {cap.body}
+          </p>
+          <div className="mt-6">
+            <SkillGroups groups={cap.groups} dark={hero} />
+          </div>
+          {cap.href && (
+            <CardFooter
+              cap={cap}
+              dark={hero}
+              skillCount={skillCount}
+              enabled={false}
+            />
+          )}
+        </>
+      )}
+    </motion.article>
+  );
+}
+
 export default function CapabilitiesView() {
   const reduce = useReducedMotion();
+  const enabled = useChoreoEnabled();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
 
   return (
     <section className="relative w-full bg-paper">
-      {/* Lede */}
-      <div className="mx-auto w-full max-w-shell px-5 pt-[clamp(3.5rem,9vh,6.5rem)] pb-[clamp(2.5rem,5vh,3.5rem)] lg:px-10">
+      {/* Hero — the headline, centered, with room to breathe above it */}
+      <div className="mx-auto flex min-h-[clamp(58vh,72vh,80vh)] w-full max-w-shell flex-col items-center justify-center px-5 pb-[clamp(2rem,6vh,4rem)] pt-[clamp(6.5rem,17vh,11rem)] text-center lg:px-10">
         <motion.h1
-          initial={reduce ? false : { opacity: 0, y: 20 }}
+          initial={reduce ? false : { opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: EASE }}
-          className="max-w-[18ch] text-[clamp(2.2rem,5.2vw,4.1rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink"
+          transition={{ duration: 0.9, ease: EASE }}
+          className="mx-auto max-w-[22ch] text-[clamp(2.4rem,5.4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.038em] text-ink"
         >
           Four capabilities that build, test and modernize{" "}
           <span className="text-accent">enterprise technology</span>
@@ -147,105 +421,53 @@ export default function CapabilitiesView() {
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: EASE, delay: 0.12 }}
-          className="mt-6 max-w-[62ch] text-[clamp(1.05rem,1.35vw,1.25rem)] font-medium leading-[1.6] text-ink/65"
+          transition={{ duration: 0.9, ease: EASE, delay: 0.12 }}
+          className="mx-auto mt-6 max-w-[56ch] text-[clamp(1.05rem,1.35vw,1.3rem)] font-medium leading-[1.6] text-ink/60"
         >
           Consolidated from dozens of service pages into four that work as one.
           Each explains the business value, not just a list of technologies.
         </motion.p>
+        {enabled && (
+          <motion.span
+            aria-hidden="true"
+            className="mt-[clamp(2.5rem,6vh,4rem)] text-ink/35"
+            animate={{ y: [0, 9, 0] }}
+            transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown className="h-6 w-6" strokeWidth={1.8} />
+          </motion.span>
+        )}
       </div>
 
-      {/* The four capabilities as one connected spine */}
-      <div
-        id="capabilities-list"
-        className="mx-auto w-full max-w-shell px-5 pb-[clamp(3.5rem,8vh,6rem)] lg:px-10"
-      >
-        <ul className="relative flex flex-col border-t border-ink/15">
-          {CAPABILITIES.map((cap, i) => {
-            const isFirst = i === 0;
-            const isLast = i === CAPABILITIES.length - 1;
-            return (
-            <motion.li
-              key={cap.id}
-              id={cap.id}
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: EASE, delay: 0.1 + i * 0.08 }}
-              className="relative grid scroll-mt-28 grid-cols-[16px_minmax(0,1fr)] items-start gap-x-5 border-b border-ink/12 py-[clamp(2.25rem,4.5vh,3.5rem)] lg:grid-cols-[16px_minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-10"
+      {/* The four capabilities — a designed deck that resolves into one row */}
+      <div ref={ref} className={enabled ? "relative h-[240vh]" : "relative"}>
+        <div
+          className={
+            enabled
+              ? "sticky top-0 flex h-[100svh] items-center overflow-visible px-5 lg:px-10"
+              : "px-5 pb-[clamp(4rem,10vh,7rem)] lg:px-10"
+          }
+        >
+          <div className="mx-auto w-full max-w-shell">
+            <div
+              className={
+                enabled
+                  ? "relative grid grid-cols-4 items-stretch gap-6"
+                  : "grid grid-cols-1 gap-6 sm:grid-cols-2"
+              }
             >
-              {/* Connector spine segment — terminates at the first and last nodes */}
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute left-[7px] w-px bg-ink/25 ${
-                  isFirst ? "top-[calc(clamp(2.25rem,4.5vh,3.5rem)+0.75rem)]" : "top-0"
-                } ${
-                  isLast ? "h-[calc(clamp(2.25rem,4.5vh,3.5rem)+0.75rem)]" : "bottom-0"
-                }`}
-              />
-              {/* Spine node — sits on the spine at every width */}
-              <span className="relative z-10 mt-1 flex h-4 w-4 items-center justify-center">
-                <span className="absolute inset-0 rounded-full bg-paper" aria-hidden="true" />
-                <AccentMark
-                  className={`relative h-4 w-4 ${
-                    cap.differentiator ? "text-accent" : "text-ink/55"
-                  }`}
+              {CAPABILITIES.map((cap, i) => (
+                <CapabilityCard
+                  key={cap.id}
+                  cap={cap}
+                  index={i}
+                  progress={scrollYProgress}
+                  enabled={enabled}
                 />
-              </span>
-
-              {/* Content — stacks on mobile; on desktop its children join the row grid */}
-              <div className="flex min-w-0 flex-col gap-5 lg:contents">
-                {/* Title + value + differentiator tag */}
-                <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <h2 className="text-[clamp(1.5rem,2.4vw,2.15rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-ink">
-                      {cap.title}
-                    </h2>
-                    {cap.differentiator && (
-                      <span className="inline-flex items-center rounded-full border border-accent/35 bg-accent/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
-                        Key differentiator
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-3 max-w-[32ch] text-[clamp(1.05rem,1.3vw,1.3rem)] font-bold leading-[1.3] tracking-[-0.015em] text-ink">
-                    {cap.value}
-                  </p>
-                </div>
-
-                {/* Body + skill pills */}
-                <div className="min-w-0">
-                  <p className="max-w-[54ch] text-[clamp(0.98rem,1.1vw,1.1rem)] font-medium leading-[1.6] text-ink/65">
-                    {cap.body}
-                  </p>
-                  <div className="mt-6 flex flex-col gap-5">
-                    {cap.groups.map((group, gi) => (
-                      <div key={group.label ?? `group-${gi}`}>
-                        {group.label && (
-                          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/70">
-                            {group.label}
-                          </p>
-                        )}
-                        <SkillPills skills={group.skills} />
-                      </div>
-                    ))}
-                  </div>
-                  {cap.href && (
-                    <Link
-                      href={cap.href}
-                      className="group mt-7 inline-flex items-center gap-2 text-[14px] font-bold text-ink transition-colors duration-200 hover:text-accent"
-                    >
-                      Explore {cap.title}
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                        strokeWidth={2.2}
-                      />
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </motion.li>
-            );
-          })}
-        </ul>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
