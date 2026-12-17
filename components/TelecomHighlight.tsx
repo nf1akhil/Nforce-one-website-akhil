@@ -68,7 +68,7 @@ export default function TelecomHighlight() {
           <Reveal delay={0.14} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-end">
             <Link
               href="/telecom"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-paper px-7 py-4 text-[15px] font-bold text-ink transition-transform duration-200 hover:-translate-y-0.5"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
             >
               Explore Telecom
               <ArrowRight
