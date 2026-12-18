@@ -298,73 +298,108 @@ function CapabilityCard({
   // fades up as the card settles, so nothing ever reads as an empty box.
   const detailOpacity = useTransform(progress, [0.3, 0.58], [0, 1]);
 
+  // Surface shared by both flip faces (and the static card). Text color rides
+  // with it so a face is self-contained.
+  const surface = hero
+    ? "bg-accent text-white shadow-[0_24px_62px_-22px_rgba(217,0,0,0.55)]"
+    : "bg-white text-ink shadow-[0_18px_46px_-24px_rgba(8,8,8,0.24)]";
+
+  const header = (
+    <div className="flex items-start justify-between gap-3">
+      <IconTile Icon={cap.icon} dark={hero} />
+      {cap.differentiator && (
+        <span className="inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-accent">
+          Key differentiator
+        </span>
+      )}
+    </div>
+  );
+
+  const underline = (
+    <span
+      aria-hidden="true"
+      className={`mt-4 block h-[2px] w-10 rounded-full transition-all duration-300 group-hover:w-16 group-focus-within:w-16 ${
+        hero ? "bg-white" : "bg-accent"
+      }`}
+    />
+  );
+
   return (
     <motion.article
       tabIndex={0}
       aria-label={`${cap.title} — ${cap.value}`}
       style={enabled ? { x, y, rotate, scale, zIndex: s.z } : undefined}
-      className={`group relative flex flex-col rounded-2xl p-7 outline-none transition-[box-shadow,transform] duration-300 lg:h-full ${
-        enabled ? "" : "hover:-translate-y-1"
-      } ${
-        hero
-          ? "bg-accent text-white shadow-[0_24px_62px_-22px_rgba(217,0,0,0.55)] hover:shadow-[0_38px_88px_-26px_rgba(217,0,0,0.62)]"
-          : "bg-white text-ink shadow-[0_18px_46px_-24px_rgba(8,8,8,0.24)] hover:shadow-[0_30px_70px_-26px_rgba(8,8,8,0.36)]"
+      className={`group relative outline-none ${
+        enabled
+          ? "[perspective:1800px]"
+          : `flex flex-col rounded-2xl p-7 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 ${surface} ${
+              hero
+                ? "hover:shadow-[0_38px_88px_-26px_rgba(217,0,0,0.62)]"
+                : "hover:shadow-[0_30px_70px_-26px_rgba(8,8,8,0.36)]"
+            }`
       }`}
     >
-      {/* Card face — always visible, so the cluster reads as a designed deck */}
-      <div className="flex items-start justify-between gap-3">
-        <IconTile Icon={cap.icon} dark={hero} />
-        {cap.differentiator && (
-          <span className="inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-accent">
-            Key differentiator
-          </span>
-        )}
-      </div>
-
-      <h3 className="mt-6 text-[clamp(1.25rem,1.5vw,1.6rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
-        {cap.title}
-      </h3>
-      <span
-        aria-hidden="true"
-        className={`mt-4 block h-[2px] w-10 rounded-full transition-all duration-300 group-hover:w-16 group-focus-within:w-16 ${
-          hero ? "bg-white" : "bg-accent"
-        }`}
-      />
-
-      {/* Detail region. On the choreographed row it fades up as the card settles,
-          then the value + body crossfade to the full skill set on hover/focus —
-          both share one stage, so the resolved row never reflows (a soft bottom
-          mask keeps any overflow graceful). On static layouts it all stacks. */}
       {enabled ? (
-        <motion.div
-          style={{ opacity: detailOpacity }}
-          className="flex flex-1 flex-col"
-        >
-          <div className="relative mt-5 min-h-[clamp(186px,26vh,252px)] flex-1">
-            <div className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0">
-              <p
-                className={`text-[clamp(0.98rem,1vw,1.1rem)] font-bold leading-[1.3] tracking-[-0.015em] ${
-                  hero ? "text-white" : "text-ink"
-                }`}
-              >
-                {cap.value}
-              </p>
-              <p
-                className={`mt-3 text-[13.5px] font-medium leading-[1.55] ${
-                  hero ? "text-white/85" : "text-ink/60"
-                }`}
-              >
-                {cap.body}
-              </p>
-            </div>
-            <div className="absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-300 [mask-image:linear-gradient(to_bottom,#000_92%,transparent)] group-hover:opacity-100 group-focus-within:opacity-100">
+        /* Whole-card 3D flip. The outer article owns the scroll pose (its
+           transform is written inline by Framer), so the flip rides an inner
+           layer; two full faces each carry the surface, sit on the same box,
+           and never reflow. Front settles on scroll; hover/focus turns it over
+           to the skill set, which stays upright because it is its own face. */
+        <div className="relative min-h-[clamp(440px,60vh,560px)] transition-transform duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]">
+          {/* Front face */}
+          <div
+            className={`absolute inset-0 flex flex-col rounded-2xl p-7 [backface-visibility:hidden] ${surface}`}
+          >
+            {header}
+            <h3 className="mt-6 text-[clamp(1.25rem,1.5vw,1.6rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
+              {cap.title}
+            </h3>
+            {underline}
+            <motion.div
+              style={{ opacity: detailOpacity }}
+              className="flex flex-1 flex-col"
+            >
+              <div className="mt-5">
+                <p
+                  className={`text-[clamp(0.98rem,1vw,1.1rem)] font-bold leading-[1.3] tracking-[-0.015em] ${
+                    hero ? "text-white" : "text-ink"
+                  }`}
+                >
+                  {cap.value}
+                </p>
+                <p
+                  className={`mt-3 text-[13.5px] font-medium leading-[1.55] ${
+                    hero ? "text-white/85" : "text-ink/60"
+                  }`}
+                >
+                  {cap.body}
+                </p>
+              </div>
+              <CardFooter cap={cap} dark={hero} skillCount={skillCount} enabled />
+            </motion.div>
+          </div>
+
+          {/* Back face — the full skill set, pre-rotated so it lands upright */}
+          <div
+            className={`absolute inset-0 flex flex-col rounded-2xl p-7 [backface-visibility:hidden] [transform:rotateY(180deg)] ${surface}`}
+          >
+            <p className="text-[clamp(1.25rem,1.5vw,1.6rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
+              {cap.title}
+            </p>
+            {underline}
+            <div className="relative mt-5 flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_93%,transparent)]">
               <SkillGroups groups={cap.groups} dark={hero} />
             </div>
+            <CardFooter cap={cap} dark={hero} skillCount={skillCount} enabled />
           </div>
-          <CardFooter cap={cap} dark={hero} skillCount={skillCount} enabled />
-        </motion.div>
+        </div>
       ) : (
         <>
+          {header}
+          <h3 className="mt-6 text-[clamp(1.25rem,1.5vw,1.6rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
+            {cap.title}
+          </h3>
+          {underline}
           <p
             className={`mt-5 text-[clamp(0.98rem,1vw,1.1rem)] font-bold leading-[1.3] tracking-[-0.015em] ${
               hero ? "text-white" : "text-ink"
@@ -413,9 +448,9 @@ export default function CapabilitiesView() {
           initial={reduce ? false : { opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE }}
-          className="mx-auto max-w-[22ch] text-[clamp(2.4rem,5.4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.038em] text-ink"
+          className="mx-auto max-w-[34ch] [text-wrap:balance] text-[clamp(2.4rem,5.4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.038em] text-ink"
         >
-          Four capabilities that build, test and modernize{" "}
+          Capabilities that build, test and modernize{" "}
           <span className="text-accent">enterprise technology</span>
         </motion.h1>
         <motion.p
