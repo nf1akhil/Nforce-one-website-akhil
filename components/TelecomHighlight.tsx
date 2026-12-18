@@ -101,18 +101,6 @@ export default function TelecomHighlight() {
             );
           })}
         </ul>
-
-        {/* Clients & projects — honest pending slot (real logos/images to be added) */}
-        <Reveal delay={0.1}>
-          <div className="mt-6 flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-paper/15 bg-paper/[0.02] px-6 py-10 text-center">
-            <div className="text-[12px] font-bold uppercase tracking-[0.16em] text-paper/55">
-              Telecom clients &amp; projects
-            </div>
-            <div className="max-w-[46ch] text-[11px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-paper/35">
-              Approved client logos, project pointers and expertise to be added
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

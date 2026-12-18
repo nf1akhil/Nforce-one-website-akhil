@@ -58,9 +58,9 @@ export default function Capabilities() {
             transition={{ duration: 0.8, ease }}
             className="max-w-[20ch] text-[clamp(1.6rem,3.1vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink"
           >
-            ONE ENGINEERING TEAM,
+            Engineering across
             <br />
-            MULTIPLE <span className="text-accent">SOLUTIONS</span>
+            the whole <span className="text-accent">stack</span>
           </motion.h2>
 
           <ul className="relative mt-[clamp(2rem,4.5vh,3rem)] flex flex-col">

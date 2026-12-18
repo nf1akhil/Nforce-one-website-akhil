@@ -10,7 +10,6 @@ import AboutHero from "@/components/AboutHero";
 import InnovationProducts from "@/components/InnovationProducts";
 import WhyNForceOne from "@/components/WhyNForceOne";
 import TelecomHighlight from "@/components/TelecomHighlight";
-import CaseStudies from "@/components/CaseStudies";
 import DeliveryModel from "@/components/DeliveryModel";
 import Testimonials from "@/components/Testimonials";
 import ContactCTA from "@/components/ContactCTA";
@@ -50,7 +49,6 @@ export default function Home() {
           approved client content is supplied. */}
       <WhyNForceOne />
       <TelecomHighlight />
-      <CaseStudies />
       <DeliveryModel />
       <Testimonials />
       <ContactCTA
