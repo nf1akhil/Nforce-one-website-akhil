@@ -34,12 +34,12 @@ export default function Navbar() {
           aria-label="NForce One, Let's Do IT!, home"
         >
           <Image
-            src="/images/NForce-logo-transparent.png"
+            src="/images/NForce-logo-nobg.png"
             alt=""
-            width={2048}
-            height={1466}
+            width={1822}
+            height={1009}
             priority
-            className="h-11 w-auto"
+            className="h-9 w-auto"
           />
         </Link>
 
