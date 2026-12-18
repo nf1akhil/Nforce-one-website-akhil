@@ -31,7 +31,7 @@ export default function ComingSoon({ title, blurb }: ComingSoonProps) {
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link
             href="/capabilities"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[15px] font-bold text-paper transition-transform duration-200 hover:-translate-y-0.5"
+            className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-6 py-3.5 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
           >
             Explore our capabilities
             <ArrowRight

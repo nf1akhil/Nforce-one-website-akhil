@@ -101,34 +101,37 @@ export default function InnovationProducts() {
                 <li
                   key={`${p.name}-${i}`}
                   aria-hidden={i >= PRODUCTS.length ? true : undefined}
-                  className="group/card mr-5 flex w-[80vw] max-w-[340px] shrink-0 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper transition-[transform,border-color] duration-300 hover:-translate-y-1.5 hover:border-ink/25 sm:w-[300px] lg:w-[320px]"
+                  className="group/card mr-5 flex w-[80vw] max-w-[340px] shrink-0 flex-col overflow-hidden rounded-2xl bg-graphite p-3 shadow-[0_22px_48px_-24px_rgba(8,8,8,0.5)] transition-[transform,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-[0_34px_62px_-26px_rgba(8,8,8,0.58)] sm:w-[300px] lg:w-[320px]"
                 >
-                  {/* Media slot — a purpose-built vector graphic of the product,
-                      drawn in the house palette. Swap for a real screenshot later. */}
-                  <div className="relative aspect-[16/10] overflow-hidden border-b border-ink/10 bg-ink/[0.02]">
+                  {/* Media window — the product's purpose-built vector graphic,
+                      framed as a screen inset into the dark card. Swap for a real
+                      screenshot later. */}
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-white ring-1 ring-white/10">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={p.image}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.04]"
                     />
-                    <span className="absolute bottom-3 left-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-paper text-ink shadow-sm">
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
-                    </span>
                   </div>
 
-                  {/* Copy */}
-                  <div className="flex flex-1 flex-col p-5 lg:p-6">
-                    <h3 className="text-[clamp(1.15rem,1.5vw,1.4rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-ink">
-                      {p.name}
-                    </h3>
-                    <p className="mt-2 text-[clamp(0.95rem,1.05vw,1.05rem)] font-medium leading-[1.5] text-ink/65">
+                  {/* Copy — on the dark surface */}
+                  <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-paper ring-1 ring-white/10 transition-colors duration-300 group-hover/card:bg-accent group-hover/card:ring-accent">
+                        <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
+                      </span>
+                      <h3 className="text-[clamp(1.15rem,1.5vw,1.4rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-paper">
+                        {p.name}
+                      </h3>
+                    </div>
+                    <p className="mt-3 text-[clamp(0.95rem,1.05vw,1.05rem)] font-medium leading-[1.5] text-paper/60">
                       {p.blurb}
                     </p>
                     <div className="mt-auto flex items-center gap-2 pt-6">
-                      <AccentMark className="h-2.5 w-2.5 shrink-0 text-ink/30" />
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.13em] text-ink/40">
+                      <AccentMark className="h-2.5 w-2.5 shrink-0 text-accent" />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.13em] text-paper/55">
                         {META}
                       </span>
                     </div>
@@ -153,7 +156,7 @@ export default function InnovationProducts() {
         <Reveal delay={0.12} className="mt-14 flex justify-center">
           <Link
             href="/contact"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-[15px] font-bold text-paper transition-transform duration-200 hover:-translate-y-0.5"
+            className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
           >
             Explore Our Products
             <ArrowRight
