@@ -7,6 +7,7 @@ import Hero from "@/components/Hero";
 import Capabilities from "@/components/Capabilities";
 import SharedHand from "@/components/SharedHand";
 import AboutHero from "@/components/AboutHero";
+import NForcePerspectives from "@/components/NForcePerspectives";
 import InnovationProducts from "@/components/InnovationProducts";
 import WhyNForceOne from "@/components/WhyNForceOne";
 import TelecomHighlight from "@/components/TelecomHighlight";
@@ -41,6 +42,10 @@ export default function Home() {
           the human hand points at three thumbnails, which then zoom open into
           full-size cards, all in one continuous pinned scene. */}
       <AboutHero sectionRef={aboutRef} progress={scrollYProgress} />
+      {/* NForce Perspectives — knowledge-sharing culture, shown as a split
+          editorial intro beside a wall of auto-scrolling sample post cards
+          (placeholders until real social graphics land). */}
+      <NForcePerspectives />
       {/* Innovation & products — the own-built products and accelerators, shown
           with honest "pending" media until each product's UI is confirmed. */}
       <InnovationProducts />

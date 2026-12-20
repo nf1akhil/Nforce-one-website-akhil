@@ -86,6 +86,34 @@ html.lenis body {
   animation: marquee-x var(--marquee-duration, 48s) linear infinite;
 }
 
+/* Vertical marquee — NForce Perspectives media wall. Each column stacks two
+   identical copies of its cards; translating the track by exactly one copy
+   (50% of the doubled height) and looping gives seamless, gapless motion with
+   no jump on restart. Adjacent columns run opposite directions (up / down);
+   each column's speed is set per-column via --marquee-duration. */
+@keyframes marquee-y-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes marquee-y-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.animate-marquee-y-up {
+  animation: marquee-y-up var(--marquee-duration, 30s) linear infinite;
+}
+.animate-marquee-y-down {
+  animation: marquee-y-down var(--marquee-duration, 30s) linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
