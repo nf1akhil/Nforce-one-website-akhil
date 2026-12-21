@@ -15,7 +15,7 @@ import {
   ChevronDown,
   Code2,
   Database,
-  Plus,
+  FlipHorizontal2,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
@@ -265,7 +265,7 @@ function CardFooter({
               : "border-ink/15 text-ink/55 group-hover:border-accent group-hover:text-accent group-focus-within:border-accent group-focus-within:text-accent"
           }`}
         >
-          <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
+          <FlipHorizontal2 className="h-3.5 w-3.5" strokeWidth={2.4} />
         </span>
       )}
     </div>
