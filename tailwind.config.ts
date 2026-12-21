@@ -12,8 +12,8 @@ const config: Config = {
         graphite: "#333333",
         paper: "#F5F5F5",
         accent: {
-          DEFAULT: "#D90000",
-          600: "#C40000",
+          DEFAULT: "#930100",
+          600: "#850100",
         },
       },
       fontFamily: {

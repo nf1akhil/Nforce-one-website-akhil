@@ -76,7 +76,7 @@ function Motif({ category, ...props }: { category: CategoryKey } & SVGProps<SVGS
     ...props,
   };
   const ink = "#080808";
-  const accent = "#D90000";
+  const accent = "#930100";
   switch (category) {
     case "ai":
       return (

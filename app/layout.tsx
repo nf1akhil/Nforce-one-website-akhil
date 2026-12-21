@@ -26,7 +26,7 @@ DIRECTION CONTRACT — NForce One hero (impeccable, pinned comp build)
 THESIS: The Michelangelo "creation" gesture rebuilt for engineering: a robotic hand
   and a human hand almost touching = machine + craft as one team. Refuses the generic
   SaaS card grid; the artwork IS the argument.
-OWN-WORLD: Off-white #F5F5F5 paper, ink #080808, single signal-red #D90000. Manrope
+OWN-WORLD: Off-white #F5F5F5 paper, ink #080808, single signal-red #930100. Manrope
   display at tight tracking. Hairline 1px separators, outline icons, thin orbital SVG +
   four-point stars. No gradient decoration, no cards.
 STORY: Visitor grasps "one team, many solutions", trusts the Quality Engineering core,
