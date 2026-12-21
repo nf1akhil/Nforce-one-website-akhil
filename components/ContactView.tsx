@@ -1,21 +1,19 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Phone, MapPin, Check, ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Phone, MapPin, Check, ArrowRight, ArrowLeft } from "lucide-react";
 import { EASE } from "./Reveal";
-import { AccentMark } from "./icons";
 
-/* The contact options from the brief (section 11). Picking one sets the
-   enquiry's area of interest; the value rides to submission via a hidden
-   input, so the pill row is the selector — no redundant <select>. */
+/* The contact options from the brief — the first question routes the enquiry to
+   the right team. */
 const INTERESTS = [
   "Discuss a Project",
   "Explore AI Solutions",
   "Improve Quality Engineering",
   "Discuss Telecom Transformation",
   "Explore Our Products",
-];
+] as const;
 
 const OFFICES = [
   { city: "Plano", region: "Texas, USA", role: "Client leadership & engineering" },
@@ -25,141 +23,279 @@ const OFFICES = [
 const PHONE_DISPLAY = "1-800-356-8933";
 const PHONE_HREF = "tel:+18003568933";
 
-type Errors = { name?: string; email?: string; message?: string };
+/* A distinct error red, separate from the brand red used for the primary action. */
+const ERROR_RED = "#d92d20";
+
+/* ───────────────────────── Step model ─────────────────────────
+   One question per card. Each step owns its prompt, input kind and the key it
+   writes into the single values object; the stepper walks the list in order. */
+type FormValues = {
+  interest: string;
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+};
+
+type StepKind = "choice" | "text" | "email" | "textarea";
+type StepDef = {
+  key: keyof FormValues;
+  kind: StepKind;
+  question: string;
+  help: string;
+  label?: string;
+  placeholder?: string;
+  autoComplete?: string;
+  options?: readonly string[];
+  optional?: boolean;
+};
+
+const STEPS: StepDef[] = [
+  {
+    key: "interest",
+    kind: "choice",
+    question: "What would you like to talk about?",
+    help: "Pick the closest — it points your note at the right team.",
+    options: INTERESTS,
+  },
+  {
+    key: "name",
+    kind: "text",
+    question: "Who are we speaking with?",
+    help: "Just your name, so we know who we're replying to.",
+    label: "Your name",
+    placeholder: "Jane Doe",
+    autoComplete: "name",
+  },
+  {
+    key: "email",
+    kind: "email",
+    question: "Where should we reply?",
+    help: "We'll reach out using this email, so use one you check.",
+    label: "Work email",
+    placeholder: "you@company.com",
+    autoComplete: "email",
+  },
+  {
+    key: "company",
+    kind: "text",
+    question: "Which company are you with?",
+    help: "Optional — skip it if you'd rather not say.",
+    label: "Company",
+    placeholder: "Company name",
+    autoComplete: "organization",
+    optional: true,
+  },
+  {
+    key: "message",
+    kind: "textarea",
+    question: "What are you trying to solve?",
+    help: "A line or two is plenty to get us started.",
+    label: "Your message",
+    placeholder: "We're taking an AI feature into production and need…",
+  },
+];
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(key: keyof FormValues, value: string): string {
+  const v = value.trim();
+  switch (key) {
+    case "interest":
+      return v ? "" : "Pick one so we can point you to the right team.";
+    case "name":
+      return v ? "" : "Please tell us your name.";
+    case "email":
+      if (!v) return "A business email helps us reply.";
+      return EMAIL_RE.test(v) ? "" : "That email doesn't look right.";
+    case "message":
+      return v ? "" : "Add a line on what you're trying to solve.";
+    default:
+      return ""; // company is optional
+  }
+}
+
+const EMPTY: FormValues = { interest: "", name: "", email: "", company: "", message: "" };
 
 export default function ContactView() {
   const reduce = useReducedMotion();
-  const [interest, setInterest] = useState(INTERESTS[0]);
-  const [errors, setErrors] = useState<Errors>({});
+
+  const [values, setValues] = useState<FormValues>(EMPTY);
+  const [step, setStep] = useState(0);
+  const [dir, setDir] = useState(1);
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
+  const current = STEPS[step];
+  const isLast = step === STEPS.length - 1;
+  const ready =
+    current.kind === "choice" ||
+    Boolean(current.optional) ||
+    values[current.key].trim().length > 0;
 
-    const next: Errors = {};
-    if (!name) next.name = "Please tell us your name.";
-    if (!email) next.email = "A business email helps us reply.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      next.email = "That email doesn't look right.";
-    if (!message) next.message = "Add a line on what you're trying to solve.";
+  // Move focus to the step's input whenever the card changes.
+  useEffect(() => {
+    if (!submitted && current.kind !== "choice") inputRef.current?.focus();
+  }, [step, submitted, current.kind]);
 
-    setErrors(next);
-    if (Object.keys(next).length === 0) setSubmitted(true);
+  function setValue(key: keyof FormValues, value: string) {
+    setValues((v) => ({ ...v, [key]: value }));
+    if (error) setError("");
   }
 
-  const rise = (delay: number, y = 18) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.85, ease: EASE, delay },
-        };
+  function advance() {
+    setDir(1);
+    setStep((s) => Math.min(s + 1, STEPS.length - 1));
+  }
+
+  function goNext() {
+    const err = validate(current.key, values[current.key]);
+    if (err) {
+      setError(err);
+      return;
+    }
+    setError("");
+    if (isLast) {
+      setSubmitted(true);
+      return;
+    }
+    advance();
+  }
+
+  function goBack() {
+    if (step === 0) return;
+    setError("");
+    setDir(-1);
+    setStep((s) => s - 1);
+  }
+
+  function skip() {
+    setError("");
+    advance();
+  }
+
+  // Single choice auto-advances to the next card after a brief confirm beat.
+  function selectChoice(option: string) {
+    setValues((v) => ({ ...v, interest: option }));
+    setError("");
+    if (reduce) {
+      advance();
+      return;
+    }
+    window.setTimeout(advance, 170);
+  }
+
+  function reset() {
+    setSubmitted(false);
+    setValues(EMPTY);
+    setStep(0);
+    setDir(1);
+    setError("");
+  }
+
+  const cardVariants = {
+    enter: (d: number) => ({ opacity: 0, x: d > 0 ? 34 : -34 }),
+    center: { opacity: 1, x: 0 },
+    exit: (d: number) => ({ opacity: 0, x: d > 0 ? -34 : 34 }),
+  };
 
   return (
     <section
       aria-labelledby="contact-heading"
       className="relative w-full bg-paper"
     >
-      <div className="mx-auto grid w-full max-w-shell items-start gap-x-16 gap-y-14 px-5 pt-[clamp(3.25rem,8vh,5.5rem)] pb-[clamp(4.5rem,11vh,7.5rem)] lg:grid-cols-[0.92fr_1.08fr] lg:px-10">
-        {/* ─────────────── Left: the pitch + direct lines ─────────────── */}
-        <div className="flex flex-col lg:pt-6">
-          <motion.h1
+      <div className="mx-auto w-full max-w-shell px-5 pt-[clamp(2.5rem,6vh,4.5rem)] pb-[clamp(4rem,10vh,7rem)] lg:px-10">
+        {/* Intro — the promise, with the direct lines kept up top */}
+        <div className="mx-auto mb-[clamp(2.5rem,6vh,4rem)] text-center">
+          <h1
             id="contact-heading"
-            {...rise(0, 22)}
-            className="max-w-[15ch] text-[clamp(2.4rem,5.4vw,4.4rem)] font-extrabold leading-[0.97] tracking-[-0.038em] text-ink"
+            className="whitespace-nowrap text-[clamp(1.05rem,4.3vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.038em] text-ink"
           >
-            Tell us what you&apos;re trying to{" "}
-            <span className="text-accent">solve</span>.
-          </motion.h1>
+            Book a <span className="text-accent">Free</span> Consultation now
+          </h1>
 
-          <motion.p
-            {...rise(0.1)}
-            className="mt-7 max-w-[46ch] text-[clamp(1.05rem,1.3vw,1.2rem)] font-medium leading-[1.6] text-ink/65"
-          >
-            Building a new product, modernizing an enterprise platform, raising
-            software quality or taking AI into production — start the
-            conversation and we&apos;ll bring the right engineers to it.
-          </motion.p>
-
-          <motion.div {...rise(0.2)} className="mt-11 flex flex-col gap-9">
-            <div className="border-t border-ink/12 pt-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink/60">
-                Talk to us directly
-              </p>
-              <a
-                href={PHONE_HREF}
-                className="group mt-3.5 inline-flex items-center gap-3 text-[clamp(1.35rem,2.1vw,1.85rem)] font-extrabold tracking-[-0.025em] text-ink"
-              >
-                <Phone
-                  className="h-5 w-5 text-accent"
-                  strokeWidth={2.1}
-                  aria-hidden="true"
-                />
-                <span className="border-b-2 border-transparent transition-colors duration-200 group-hover:border-accent">
+          <div className="mx-auto mt-9 grid max-w-[820px] gap-6 rounded-2xl bg-ink/[0.04] px-6 py-6 text-left ring-1 ring-ink/[0.05] sm:grid-cols-3 sm:px-10 sm:py-7">
+            <div className="flex items-start gap-3">
+              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">
+                  Talk to us
+                </p>
+                <a
+                  href={PHONE_HREF}
+                  className="mt-1 inline-block text-[16px] font-extrabold tracking-[-0.015em] text-ink transition-colors duration-200 hover:text-accent"
+                >
                   {PHONE_DISPLAY}
-                </span>
-              </a>
+                </a>
+              </div>
             </div>
-
-            <div className="border-t border-ink/12 pt-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink/60">
-                Offices
-              </p>
-              <ul className="mt-4 grid gap-5 sm:grid-cols-2">
-                {OFFICES.map((o) => (
-                  <li key={o.city} className="flex items-start gap-3">
-                    <MapPin
-                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
-                      strokeWidth={1.9}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="text-[15px] font-bold tracking-[-0.01em] text-ink">
-                        {o.city},{" "}
-                        <span className="text-ink/60">{o.region}</span>
-                      </p>
-                      <p className="mt-0.5 text-[13.5px] font-medium leading-[1.45] text-ink/60">
-                        {o.role}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
+            {OFFICES.map((o) => (
+              <div key={o.city} className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
+                <div>
+                  <p className="text-[15px] font-bold tracking-[-0.01em] text-ink">
+                    {o.city}, <span className="text-ink/55">{o.region}</span>
+                  </p>
+                  <p className="mt-0.5 text-[13.5px] font-medium leading-[1.45] text-ink/55">
+                    {o.role}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* ──────────── Right: the standout dark form panel ──────────── */}
+        {/* Segmented progress — one segment per step, filled up to the
+            current step. Hidden once the flow is complete. */}
+        {!submitted && (
+          <div
+            className="mx-auto mb-9 flex max-w-[860px] items-center justify-center gap-2"
+            role="progressbar"
+            aria-valuemin={1}
+            aria-valuemax={STEPS.length}
+            aria-valuenow={step + 1}
+            aria-label="Form progress"
+          >
+            {STEPS.map((s, i) => (
+              <motion.span
+                key={s.key}
+                className={`h-1.5 w-10 rounded-full sm:w-14 ${
+                  i <= step ? "bg-accent" : "bg-accent/20"
+                }`}
+                initial={false}
+                animate={{ opacity: 1 }}
+                transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* The card */}
         <motion.div
           {...(reduce
             ? {}
             : {
-                initial: { opacity: 0, y: 28 },
+                initial: { opacity: 0, y: 24 },
                 animate: { opacity: 1, y: 0 },
-                transition: { duration: 0.95, ease: EASE, delay: 0.18 },
+                transition: { duration: 0.8, ease: EASE },
               })}
-          className="relative overflow-hidden rounded-2xl bg-graphite p-6 shadow-[0_34px_80px_-42px_rgba(8,8,8,0.62)] sm:p-9 lg:p-10"
+          className="relative mx-auto flex min-h-[26rem] w-full max-w-[860px] flex-col rounded-[28px] bg-white p-7 shadow-[0_40px_90px_-50px_rgba(8,8,8,0.4)] ring-1 ring-ink/[0.06] sm:p-11 lg:p-14"
         >
           {submitted ? (
-            <div className="flex min-h-[22rem] flex-col items-start justify-center gap-4">
+            <div className="flex flex-1 flex-col items-start justify-center gap-5">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white">
                 <Check className="h-6 w-6" strokeWidth={2.4} aria-hidden="true" />
               </div>
-              <h2 className="text-[clamp(1.4rem,2vw,1.9rem)] font-extrabold tracking-[-0.025em] text-paper">
+              <h2 className="text-[clamp(1.8rem,3.4vw,2.7rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
                 Almost there.
               </h2>
-              <p className="max-w-[46ch] text-[15px] font-medium leading-[1.6] text-paper/70">
+              <p className="max-w-[50ch] text-[clamp(1rem,1.2vw,1.15rem)] font-medium leading-[1.6] text-ink/60">
                 This form isn&apos;t connected to a live inbox yet, so your
                 message hasn&apos;t been sent. Please call{" "}
                 <a
                   href={PHONE_HREF}
-                  className="font-bold text-paper underline decoration-accent decoration-2 underline-offset-2"
+                  className="font-bold text-ink underline decoration-accent decoration-2 underline-offset-2"
                 >
                   {PHONE_DISPLAY}
                 </a>{" "}
@@ -168,183 +304,205 @@ export default function ContactView() {
               </p>
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
-                className="mt-2 rounded-full border border-paper/25 px-6 py-3 text-[14px] font-bold text-paper transition-colors duration-200 hover:border-paper/55 hover:bg-paper/[0.06]"
+                onClick={reset}
+                className="mt-1 rounded-full border border-ink/20 px-6 py-3 text-[14px] font-bold text-ink transition-colors duration-200 hover:border-ink/55 hover:bg-ink/[0.04]"
               >
-                Back to the form
+                Start over
               </button>
             </div>
           ) : (
-            <>
-              <div className="flex items-center gap-2.5">
-                <AccentMark className="h-3.5 w-3.5 shrink-0 text-accent" />
-                <h2 className="text-[clamp(1.3rem,1.7vw,1.65rem)] font-extrabold tracking-[-0.025em] text-paper">
-                  Start the conversation
-                </h2>
-              </div>
-              <p className="mt-2 text-[14px] font-medium leading-[1.55] text-paper/60">
-                Short form, a real reply — usually within one business day.
-              </p>
+            <div className="flex flex-1 flex-col">
+              <AnimatePresence mode="wait" custom={dir} initial={false}>
+                <motion.div
+                  key={step}
+                  custom={dir}
+                  variants={reduce ? undefined : cardVariants}
+                  initial={reduce ? undefined : "enter"}
+                  animate={reduce ? undefined : "center"}
+                  exit={reduce ? undefined : "exit"}
+                  transition={{ duration: 0.32, ease: EASE }}
+                  className="flex flex-1 flex-col"
+                >
+                  {/* Prompt */}
+                  {current.kind === "choice" ? (
+                    <h2 className="text-[clamp(1.9rem,3.6vw,2.9rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
+                      {current.question}
+                    </h2>
+                  ) : (
+                    <h2
+                      id={`q-${current.key}`}
+                      className="text-[clamp(1.9rem,3.6vw,2.9rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
+                    >
+                      {current.question}
+                    </h2>
+                  )}
+                  <p className="mt-4 max-w-[54ch] text-[clamp(1.02rem,1.3vw,1.2rem)] font-medium leading-[1.55] text-ink/55">
+                    {current.help}
+                  </p>
 
-              <div className="mt-7">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-paper/55">
-                  I&apos;d like to
-                </p>
-                <ul className="mt-3.5 flex flex-wrap gap-2">
-                  {INTERESTS.map((item) => {
-                    const active = item === interest;
-                    return (
-                      <li key={item}>
+                  {/* Input */}
+                  <div className="mt-8">
+                    {current.kind === "choice" ? (
+                      <div
+                        role="group"
+                        aria-label={current.question}
+                        className="flex flex-col gap-2.5"
+                      >
+                        {current.options?.map((opt) => {
+                          const active = values.interest === opt;
+                          return (
+                            <button
+                              key={opt}
+                              type="button"
+                              onClick={() => selectChoice(opt)}
+                              aria-pressed={active}
+                              className={`group flex items-center justify-between gap-3 rounded-2xl border px-5 py-4 text-left text-[15.5px] font-semibold tracking-[-0.005em] transition-colors duration-200 ${
+                                active
+                                  ? "border-accent bg-accent/[0.06] text-ink"
+                                  : "border-ink/15 text-ink/80 hover:border-ink/40 hover:bg-ink/[0.02] hover:text-ink"
+                              }`}
+                            >
+                              <span>{opt}</span>
+                              <ArrowRight
+                                className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                                  active
+                                    ? "text-accent"
+                                    : "text-ink/30 group-hover:translate-x-0.5 group-hover:text-ink/60"
+                                }`}
+                                strokeWidth={2.2}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <>
+                        <label
+                          htmlFor={current.key}
+                          className="text-[14px] font-bold tracking-[-0.005em] text-ink"
+                        >
+                          {current.label}
+                          {current.optional && (
+                            <span className="ml-1.5 font-medium text-ink/45">
+                              (optional)
+                            </span>
+                          )}
+                        </label>
+
+                        {current.kind === "textarea" ? (
+                          <textarea
+                            id={current.key}
+                            name={current.key}
+                            ref={inputRef as React.RefObject<HTMLTextAreaElement>}
+                            rows={4}
+                            value={values[current.key]}
+                            placeholder={current.placeholder}
+                            onChange={(e) => setValue(current.key, e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                                e.preventDefault();
+                                goNext();
+                              }
+                            }}
+                            aria-invalid={error ? true : undefined}
+                            aria-describedby={error ? `${current.key}-error` : undefined}
+                            className="mt-2.5 w-full resize-y rounded-xl border bg-white px-4 py-3.5 text-[16px] font-medium text-ink caret-accent outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink/35 focus:ring-4 focus:ring-accent/15"
+                            style={{
+                              borderColor: error ? ERROR_RED : undefined,
+                            }}
+                          />
+                        ) : (
+                          <input
+                            id={current.key}
+                            name={current.key}
+                            ref={inputRef as React.RefObject<HTMLInputElement>}
+                            type={current.kind === "email" ? "email" : "text"}
+                            value={values[current.key]}
+                            placeholder={current.placeholder}
+                            autoComplete={current.autoComplete}
+                            onChange={(e) => setValue(current.key, e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                goNext();
+                              }
+                            }}
+                            aria-invalid={error ? true : undefined}
+                            aria-describedby={error ? `${current.key}-error` : undefined}
+                            className="mt-2.5 h-14 w-full rounded-xl border bg-white px-4 text-[16px] font-medium text-ink caret-accent outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink/35 focus:ring-4 focus:ring-accent/15"
+                            style={{
+                              borderColor: error ? ERROR_RED : undefined,
+                            }}
+                          />
+                        )}
+
+                        <p
+                          id={`${current.key}-error`}
+                          role="alert"
+                          className="mt-2.5 text-[14px] font-semibold"
+                          style={{
+                            color: ERROR_RED,
+                            visibility: error ? "visible" : "hidden",
+                          }}
+                        >
+                          {error || "\u00A0"}
+                        </p>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Actions — the choice step advances on selection, so it has
+                      no button row. */}
+                  {current.kind !== "choice" && (
+                    <div className="mt-auto flex items-center gap-4 pt-8">
+                      {step > 0 && (
                         <button
                           type="button"
-                          onClick={() => setInterest(item)}
-                          aria-pressed={active}
-                          className={`rounded-full border px-3.5 py-2 text-[13px] font-semibold tracking-[-0.005em] transition-colors duration-200 ${
-                            active
-                              ? "border-paper bg-paper text-ink"
-                              : "border-paper/20 text-paper/70 hover:border-paper/50 hover:text-paper"
-                          }`}
+                          onClick={goBack}
+                          className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink/50 transition-colors duration-200 hover:text-ink"
                         >
-                          {item}
+                          <ArrowLeft className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                          Back
                         </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+                      )}
 
-              <form
-                noValidate
-                onSubmit={handleSubmit}
-                className="mt-8 flex flex-col gap-5"
-              >
-                <input type="hidden" name="interest" value={interest} />
+                      <button
+                        type="button"
+                        onClick={goNext}
+                        aria-disabled={!ready}
+                        className={`group inline-flex items-center gap-3 rounded-full py-2.5 pl-7 pr-2.5 text-[15px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-600 ${
+                          ready ? "bg-accent" : "bg-accent/70"
+                        }`}
+                      >
+                        {isLast ? "Send message" : "Continue"}
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white">
+                          <ArrowRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                            strokeWidth={2.4}
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </button>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field
-                    id="name"
-                    name="name"
-                    label="Name"
-                    autoComplete="name"
-                    error={errors.name}
-                  />
-                  <Field
-                    id="email"
-                    name="email"
-                    type="email"
-                    label="Business email"
-                    autoComplete="email"
-                    error={errors.email}
-                  />
-                </div>
-
-                <Field
-                  id="company"
-                  name="company"
-                  label="Company"
-                  autoComplete="organization"
-                  optional
-                />
-
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="message"
-                    className="text-[13px] font-bold tracking-[-0.005em] text-paper"
-                  >
-                    What are you trying to solve?
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    aria-invalid={errors.message ? true : undefined}
-                    aria-describedby={errors.message ? "message-error" : undefined}
-                    className={`resize-y rounded-xl border bg-ink/25 px-4 py-3 text-[15px] font-medium text-paper caret-accent outline-none transition-colors duration-200 focus:ring-2 focus:ring-accent/50 ${
-                      errors.message
-                        ? "border-[#ff7a7a]/70 focus:border-[#ff7a7a]"
-                        : "border-paper/15 focus:border-accent"
-                    }`}
-                  />
-                  {errors.message && (
-                    <p
-                      id="message-error"
-                      className="text-[13px] font-semibold text-[#ff7a7a]"
-                    >
-                      {errors.message}
-                    </p>
+                      {current.optional && !isLast && (
+                        <button
+                          type="button"
+                          onClick={skip}
+                          className="text-[14px] font-bold text-ink/45 transition-colors duration-200 hover:text-ink"
+                        >
+                          Skip
+                        </button>
+                      )}
+                    </div>
                   )}
-                </div>
-
-                <button
-                  type="submit"
-                  className="group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-[15px] font-bold text-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-600"
-                >
-                  Send message
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    strokeWidth={2.4}
-                    aria-hidden="true"
-                  />
-                </button>
-                <p className="text-[12.5px] font-medium leading-[1.5] text-paper/55">
-                  We&apos;ll only use your details to reply. No lengthy forms, no
-                  spam.
-                </p>
-              </form>
-            </>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           )}
         </motion.div>
+
       </div>
     </section>
-  );
-}
-
-function Field({
-  id,
-  name,
-  label,
-  type = "text",
-  autoComplete,
-  error,
-  optional,
-}: {
-  id: string;
-  name: string;
-  label: string;
-  type?: string;
-  autoComplete?: string;
-  error?: string;
-  optional?: boolean;
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label
-        htmlFor={id}
-        className="text-[13px] font-bold tracking-[-0.005em] text-paper"
-      >
-        {label}
-        {optional && (
-          <span className="ml-1.5 font-medium text-paper/50">(optional)</span>
-        )}
-      </label>
-      <input
-        id={id}
-        name={name}
-        type={type}
-        autoComplete={autoComplete}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-        className={`h-12 rounded-xl border bg-ink/25 px-4 text-[15px] font-medium text-paper caret-accent outline-none transition-colors duration-200 focus:ring-2 focus:ring-accent/50 ${
-          error
-            ? "border-[#ff7a7a]/70 focus:border-[#ff7a7a]"
-            : "border-paper/15 focus:border-accent"
-        }`}
-      />
-      {error && (
-        <p id={`${id}-error`} className="text-[13px] font-semibold text-[#ff7a7a]">
-          {error}
-        </p>
-      )}
-    </div>
   );
 }
