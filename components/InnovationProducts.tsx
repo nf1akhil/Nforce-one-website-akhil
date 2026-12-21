@@ -6,7 +6,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ShieldCheck,
-  Compass,
   Trophy,
   Zap,
   ListChecks,
@@ -35,7 +34,6 @@ type Product = {
  */
 const PRODUCTS: Product[] = [
   { name: "QForce AI", blurb: "Automation testing tool.", icon: ShieldCheck, image: "/images/products/qforce-ai.svg" },
-  { name: "Ask Navi", blurb: "Enterprise knowledge assistant.", icon: Compass, image: "/images/products/ask-navi.svg" },
   { name: "NForce Arena", blurb: "Tournament management application.", icon: Trophy, image: "/images/products/nforce-arena.svg" },
   { name: "AIKTRA", blurb: "Assistant platform & software management tools.", icon: Zap, image: "/images/products/aiktra.svg" },
   { name: "NForce Traction", blurb: "Keep track of all your tasks.", icon: ListChecks, image: "/images/products/nforce-traction.svg" },

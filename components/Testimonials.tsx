@@ -31,7 +31,7 @@ export default function Testimonials() {
           </div>
         </Reveal>
 
-        <div className="mt-12 max-w-[46rem]">
+        <div className="mt-5 max-w-[46rem]">
           <Reveal>
             <h2
               id="testimonials-heading"
@@ -64,19 +64,13 @@ export default function Testimonials() {
                 Approved client testimonial pending
               </p>
 
-              {/* Attribution — avatar + name slot */}
-              <div className="mt-auto flex items-center gap-3 pt-8">
-                <span
-                  className="h-10 w-10 shrink-0 rounded-full border border-ink/10 bg-ink/[0.05]"
-                  aria-hidden="true"
-                />
-                <div>
-                  <div className="text-[12px] font-bold uppercase tracking-[0.13em] text-ink/55">
-                    Client name
-                  </div>
-                  <div className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.13em] text-ink/35">
-                    Role · on approval
-                  </div>
+              {/* Attribution — name slot (no profile image) */}
+              <div className="mt-auto pt-8">
+                <div className="text-[12px] font-bold uppercase tracking-[0.13em] text-ink/55">
+                  Client name
+                </div>
+                <div className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.13em] text-ink/35">
+                  Role · on approval
                 </div>
               </div>
             </motion.li>

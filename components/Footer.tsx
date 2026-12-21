@@ -1,7 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Instagram, Youtube, Linkedin, type LucideIcon } from "lucide-react";
 
 type FooterLink = { label: string; href: string };
+
+type SocialLink = { label: string; href: string; icon: LucideIcon };
+
+// Social profiles. Replace "#" with NForce One's real profile URLs to make these
+// live (external-link attributes are applied automatically).
+const SOCIAL_LINKS: SocialLink[] = [
+  { label: "Instagram", href: "#", icon: Instagram },
+  { label: "YouTube", href: "#", icon: Youtube },
+  { label: "LinkedIn", href: "#", icon: Linkedin },
+];
 
 const CAPABILITY_LINKS: FooterLink[] = [
   { label: "AI & Agentic Solutions", href: "/capabilities#ai-agentic-solutions" },
@@ -64,6 +75,28 @@ export default function Footer() {
               platforms and enterprise systems, with Quality Engineering at the
               core.
             </p>
+
+            {/* Social profiles */}
+            <ul className="mt-7 flex items-center gap-3">
+              {SOCIAL_LINKS.map((social) => {
+                const Icon = social.icon;
+                const isExternal = social.href.startsWith("http");
+                return (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      aria-label={social.label}
+                      {...(isExternal
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-paper/15 text-paper/70 transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-paper"
+                    >
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <FooterColumn heading="Capabilities" links={CAPABILITY_LINKS} />

@@ -82,7 +82,7 @@ export default function WhyNForceOne() {
           </div>
         </Reveal>
 
-        <div className="mt-12 max-w-[46rem]">
+        <div className="mt-5 max-w-[46rem]">
           <Reveal>
             <h2
               id="why-heading"
