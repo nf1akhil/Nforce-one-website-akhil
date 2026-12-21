@@ -98,33 +98,32 @@ export default function DeliveryModel() {
           <div className="mx-auto max-w-[46rem] text-center">
             <h2
               id="delivery-heading"
-              className="text-balance text-[clamp(1.9rem,3.6vw,3.2rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
+              className="text-[clamp(1.9rem,3.6vw,3.2rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
             >
-              One team. <span className="text-accent">Built around</span> your
-              business.
+              One team.
+              <br />
+              <span className="text-accent">Built around</span> your business.
             </h2>
+            <p className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12.5px] font-bold uppercase tracking-[0.16em] text-ink/70">
+              <span>Plano, USA</span>
+              <span className="h-px w-6 bg-ink/20" aria-hidden="true" />
+              <AccentMark className="h-2 w-2 text-accent" />
+              <span className="h-px w-6 bg-ink/20" aria-hidden="true" />
+              <span>Hyderabad, India</span>
+            </p>
           </div>
         </Reveal>
 
-        {/* Two columns: where we operate / how we operate */}
-        <div className="mt-10 grid grid-cols-1 gap-x-16 gap-y-14 lg:mt-14 lg:grid-cols-2">
+        {/* Two sections, each in its own container: where we operate / how we operate */}
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8">
           {/* Where we operate */}
-          <div>
+          <div className="rounded-3xl bg-ink/[0.035] p-6 sm:p-8">
             <Reveal>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2.5 border-b border-ink/10 pb-5">
-                <h3 className="text-[clamp(1.3rem,1.9vw,1.6rem)] font-extrabold tracking-[-0.025em] text-ink">
-                  Where we operate
-                </h3>
-                <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/40">
-                  <span className="text-ink/70">Plano, US</span>
-                  <span className="h-px w-6 bg-ink/20" aria-hidden="true" />
-                  <AccentMark className="h-2 w-2 text-accent" />
-                  <span className="h-px w-6 bg-ink/20" aria-hidden="true" />
-                  <span className="text-ink/70">Hyderabad, India</span>
-                </div>
-              </div>
+              <h3 className="pb-5 text-center text-[clamp(1.3rem,1.9vw,1.6rem)] font-extrabold tracking-[-0.025em] text-ink">
+                Where we operate
+              </h3>
             </Reveal>
-            <ul className="mt-6 flex flex-col gap-4">
+            <ul className="flex flex-col gap-4">
               {DELIVERY_MODELS.map((model, i) => (
                 <ModelCard
                   key={model.title}
@@ -137,15 +136,13 @@ export default function DeliveryModel() {
           </div>
 
           {/* How we operate */}
-          <div>
+          <div className="rounded-3xl bg-ink/[0.035] p-6 sm:p-8">
             <Reveal>
-              <div className="flex items-baseline border-b border-ink/10 pb-5">
-                <h3 className="text-[clamp(1.3rem,1.9vw,1.6rem)] font-extrabold tracking-[-0.025em] text-ink">
-                  How we operate
-                </h3>
-              </div>
+              <h3 className="pb-5 text-center text-[clamp(1.3rem,1.9vw,1.6rem)] font-extrabold tracking-[-0.025em] text-ink">
+                How we operate
+              </h3>
             </Reveal>
-            <ul className="mt-6 flex flex-col gap-4">
+            <ul className="flex flex-col gap-4">
               {ENGAGEMENT_MODELS.map((model, i) => (
                 <ModelCard
                   key={model.title}

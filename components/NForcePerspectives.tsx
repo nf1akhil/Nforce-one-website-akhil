@@ -2,7 +2,7 @@
 
 import { type CSSProperties, type SVGProps } from "react";
 import Link from "next/link";
-import { ArrowRight, Linkedin } from "lucide-react";
+import { ArrowRight, Share2 } from "lucide-react";
 import Reveal from "./Reveal";
 import { AccentMark } from "./icons";
 
@@ -226,7 +226,7 @@ export default function NForcePerspectives() {
           <Reveal delay={0.06}>
             <h2
               id="perspectives-heading"
-              className="mt-8 text-[clamp(2.1rem,4.4vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-ink"
+              className="mt-5 text-[clamp(2.1rem,4.4vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-ink"
             >
               NForce <span className="text-accent">Perspectives</span>
             </h2>
@@ -244,7 +244,7 @@ export default function NForcePerspectives() {
               <Link
                 href={LINKEDIN_URL}
                 {...externalProps}
-                className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-6 py-3.5 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-accent px-6 py-3.5 text-[15px] font-bold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-600 hover:bg-accent-600"
               >
                 Explore Our Insights
                 <ArrowRight
@@ -257,8 +257,8 @@ export default function NForcePerspectives() {
                 {...externalProps}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3.5 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-ink/[0.04]"
               >
-                <Linkedin className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                Follow Us on LinkedIn
+                <Share2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                Follow Our Social Media
               </Link>
             </div>
           </Reveal>

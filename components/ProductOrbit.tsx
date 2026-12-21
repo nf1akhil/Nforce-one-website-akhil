@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ShieldCheck,
-  Compass,
   Trophy,
   Zap,
   ListChecks,
@@ -22,7 +21,6 @@ type OrbitProduct = {
 /** Every own-built product, each with a symbol designated from what it is. */
 const PRODUCTS: OrbitProduct[] = [
   { name: "QForce AI", icon: ShieldCheck },
-  { name: "Ask Navi", icon: Compass },
   { name: "NForce Arena", icon: Trophy },
   { name: "AIKTRA", icon: Zap },
   { name: "NForce Traction", icon: ListChecks },
@@ -80,7 +78,7 @@ export default function ProductOrbit({ className = "" }: { className?: string })
             cx="50"
             cy="50"
             r="38"
-            stroke="#080808"
+            stroke="#292929"
             strokeWidth="5"
             strokeLinecap="round"
             strokeDasharray="111.4 127.4"
@@ -90,7 +88,7 @@ export default function ProductOrbit({ className = "" }: { className?: string })
 
         {/* Center signature mark (sits on the seam / right edge) */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <AccentMark className="h-4 w-4 text-accent" />
+          <AccentMark className="h-4 w-4 text-[#B5121B]" />
         </div>
 
         {/* The spinning ring carries the product cards */}
@@ -118,15 +116,15 @@ export default function ProductOrbit({ className = "" }: { className?: string })
                       animate={spinBack(angle)}
                       transition={loop}
                       style={reduce ? { rotate: -angle } : undefined}
-                      className="relative flex aspect-square w-[clamp(84px,8.5vw,112px)] flex-col items-center justify-center gap-1.5 rounded-full border border-ink/10 bg-paper px-2 text-center shadow-[0_14px_34px_-20px_rgba(8,8,8,0.55)]"
+                      className="group/node relative flex aspect-square w-[clamp(84px,8.5vw,112px)] flex-col items-center justify-center gap-1.5 rounded-full border border-[#E3E3E3] bg-white px-2 text-center shadow-[0_14px_34px_-20px_rgba(8,8,8,0.55)] transition-colors duration-300 hover:border-[#B5121B] hover:bg-[#FFF1F1]"
                     >
-                      <AccentMark className="absolute left-1/2 top-2 h-2 w-2 -translate-x-1/2 text-accent" />
+                      <AccentMark className="absolute left-1/2 top-2 h-2 w-2 -translate-x-1/2 text-[#B5121B]" />
                       <Icon
-                        className="mt-1.5 h-[18px] w-[18px] text-ink/70"
+                        className="mt-1.5 h-[18px] w-[18px] text-[#414141] transition-colors duration-300 group-hover/node:text-[#B5121B]"
                         strokeWidth={1.9}
                         aria-hidden="true"
                       />
-                      <span className="text-[clamp(9.5px,0.72vw,11px)] font-extrabold leading-[1.1] tracking-[-0.01em] text-ink">
+                      <span className="text-[clamp(9.5px,0.72vw,11px)] font-extrabold leading-[1.1] tracking-[-0.01em] text-[#171717]">
                         {p.name}
                       </span>
                     </motion.div>

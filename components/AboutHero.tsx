@@ -90,7 +90,7 @@ function EvolutionCopy() {
   return (
     <div className="max-w-[46ch]">
       <SectionLabel>{EVOLUTION.label}</SectionLabel>
-      <h2 className="mt-7 text-[clamp(1.7rem,3.2vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
+      <h2 className="mt-5 text-[clamp(1.7rem,3.2vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
         {EVOLUTION.heading[0]}
         <span className="text-accent">{EVOLUTION.heading[1]}</span>
       </h2>
