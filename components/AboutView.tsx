@@ -1,14 +1,35 @@
 "use client";
 
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
+import Image from "next/image";
+import { ShieldCheck, Globe2, Boxes, type LucideIcon } from "lucide-react";
 import Reveal, { EASE } from "./Reveal";
-import PrincipleRow, { type Principle } from "./PrincipleRow";
-import { AccentMark } from "./icons";
+import { motion, useReducedMotion } from "framer-motion";
 
-/* The evolution the brief asks us to make explicit (section 9):
-   from a Quality Engineering foundation into Digital Engineering and AI. */
+/* ───────────────────────── Content (product truth) ─────────────────────────
+   Existing NForce One About content, preserved. The redesign changes layout and
+   typography only — no company facts invented. */
+
+type Highlight = { icon: LucideIcon; title: string; body: string };
+const HIGHLIGHTS: Highlight[] = [
+  {
+    icon: ShieldCheck,
+    title: "20+ Years of Quality Engineering",
+    body: "More than two decades testing mission-critical software across telecom, payments, POS, IoT and enterprise systems. Reliability is where we started, not an afterthought.",
+  },
+  {
+    icon: Globe2,
+    title: "US + India Delivery",
+    body: "US-based client leadership in Plano, Texas with engineering and delivery scale in Hyderabad, India — accountability and reach under one team.",
+  },
+  {
+    icon: Boxes,
+    title: "Our Own Products & Accelerators",
+    body: "We build our own products and accelerators from the same engineering discipline we bring to every client engagement.",
+  },
+];
+
+/* The evolution the company has made explicit: from a Quality Engineering
+   foundation into Digital Engineering and AI. Era labels carry the sequence. */
 type Phase = { era: string; title: string; body: string };
 const EVOLUTION: Phase[] = [
   {
@@ -28,53 +49,14 @@ const EVOLUTION: Phase[] = [
   },
 ];
 
-/* Concrete differentiators from the brief (section D), used as what we stand
-   for — deliberately not generic "innovation and excellence" statements. Each
-   number is filled with a real NForce One team photograph; `focus` frames the
-   faces inside the glyphs. */
-const PRINCIPLES: Principle[] = [
-  {
-    title: "Quality Engineering is in our DNA",
-    body: "Two decades of it. Reliability and release confidence are where we started, not an afterthought.",
-    image: "/images/team/nforceone-team-office.jpg",
-    focus: "48% 42%",
-  },
-  {
-    title: "We build AI and we test AI",
-    body: "We ship AI applications and agents, and we bring real assurance to them — evaluation, safety and regression.",
-    image: "/images/team/team-collaboration.jpg",
-    focus: "36% 64%",
-  },
-  {
-    title: "Deep telecom domain experience",
-    body: "OSS/BSS, customer experience, network and field operations — we know the systems telecom runs on.",
-    image: "/images/team/team-support-desk.jpg",
-    focus: "45% 50%",
-  },
-  {
-    title: "We develop our own products",
-    body: "Our own products and accelerators, built from the same engineering we bring to clients.",
-    image: "/images/team/team-workstations.jpg",
-    focus: "40% 42%",
-  },
-  {
-    title: "US leadership, India delivery scale",
-    body: "US-based client leadership with engineering and delivery teams in India — accountability and scale together.",
-    image: "/images/team/nforceone-team-office.jpg",
-    focus: "74% 46%",
-  },
-];
-
-type Office = { city: string; region: string; role: string };
-const OFFICES: Office[] = [
-  { city: "Plano", region: "Texas, USA", role: "Client leadership & engineering" },
-  { city: "Hyderabad", region: "India", role: "Engineering & delivery scale" },
-];
-
-const HERO_FACTS = [
-  "20+ years of Quality Engineering",
-  "US + India delivery",
-  "Our own products & accelerators",
+/* Real NForce One team photographs from the project assets. No individual names
+   or designations exist yet, so none are invented. */
+type Scene = { src: string; caption: string };
+const TEAM: Scene[] = [
+  { src: "/images/team/nforceone-team-office.jpg", caption: "At the office" },
+  { src: "/images/team/team-collaboration.jpg", caption: "Engineers collaborating" },
+  { src: "/images/team/team-support-desk.jpg", caption: "Support & operations" },
+  { src: "/images/team/team-workstations.jpg", caption: "Engineering workstations" },
 ];
 
 export default function AboutView() {
@@ -83,210 +65,108 @@ export default function AboutView() {
   return (
     <>
       {/* ───────────────────────── Hero ───────────────────────── */}
-      <section className="relative w-full overflow-hidden bg-paper">
-        <div className="mx-auto w-full max-w-shell px-5 pt-[clamp(3.5rem,9vh,6rem)] pb-[clamp(3rem,7vh,5rem)] lg:px-10">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="flex items-center gap-4"
-          >
-            <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
-              About NForce One
-            </span>
-            <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
-          </motion.div>
-
-          <motion.h1
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: EASE, delay: 0.08 }}
-            className="mt-10 max-w-[20ch] text-[clamp(2.2rem,5.2vw,4.3rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink"
-          >
-            Built on engineering experience. Focused on{" "}
-            <span className="text-accent">what comes next</span>.
-          </motion.h1>
-
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: EASE, delay: 0.16 }}
-            className="mt-6 max-w-[62ch] text-[clamp(1.05rem,1.35vw,1.25rem)] font-medium leading-[1.6] text-ink/65"
-          >
-            NForce One is an enterprise technology partner built on more than two
-            decades of Quality Engineering experience. Today, we bring together
-            AI, Digital Engineering, Quality Engineering and enterprise
-            technology to help businesses build, modernize and scale with
-            confidence.
-          </motion.p>
-
+      <section className="w-full bg-paper pt-[clamp(1.25rem,3vh,2rem)]">
+        <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: EASE, delay: 0.24 }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+            transition={{ duration: 0.9, ease: EASE }}
+            className="relative h-[clamp(340px,46vw,440px)] w-full overflow-hidden rounded-[22px]"
           >
-            <Link
-              href="/contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
-            >
-              Talk to an Expert
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                strokeWidth={2.2}
-              />
-            </Link>
-            <Link
-              href="/capabilities"
-              className="inline-flex items-center justify-center rounded-full border border-ink/20 px-7 py-4 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/55 hover:bg-ink/[0.04]"
-            >
-              Explore Capabilities
-            </Link>
+            <Image
+              src="/images/about-office-hero.png"
+              alt="The NForce One delivery hub in Hyderabad, India, at dusk"
+              fill
+              priority
+              sizes="(max-width: 1680px) 100vw, 1680px"
+              className="object-cover object-center"
+            />
+            {/* Dark overlay so the white heading stays clearly readable */}
+            <div className="absolute inset-0 bg-ink/50" aria-hidden="true" />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/25 to-ink/40"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-0 flex items-center justify-center px-6">
+              <h1 className="text-center text-[clamp(2.6rem,7vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-paper">
+                About Us
+              </h1>
+            </div>
           </motion.div>
-
-          <motion.ul
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: EASE, delay: 0.32 }}
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
-          >
-            {HERO_FACTS.map((fact) => (
-              <li key={fact} className="flex items-center gap-2.5">
-                <AccentMark className="h-2.5 w-2.5 shrink-0 text-accent" />
-                <span className="text-[13px] font-semibold tracking-[-0.005em] text-ink/70">
-                  {fact}
-                </span>
-              </li>
-            ))}
-          </motion.ul>
         </div>
       </section>
 
-      {/* ──────────────── Our evolution (dark band, timeline) ──────────────── */}
+      {/* ──────────────── Company introduction + highlights ──────────────── */}
+      <section className="w-full bg-paper py-[clamp(3.5rem,9vh,6.5rem)]">
+        <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
+          <div className="max-w-[60rem]">
+            <Reveal>
+              <h2 className="text-[clamp(1.9rem,4vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink">
+                Built on engineering experience.{" "}
+                <span className="text-ink/50">Focused on what comes next.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <p className="mt-7 max-w-[65ch] text-[clamp(1.05rem,1.35vw,1.3rem)] font-medium leading-[1.65] text-ink/65">
+                NForce One is an enterprise technology partner built on more than
+                two decades of Quality Engineering experience. Today, we bring
+                together AI, Digital Engineering, Quality Engineering and
+                enterprise technology to help businesses build, modernize and
+                scale with confidence.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-[clamp(2.75rem,6vh,4.5rem)] grid gap-5 md:grid-cols-3">
+            {HIGHLIGHTS.map((h, i) => {
+              const Icon = h.icon;
+              return (
+                <Reveal key={h.title} delay={0.06 * i}>
+                  <article className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_22px_48px_-30px_rgba(8,8,8,0.5)] lg:p-8">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-ink text-paper">
+                      <Icon className="h-6 w-6" strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-7 text-[clamp(1.15rem,1.5vw,1.4rem)] font-bold leading-[1.18] tracking-[-0.02em] text-ink">
+                      {h.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] font-medium leading-[1.55] text-ink/60">
+                      {h.body}
+                    </p>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ──────────────── Our evolution (editorial three columns) ──────────────── */}
       <section
         aria-labelledby="evolution-heading"
-        className="relative z-10 w-full border-y border-ink bg-ink py-[clamp(4.5rem,12vh,8rem)] text-paper"
+        className="w-full border-t border-ink/10 bg-white py-[clamp(4rem,10vh,7rem)]"
       >
         <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
           <Reveal>
-            <div className="flex items-center gap-4">
-              <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-paper/45">
-                Our evolution
-              </span>
-              <span className="h-px flex-1 bg-paper/15" aria-hidden="true" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.06}>
             <h2
               id="evolution-heading"
-              className="mt-10 max-w-[24ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-paper"
+              className="max-w-[20ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink"
             >
               From a Quality Engineering foundation to AI.
             </h2>
           </Reveal>
 
-          <ol className="mt-14 flex flex-col border-t border-paper/15">
+          <div className="mt-[clamp(2.75rem,6vh,4.5rem)] grid gap-x-8 gap-y-12 md:grid-cols-3">
             {EVOLUTION.map((phase, i) => (
               <Reveal key={phase.title} delay={0.06 * i}>
-                <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-5 border-b border-paper/12 py-[clamp(2rem,4vh,3rem)] lg:grid-cols-[auto_minmax(0,0.5fr)_minmax(0,1fr)] lg:gap-x-10">
-                  <span className="relative z-10 mt-1.5 flex h-4 w-4 items-center justify-center">
-                    <AccentMark className="h-4 w-4 text-accent" />
+                <div className="flex h-full flex-col border-t-2 border-ink/80 pt-6">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-accent">
+                    {phase.era}
                   </span>
-                  <div className="flex min-w-0 flex-col gap-4 lg:contents">
-                    <div className="min-w-0">
-                      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-paper/45">
-                        {phase.era}
-                      </span>
-                      <h3 className="mt-2 text-[clamp(1.5rem,2.4vw,2.2rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-paper">
-                        {phase.title}
-                      </h3>
-                    </div>
-                    <p className="min-w-0 max-w-[52ch] text-[clamp(1rem,1.15vw,1.15rem)] font-medium leading-[1.6] text-paper/65">
-                      {phase.body}
-                    </p>
-                  </div>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ──────────────── What we stand for ──────────────── */}
-      <section
-        aria-labelledby="principles-heading"
-        className="relative w-full bg-paper py-[clamp(4.5rem,11vh,7.5rem)]"
-      >
-        <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
-          <div className="mx-auto max-w-5xl">
-            <Reveal>
-              <div className="flex items-center gap-4">
-                <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
-                  What we stand for
-                </span>
-                <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
-              </div>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <h2
-                id="principles-heading"
-                className="mt-10 max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
-              >
-                Five things that actually make us different.
-              </h2>
-            </Reveal>
-
-            <div className="mt-14 border-t border-ink/12">
-              {PRINCIPLES.map((principle, i) => (
-                <PrincipleRow key={principle.title} principle={principle} index={i} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────── Delivery presence (US + India) ──────────────── */}
-      <section
-        aria-labelledby="presence-heading"
-        className="relative w-full border-t border-ink/10 bg-paper py-[clamp(4.5rem,11vh,7.5rem)]"
-      >
-        <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
-          <Reveal>
-            <div className="flex items-center gap-4">
-              <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
-                Delivery presence
-              </span>
-              <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2
-              id="presence-heading"
-              className="mt-10 max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
-            >
-              One team across the US and India.
-            </h2>
-          </Reveal>
-
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {OFFICES.map((office, i) => (
-              <Reveal key={office.city} delay={0.06 * i}>
-                <div className="flex h-full flex-col gap-5 rounded-2xl border border-ink/12 bg-ink/[0.015] p-7">
-                  <MapPin className="h-6 w-6 text-accent" strokeWidth={1.9} aria-hidden="true" />
-                  <div>
-                    <h3 className="text-[clamp(1.4rem,2vw,1.9rem)] font-extrabold leading-[1.1] tracking-[-0.025em] text-ink">
-                      {office.city}
-                    </h3>
-                    <p className="mt-1 text-[14px] font-semibold uppercase tracking-[0.12em] text-ink/45">
-                      {office.region}
-                    </p>
-                  </div>
-                  <p className="mt-auto text-[15px] font-medium leading-[1.5] text-ink/65">
-                    {office.role}
+                  <h3 className="mt-3 text-[clamp(1.4rem,2.2vw,1.9rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink">
+                    {phase.title}
+                  </h3>
+                  <p className="mt-4 max-w-[42ch] text-[15.5px] font-medium leading-[1.6] text-ink/60">
+                    {phase.body}
                   </p>
                 </div>
               </Reveal>
@@ -295,49 +175,49 @@ export default function AboutView() {
         </div>
       </section>
 
-      {/* ──────────────── Leadership (honest pending slot) ──────────────── */}
+      {/* ──────────────── Our team (real photographs) ──────────────── */}
       <section
-        aria-labelledby="leadership-heading"
-        className="relative w-full border-t border-ink/10 bg-paper py-[clamp(4.5rem,11vh,7.5rem)]"
+        aria-labelledby="team-heading"
+        className="w-full border-t border-ink/10 bg-paper py-[clamp(4rem,10vh,7rem)]"
       >
         <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
           <Reveal>
-            <div className="flex items-center gap-4">
-              <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
-                Leadership
-              </span>
-              <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.06}>
             <h2
-              id="leadership-heading"
-              className="mt-10 max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
+              id="team-heading"
+              className="max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink"
             >
-              The people accountable for the work.
+              The people behind the engineering.
             </h2>
           </Reveal>
-
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[0, 1, 2, 3].map((n) => (
-              <Reveal key={n} delay={0.05 * n}>
-                <li className="flex h-full flex-col gap-4 rounded-2xl border border-dashed border-ink/20 bg-ink/[0.015] p-5">
-                  <div className="aspect-square w-full rounded-xl border border-ink/10 bg-ink/[0.04]" aria-hidden="true" />
-                  <div className="flex flex-col gap-2">
-                    <div className="h-3 w-3/5 rounded-full bg-ink/12" aria-hidden="true" />
-                    <div className="h-2.5 w-2/5 rounded-full bg-ink/10" aria-hidden="true" />
-                  </div>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-
-          <Reveal delay={0.1}>
-            <p className="mt-6 text-[12px] font-medium uppercase tracking-[0.14em] text-ink/40">
-              Leadership profiles and photographs to be added.
+          <Reveal delay={0.06}>
+            <p className="mt-5 max-w-[60ch] text-[clamp(1rem,1.2vw,1.2rem)] font-medium leading-[1.6] text-ink/60">
+              One team across Plano and Hyderabad — engineers, testers and product
+              builders who bring the same discipline to every release.
             </p>
           </Reveal>
+
+          <div className="mt-[clamp(2.75rem,6vh,4.5rem)] grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+            {TEAM.map((m, i) => (
+              <Reveal key={m.src} delay={0.05 * i}>
+                <figure className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-ink/10">
+                  <Image
+                    src={m.src}
+                    alt={`NForce One — ${m.caption}`}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <figcaption className="absolute bottom-0 left-0 p-4 text-[12.5px] font-bold uppercase tracking-[0.12em] text-paper lg:p-5">
+                    {m.caption}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </>

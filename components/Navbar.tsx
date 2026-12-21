@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
+  { label: "Home", href: "/" },
   { label: "Capabilities", href: "/capabilities" },
   { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
@@ -19,15 +20,18 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // Each item owns a dedicated page; the active item is the current route.
-  // The home landing page is intentionally not represented in the nav.
+  // Each item owns a route; the active item is the current one. Home ("/") is
+  // matched exactly so it lights up only on the landing page, never on the
+  // nested routes that all share "/" as a prefix.
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-paper/10 bg-graphite shadow-lg shadow-ink/20">
       <nav className="mx-auto flex h-16 max-w-shell items-center justify-between px-5 lg:px-10">
-        {/* Brand lockup — the only path back to the landing page */}
+        {/* Brand lockup — also links to the landing page */}
         <Link
           href="/"
           className="flex items-center pl-2 transition-transform duration-200 hover:-translate-y-0.5 lg:pl-4"

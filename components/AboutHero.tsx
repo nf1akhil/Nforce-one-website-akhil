@@ -243,7 +243,7 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-[20] -mt-[60svh] h-[680svh] w-full"
+      className="relative z-[20] -mt-[60svh] h-[320svh] w-full"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* Paper backdrop + human hand + scrims */}

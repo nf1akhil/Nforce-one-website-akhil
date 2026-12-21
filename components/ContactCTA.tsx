@@ -18,7 +18,7 @@ export default function ContactCTA({ secondary }: ContactCTAProps) {
       aria-labelledby="contact-cta-heading"
       className="border-t border-ink/15 bg-paper"
     >
-      <div className="mx-auto w-full max-w-shell px-5 py-[clamp(4rem,11vh,7.5rem)] lg:px-10">
+      <div className="mx-auto flex w-full max-w-shell flex-col items-center px-5 py-[clamp(4rem,11vh,7.5rem)] text-center lg:px-10">
         <h2
           id="contact-cta-heading"
           className="max-w-[20ch] text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.0] tracking-[-0.035em] text-ink"
@@ -34,7 +34,7 @@ export default function ContactCTA({ secondary }: ContactCTAProps) {
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link
             href="/contact"
-            className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-6 py-3.5 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
+            className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-accent px-6 py-3.5 text-[15px] font-bold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-600 hover:bg-accent-600"
           >
             Talk to Our Team
             <ArrowRight
