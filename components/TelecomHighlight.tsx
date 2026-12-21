@@ -29,17 +29,17 @@ export default function TelecomHighlight() {
     <section
       id="telecom"
       aria-labelledby="telecom-heading"
-      className="relative z-10 w-full border-t border-ink bg-ink py-[clamp(5rem,13vh,9rem)] text-paper"
+      className="relative z-10 w-full border-t border-ink/10 bg-paper py-[clamp(5rem,13vh,9rem)]"
     >
       <div className="mx-auto max-w-shell px-5 lg:px-10">
-        {/* Section marker — on dark */}
+        {/* Section marker — consistent with sibling sections */}
         <Reveal>
           <div className="flex items-center gap-4">
             <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-paper/45">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
               Telecom · our key differentiator
             </span>
-            <span className="h-px flex-1 bg-paper/15" aria-hidden="true" />
+            <span className="h-px flex-1 bg-ink/10" aria-hidden="true" />
           </div>
         </Reveal>
 
@@ -48,14 +48,14 @@ export default function TelecomHighlight() {
             <Reveal>
               <h2
                 id="telecom-heading"
-                className="text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-paper"
+                className="text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink"
               >
                 Engineering the systems{" "}
                 <span className="text-accent">telecom companies</span> depend on.
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="mt-6 max-w-[58ch] text-[clamp(1rem,1.2vw,1.18rem)] font-medium leading-[1.6] text-paper/70">
+              <p className="mt-6 max-w-[58ch] text-[clamp(1rem,1.2vw,1.18rem)] font-medium leading-[1.6] text-ink/70">
                 Deep telecom domain experience across OSS/BSS, customer
                 experience, network operations and enterprise systems. We combine
                 AI, Digital Engineering and Quality Engineering to help telecom
@@ -68,7 +68,7 @@ export default function TelecomHighlight() {
           <Reveal delay={0.14} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-end">
             <Link
               href="/telecom"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
             >
               Explore Telecom
               <ArrowRight
@@ -78,29 +78,37 @@ export default function TelecomHighlight() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-paper/25 px-7 py-4 text-[15px] font-bold text-paper transition-colors duration-200 hover:border-paper/55 hover:bg-paper/[0.06]"
+              className="inline-flex items-center justify-center rounded-full border border-ink/20 px-7 py-4 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/50 hover:bg-ink/[0.04]"
             >
               Request a Telecom QA Assessment
             </Link>
           </Reveal>
         </div>
 
-        {/* Five focus areas */}
-        <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {FOCUS_AREAS.map((area, i) => {
-            const Icon = area.icon;
-            return (
-              <Reveal key={area.title} delay={0.05 * i}>
-                <li className="flex h-full flex-col gap-4 rounded-2xl border border-paper/12 bg-paper/[0.03] p-5">
+        {/* Five focus areas — one unified hairline-divided strip (gap-px over an
+            ink tint renders the dividers), lighter and distinct from the carded
+            sections that follow. */}
+        <Reveal delay={0.1}>
+          <ul className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink/12 bg-ink/10 sm:grid-cols-3 lg:grid-cols-5">
+            {FOCUS_AREAS.map((area, i) => {
+              const Icon = area.icon;
+              const isLast = i === FOCUS_AREAS.length - 1;
+              return (
+                <li
+                  key={area.title}
+                  className={`flex h-full flex-col gap-4 bg-paper p-6 transition-colors duration-200 hover:bg-white ${
+                    isLast ? "col-span-2 lg:col-span-1" : ""
+                  }`}
+                >
                   <Icon className="h-6 w-6 text-accent" strokeWidth={1.9} aria-hidden="true" />
-                  <span className="text-[14px] font-bold leading-[1.25] tracking-[-0.01em] text-paper">
+                  <span className="text-[14px] font-bold leading-[1.25] tracking-[-0.01em] text-ink">
                     {area.title}
                   </span>
                 </li>
-              </Reveal>
-            );
-          })}
-        </ul>
+              );
+            })}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
