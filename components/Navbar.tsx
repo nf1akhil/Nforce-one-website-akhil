@@ -13,7 +13,6 @@ const NAV_ITEMS = [
   { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
-  { label: "Telecom", href: "/telecom" },
 ];
 
 export default function Navbar() {
