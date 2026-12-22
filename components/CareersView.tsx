@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -38,27 +39,49 @@ const CULTURE: Culture[] = [
   },
 ];
 
-/* Discipline tracks you can grow in — mirrors the four capability pillars. */
-const TRACKS = [
-  "AI & Agentic Solutions",
-  "Quality Engineering & AI Assurance",
-  "Digital Engineering",
-  "Data, Cloud & Enterprise Platforms",
-  "Early-career & internships",
-];
-
 const HERO_FACTS = [
   "US + India teams",
   "AI · QA · Digital Engineering",
   "Work on our own products",
 ];
 
+/* Current openings — filterable by the disciplines we actually run. */
+type Category =
+  | "Quality Engineering"
+  | "AI & Agentic"
+  | "Digital Engineering"
+  | "Early career";
+type Role = { title: string; category: Category; type: string };
+
+const FILTERS: ("All" | Category)[] = [
+  "All",
+  "Quality Engineering",
+  "AI & Agentic",
+  "Digital Engineering",
+  "Early career",
+];
+
+const ROLES: Role[] = [
+  { title: "QA Manager", category: "Quality Engineering", type: "Full-time" },
+  { title: "Senior QA Automation Engineer", category: "Quality Engineering", type: "Full-time" },
+  { title: "Software Development Engineer in Test (SDET)", category: "Quality Engineering", type: "Full-time" },
+  { title: "Senior Automation Tester", category: "Quality Engineering", type: "Full-time" },
+  { title: "Mobile Application QA Engineer", category: "Quality Engineering", type: "Full-time" },
+  { title: "Performance Tester", category: "Quality Engineering", type: "Full-time" },
+  { title: "Full Stack AI Application Engineer", category: "AI & Agentic", type: "Full-time" },
+  { title: "PEGA Developer", category: "Digital Engineering", type: "Full-time" },
+  { title: "Associate Engineer Intern", category: "Early career", type: "Internship" },
+];
+
 export default function CareersView() {
   const reduce = useReducedMotion();
+  const [active, setActive] = useState<"All" | Category>("All");
+  const filtered =
+    active === "All" ? ROLES : ROLES.filter((r) => r.category === active);
 
   return (
     <>
-      {/* ───────────────────────── Hero ───────────────────────── */}
+      {/* ──────────────────────────── Hero ──────────────────────────── */}
       <section className="relative w-full overflow-hidden bg-paper">
         <div className="mx-auto w-full max-w-shell px-5 pt-[clamp(3.5rem,9vh,6rem)] pb-[clamp(3rem,7vh,5rem)] lg:px-10">
           <motion.div
@@ -102,7 +125,7 @@ export default function CareersView() {
           >
             <Link
               href="#open-roles"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
               See Open Roles
               <ArrowRight
@@ -112,7 +135,7 @@ export default function CareersView() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-ink/20 px-7 py-4 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/55 hover:bg-ink/[0.04]"
+              className="inline-flex items-center justify-center rounded-full border border-ink/20 px-7 py-4 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/55 hover:bg-ink/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/30 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
               Talk to Us
             </Link>
@@ -165,7 +188,7 @@ export default function CareersView() {
               const Icon = c.icon;
               return (
                 <Reveal key={c.title} delay={0.05 * i}>
-                  <li className="flex h-full flex-col gap-4 rounded-2xl border border-paper/12 bg-paper/[0.03] p-6 transition-colors duration-200 hover:border-paper/25">
+                  <li className="flex h-full flex-col gap-4 rounded-2xl border border-paper/12 bg-paper/[0.03] p-6 transition-colors duration-200 hover:border-paper/25 sm:p-7">
                     <Icon className="h-6 w-6 text-accent" strokeWidth={1.9} aria-hidden="true" />
                     <h3 className="text-[clamp(1.15rem,1.6vw,1.4rem)] font-extrabold leading-[1.2] tracking-[-0.02em] text-paper">
                       {c.title}
@@ -178,64 +201,14 @@ export default function CareersView() {
               );
             })}
           </ul>
-
-          {/* Working environment — honest pending slot (real US + India photos) */}
-          <Reveal delay={0.1}>
-            <div className="mt-4 flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-paper/15 bg-paper/[0.02] px-6 py-12 text-center">
-              <div className="text-[12px] font-bold uppercase tracking-[0.16em] text-paper/55">
-                Life at NForce One
-              </div>
-              <div className="max-w-[46ch] text-[11px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-paper/35">
-                Real team and workplace photographs — US &amp; India — to be added
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* ──────────────── Where you'd grow (tracks) ──────────────── */}
-      <section
-        aria-labelledby="tracks-heading"
-        className="relative w-full bg-paper py-[clamp(4.5rem,11vh,7.5rem)]"
-      >
-        <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
-          <Reveal>
-            <div className="flex items-center gap-4">
-              <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
-                Where you&apos;d grow
-              </span>
-              <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2
-              id="tracks-heading"
-              className="mt-10 max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
-            >
-              Opportunities across every discipline we run.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ul className="mt-10 flex flex-wrap gap-3">
-              {TRACKS.map((track) => (
-                <li
-                  key={track}
-                  className="rounded-full border border-ink/15 px-5 py-2.5 text-[14px] font-semibold tracking-[-0.005em] text-ink/75 transition-colors duration-200 hover:border-ink/35 hover:text-ink"
-                >
-                  {track}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ──────────────── Open roles (honest pending + application path) ──────────────── */}
+      {/* ──────────────── Open roles (the 9 current openings) ──────────────── */}
       <section
         id="open-roles"
         aria-labelledby="roles-heading"
-        className="relative w-full scroll-mt-24 border-t border-ink/10 bg-paper py-[clamp(4.5rem,11vh,7.5rem)]"
+        className="relative w-full scroll-mt-24 bg-paper py-[clamp(4.5rem,11vh,7.5rem)]"
       >
         <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
           <Reveal>
@@ -250,85 +223,110 @@ export default function CareersView() {
           <Reveal delay={0.06}>
             <h2
               id="roles-heading"
-              className="mt-10 max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
+              className="mt-10 max-w-[24ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
             >
-              Current openings.
+              Nine roles open right now.
             </h2>
           </Reveal>
-
           <Reveal delay={0.1}>
-            <div className="mt-10 flex flex-col items-start gap-6 rounded-2xl border border-dashed border-ink/20 bg-ink/[0.015] px-6 py-12 sm:px-10">
-              <div className="text-[12px] font-bold uppercase tracking-[0.16em] text-ink/50">
-                Live openings to be added
-              </div>
-              <p className="max-w-[52ch] text-[clamp(1rem,1.2vw,1.15rem)] font-medium leading-[1.55] text-ink/65">
-                Don&apos;t see your role listed yet? We&apos;re always interested
-                in strong engineers across AI, Quality Engineering and Digital
-                Engineering. Send us where you want to make an impact.
-              </p>
+            <p className="mt-5 max-w-[56ch] text-[clamp(1rem,1.2vw,1.15rem)] font-medium leading-[1.55] text-ink/60">
+              Across Quality Engineering, AI and Digital Engineering, with teams
+              in the US and India. Filter by where you want to build.
+            </p>
+          </Reveal>
+
+          {/* Discipline filter */}
+          <Reveal delay={0.14}>
+            <div
+              role="group"
+              aria-label="Filter roles by discipline"
+              className="mt-9 flex flex-wrap gap-2.5"
+            >
+              {FILTERS.map((f) => {
+                const count =
+                  f === "All"
+                    ? ROLES.length
+                    : ROLES.filter((r) => r.category === f).length;
+                const isActive = active === f;
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setActive(f)}
+                    aria-pressed={isActive}
+                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13.5px] font-bold tracking-[-0.005em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${
+                      isActive
+                        ? "border-ink bg-ink text-paper"
+                        : "border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink"
+                    }`}
+                  >
+                    {f}
+                    <span
+                      className={`text-[11px] font-bold tabular-nums ${
+                        isActive ? "text-paper/55" : "text-ink/35"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          {/* Role list */}
+          <Reveal delay={0.18}>
+            <motion.ul
+              key={active}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: EASE }}
+              className="mt-8 divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white"
+            >
+              {filtered.map((role) => (
+                <li key={role.title}>
+                  <Link
+                    href="/contact"
+                    aria-label={`Apply for ${role.title}`}
+                    className="group flex items-center justify-between gap-5 px-6 py-5 transition-colors duration-200 hover:bg-ink/[0.025] focus:outline-none focus-visible:bg-ink/[0.025] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/40 sm:px-8 sm:py-6"
+                  >
+                    <div className="min-w-0">
+                      <h3 className="text-[clamp(1.1rem,1.5vw,1.3rem)] font-extrabold leading-[1.2] tracking-[-0.02em] text-ink transition-colors duration-200 group-hover:text-accent">
+                        {role.title}
+                      </h3>
+                      <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-semibold tracking-[-0.005em] text-ink/50">
+                        <span className="text-accent">{role.category}</span>
+                        <span aria-hidden="true" className="text-ink/25">
+                          ·
+                        </span>
+                        <span>{role.type}</span>
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink transition-all duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-paper"
+                    >
+                      <ArrowRight
+                        className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        strokeWidth={2}
+                      />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </motion.ul>
+          </Reveal>
+
+          <Reveal delay={0.22}>
+            <p className="mt-8 text-[15px] font-medium leading-[1.55] text-ink/60">
+              Don&apos;t see your role? We&apos;re always interested in strong
+              engineers across AI, QA and Digital Engineering.{" "}
               <Link
                 href="/contact"
-                className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
+                className="font-bold text-accent underline decoration-accent/30 decoration-2 underline-offset-4 transition-colors hover:decoration-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
               >
-                Apply or Introduce Yourself
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  strokeWidth={2.2}
-                />
+                Introduce yourself →
               </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ──────────────── Employee voices (honest pending slot) ──────────────── */}
-      <section
-        aria-labelledby="voices-heading"
-        className="relative w-full border-t border-ink/10 bg-paper py-[clamp(4.5rem,11vh,7.5rem)]"
-      >
-        <div className="mx-auto w-full max-w-shell px-5 lg:px-10">
-          <Reveal>
-            <div className="flex items-center gap-4">
-              <AccentMark className="h-3 w-3 shrink-0 text-accent" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/45">
-                Employee voices
-              </span>
-              <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2
-              id="voices-heading"
-              className="mt-10 max-w-[22ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
-            >
-              In our engineers&apos; words.
-            </h2>
-          </Reveal>
-
-          <ul className="mt-12 grid gap-4 md:grid-cols-3">
-            {[0, 1, 2].map((n) => (
-              <Reveal key={n} delay={0.06 * n}>
-                <li className="flex h-full flex-col gap-5 rounded-2xl border border-dashed border-ink/20 bg-ink/[0.015] p-6">
-                  <div className="flex flex-col gap-2.5">
-                    <div className="h-2.5 w-full rounded-full bg-ink/10" aria-hidden="true" />
-                    <div className="h-2.5 w-full rounded-full bg-ink/10" aria-hidden="true" />
-                    <div className="h-2.5 w-3/4 rounded-full bg-ink/10" aria-hidden="true" />
-                  </div>
-                  <div className="mt-auto flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-ink/[0.06]" aria-hidden="true" />
-                    <div className="flex flex-col gap-1.5">
-                      <div className="h-2.5 w-20 rounded-full bg-ink/12" aria-hidden="true" />
-                      <div className="h-2 w-14 rounded-full bg-ink/10" aria-hidden="true" />
-                    </div>
-                  </div>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-
-          <Reveal delay={0.1}>
-            <p className="mt-6 text-[12px] font-medium uppercase tracking-[0.14em] text-ink/40">
-              Approved employee testimonials to be added — real voices only.
             </p>
           </Reveal>
         </div>
