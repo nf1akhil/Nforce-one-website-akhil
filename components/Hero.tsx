@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import HeroArtwork from "./HeroArtwork";
 import HeroDecor from "./HeroDecor";
+import ComplianceBadge from "./ComplianceBadge";
 import { AccentMark } from "./icons";
 
 const RIGHT_LABELS = [
@@ -87,6 +88,11 @@ export default function Hero() {
           <br />
           Multiple <span className="text-accent">Solutions</span>
         </motion.h1>
+
+        {/* Compliance trust mark — centered directly under the headline. */}
+        <motion.div {...fade(0.3)} className="mt-7">
+          <ComplianceBadge />
+        </motion.div>
 
       </div>
     </section>

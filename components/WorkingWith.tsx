@@ -7,7 +7,7 @@ type Client = {
   name: string;
   /** Path to a real logo (ideally an SVG or transparent PNG). When set, it
    *  replaces the wordmark placeholder with no other change. Drop files into
-   *  public/images/clients/ and point here. */
+   *  public/images/client-logos/ and point here. */
   image?: string;
 };
 
@@ -19,9 +19,9 @@ type Client = {
  * instead — nothing else changes.
  */
 const CLIENTS: Client[] = [
-  { name: "Fidium" },
-  { name: "Metronet" },
-  { name: "Modozo" },
+  { name: "Fidium", image: "/images/client-logos/fidium-logo.svg" },
+  { name: "Metronet", image: "/images/client-logos/metronet-logo-transparent.svg" },
+  { name: "Modozo", image: "/images/client-logos/modozo-logo.svg" },
   { name: "Travana" },
 ];
 
@@ -35,7 +35,7 @@ function LogoCard({ client }: { client: Client }) {
           src={client.image}
           alt={client.name}
           loading="lazy"
-          className="max-h-[52px] w-auto max-w-full object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+          className="max-h-[52px] w-auto max-w-full object-contain"
         />
       ) : (
         <span className="flex items-center gap-2 text-[clamp(1.15rem,1.9vw,1.6rem)] font-extrabold tracking-[-0.03em] text-ink/70 transition-colors duration-300 group-hover:text-ink">

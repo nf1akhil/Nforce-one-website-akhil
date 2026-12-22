@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type SVGProps } from "react";
+import { type CSSProperties, type SVGProps, useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Share2 } from "lucide-react";
 import Reveal from "./Reveal";
@@ -41,29 +41,35 @@ type Post = {
   /** Path to a real post graphic (portrait, ~4:5). When set, it replaces the
    *  placeholder artwork with no other change. */
   image?: string;
+  /** Path to a short, muted clip. When set, it autoplays/loops inline in place
+   *  of the placeholder — a pure visual, no controls and no link. Takes
+   *  precedence over `image`. */
+  video?: string;
 };
 
 /* Content data, kept separate from the animation logic. Three columns; adjacent
-   columns scroll in opposite directions. Topics map to the brief's categories. */
+   columns scroll in opposite directions.
+
+   Per the brief: columns 1 and 3 play short muted video clips, the middle column
+   shows the post graphics. `topic`/`hook`/`category` are retained only as the
+   placeholder fallback — they do not render once `video`/`image` is set. */
 const COLUMN_A: Post[] = [
-  { topic: "Agentic AI", hook: "What actually makes an agent, explained simply.", category: "ai" },
-  { topic: "Test Automation", hook: "Where it pays off, and where it quietly doesn't.", category: "qe" },
-  { topic: "LLM Applications", hook: "From a prompt to a production feature.", category: "ai" },
-  { topic: "Architecture Insights", hook: "Decisions that are expensive to reverse later.", category: "se" },
+  { topic: "Multimodal AI", hook: "", category: "ai", video: "/videos/perspectives/clip-1.mp4" },
+  { topic: "On the ground", hook: "", category: "industry", video: "/videos/perspectives/clip-3.mp4" },
+  { topic: "AI inference", hook: "", category: "ai", video: "/videos/perspectives/clip-5.mp4" },
 ];
 
 const COLUMN_B: Post[] = [
-  { topic: "MCP Servers", hook: "Giving models safe, useful tools to call.", category: "ai" },
-  { topic: "Accessibility Testing", hook: "Building for everyone, verified, not assumed.", category: "qe" },
-  { topic: "Generative AI", hook: "Beyond the hype: real enterprise use cases.", category: "ai" },
-  { topic: "Engineering Practices", hook: "Small habits that keep codebases healthy.", category: "se" },
+  { topic: "Evals", hook: "", category: "qe", image: "/images/perspectives/knowing-one-skill-is-not-enough-1.jpg" },
+  { topic: "Skills", hook: "", category: "se", image: "/images/perspectives/knowing-one-skill-is-not-enough-2.jpg" },
+  { topic: "Perspective", hook: "", category: "ai", image: "/images/perspectives/knowing-one-skill-is-not-enough-3.jpg" },
+  { topic: "Perspective", hook: "", category: "industry", image: "/images/perspectives/knowing-one-skill-is-not-enough-4.jpg" },
 ];
 
 const COLUMN_C: Post[] = [
-  { topic: "AI Agents", hook: "Planning, tools and memory, working together.", category: "ai" },
-  { topic: "Performance Testing", hook: "Finding the limit before your users do.", category: "qe" },
-  { topic: "Software Quality", hook: "Quality as a practice, not a final gate.", category: "qe" },
-  { topic: "Emerging Trends", hook: "What's worth your attention this year.", category: "industry" },
+  { topic: "Support, reimagined", hook: "", category: "ai", video: "/videos/perspectives/clip-2.mp4" },
+  { topic: "Quality, inspected", hook: "", category: "qe", video: "/videos/perspectives/clip-4.mp4" },
+  { topic: "Code quiz", hook: "", category: "se", video: "/videos/perspectives/clip-6.mp4" },
 ];
 
 /* Minimal line-art motifs, one per category, in the house ink + red palette.
@@ -118,21 +124,52 @@ function Motif({ category, ...props }: { category: CategoryKey } & SVGProps<SVGS
   }
 }
 
+const CARD_BASE =
+  "group/card relative mb-3 w-full overflow-hidden rounded-2xl bg-white ring-1 ring-ink/10 shadow-[0_18px_40px_-26px_rgba(8,8,8,0.45)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_26px_52px_-24px_rgba(8,8,8,0.55)] sm:mb-4";
+
 function PostCard({ post }: { post: Post }) {
-  return (
-    <article className="group/card relative mb-3 flex aspect-[4/5] w-full flex-col overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-ink/10 shadow-[0_18px_40px_-26px_rgba(8,8,8,0.45)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_26px_52px_-24px_rgba(8,8,8,0.55)] sm:mb-4 sm:p-5">
-      {post.image ? (
-        /* Real post graphic — swaps in with no other change. */
-        // eslint-disable-next-line @next/next/no-img-element
+  // Image posts render at their NATURAL aspect ratio (the posts vary — ~3:4 and
+  // 1:1), so the full graphic is shown and nothing is cropped at the edges.
+  if (post.image) {
+    return (
+      <article className={CARD_BASE}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={post.image}
           alt=""
           loading="lazy"
+          className="block h-auto w-full"
+        />
+      </article>
+    );
+  }
+
+  // Video posts stay a fixed 4:5, cover-cropped (the clips are 9:16).
+  if (post.video) {
+    return (
+      <article className={`${CARD_BASE} flex aspect-[4/5] flex-col`}>
+        {/* Short muted clip — a pure visual, no controls and no link. It loops
+            continuously so it never freezes on a last frame; MarqueeColumn also
+            restarts it from the top when its card re-enters the frame, so each
+            pass begins at the start of the clip. */}
+        <video
+          src={post.video}
+          muted
+          autoPlay
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
           className="absolute inset-0 h-full w-full object-cover"
         />
-      ) : (
-        <>
-          {/* Header — house hairline-label device, compact */}
+      </article>
+    );
+  }
+
+  // Placeholder (no media) — original house stand-in card.
+  return (
+    <article className={`${CARD_BASE} flex aspect-[4/5] flex-col p-4 sm:p-5`}>
+      {/* Header — house hairline-label device, compact */}
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <AccentMark className="h-2 w-2 shrink-0 text-accent" />
@@ -163,8 +200,6 @@ function PostCard({ post }: { post: Post }) {
               className="h-12 w-12 shrink-0 opacity-85 transition-opacity duration-300 group-hover/card:opacity-100"
             />
           </div>
-        </>
-      )}
     </article>
   );
 }
@@ -182,8 +217,40 @@ function MarqueeColumn({
 }) {
   // Two identical copies stacked; translating by one copy loops seamlessly.
   const copy = [...posts, ...posts];
+
+  // When a video card (re)enters this column's frame, restart its clip from the
+  // top and play, so each pass begins at the start of the clip. The clips loop
+  // on their own (see PostCard), so they keep playing while the card is in view
+  // and never freeze on a last frame.
+  const windowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = windowRef.current;
+    if (!root) return;
+    const videos = Array.from(root.querySelectorAll("video"));
+    if (videos.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const video = entry.target as HTMLVideoElement;
+          try {
+            video.currentTime = 0;
+          } catch {
+            /* seeking before metadata is loaded — ignore */
+          }
+          const played = video.play();
+          if (played && typeof played.catch === "function") played.catch(() => {});
+        }
+      },
+      { root, threshold: 0.01 },
+    );
+    videos.forEach((video) => io.observe(video));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className={`group/col relative h-full overflow-hidden ${className}`}>
+    <div ref={windowRef} className={`group/col relative h-full overflow-hidden ${className}`}>
       <div
         className={`${
           direction === "up" ? "animate-marquee-y-up" : "animate-marquee-y-down"

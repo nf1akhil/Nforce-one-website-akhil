@@ -29,26 +29,27 @@ export default function Navbar() {
       : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-paper/10 bg-graphite shadow-lg shadow-ink/20">
+    <header className="sticky top-0 z-50 w-full">
       <nav className="mx-auto flex h-16 max-w-shell items-center justify-between px-5 lg:px-10">
         {/* Brand lockup — also links to the landing page */}
         <Link
           href="/"
-          className="flex items-center pl-2 transition-transform duration-200 hover:-translate-y-0.5 lg:pl-4"
+          className="flex items-center rounded-full bg-ink/70 px-2.5 py-1.5 backdrop-blur-xl backdrop-saturate-150 transition-transform duration-200 hover:-translate-y-0.5"
           aria-label="NForce One, Let's Do IT!, home"
         >
           <Image
-            src="/images/NForce-logo-nobg.png"
+            src="/images/logos/NFroce-logo-2048x1466.svg"
             alt=""
-            width={1822}
-            height={1009}
+            width={2048}
+            height={1466}
             priority
-            className="h-9 w-auto"
+            unoptimized
+            className="h-10 w-auto"
           />
         </Link>
 
         {/* Center links (desktop) — enclosed pill group */}
-        <ul className="hidden items-center gap-0.5 rounded-full border border-paper/10 bg-ink/30 p-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 rounded-full border border-paper/10 bg-ink/70 px-2.5 py-1 backdrop-blur-xl backdrop-saturate-150 lg:flex">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
             return (
@@ -73,7 +74,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="group hidden items-center gap-2 rounded-full bg-paper px-5 py-3 text-[14px] font-bold text-ink transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
+            className="group hidden items-center gap-2 rounded-full bg-ink/70 px-5 py-3 text-[14px] font-bold text-paper backdrop-blur-xl backdrop-saturate-150 transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
           >
             Talk to an Expert
             <ArrowRight
@@ -87,7 +88,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-paper/20 text-paper lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

@@ -133,10 +133,30 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-paper/10">
-        <div className="mx-auto flex w-full max-w-shell flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between lg:px-10">
-          <p className="text-[13px] font-medium text-paper/50">
-            © 2026 NForce One. All rights reserved.
-          </p>
+        <div className="mx-auto flex w-full max-w-shell flex-col gap-4 px-5 py-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+          <div className="flex flex-col gap-x-5 gap-y-2 sm:flex-row sm:items-center">
+            <p className="text-[13px] font-medium text-paper/50">
+              © 2026 NForce One. All rights reserved.
+            </p>
+            <span
+              className="hidden h-3 w-px bg-paper/20 sm:inline-block"
+              aria-hidden="true"
+            />
+            <nav className="flex items-center gap-5">
+              <Link
+                href="/terms"
+                className="text-[13px] font-semibold text-paper/50 transition-colors duration-200 hover:text-paper"
+              >
+                Terms &amp; Conditions
+              </Link>
+              <Link
+                href="/privacy"
+                className="text-[13px] font-semibold text-paper/50 transition-colors duration-200 hover:text-paper"
+              >
+                Privacy Policy
+              </Link>
+            </nav>
+          </div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-paper/45">
             AI · Quality Engineering · Digital Transformation
           </p>
