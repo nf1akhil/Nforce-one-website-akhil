@@ -1,4 +1,4 @@
-import { ShieldCheck, ArrowUpRight } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 type Tone = "light" | "dark";
 
@@ -34,7 +34,6 @@ export default function ComplianceBadge({
   ].join(" ");
 
   const iconTone = isDark ? "text-paper/80" : "text-ink/70";
-  const arrowTone = isDark ? "text-paper/45" : "text-ink/40";
 
   const inner = (
     <>
@@ -44,11 +43,6 @@ export default function ComplianceBadge({
         aria-hidden="true"
       />
       <span>SOC 2 Compliant</span>
-      <ArrowUpRight
-        className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px ${arrowTone}`}
-        strokeWidth={2}
-        aria-hidden="true"
-      />
     </>
   );
 

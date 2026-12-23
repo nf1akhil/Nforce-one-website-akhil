@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import CapabilitiesView from "@/components/CapabilitiesView";
+import ProductsGrid from "@/components/ProductsGrid";
 import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
 
@@ -15,6 +16,7 @@ export default function CapabilitiesPage() {
     <main className="relative min-h-screen w-full overflow-x-clip bg-paper">
       <Navbar />
       <CapabilitiesView />
+      <ProductsGrid />
       <ContactCTA
         secondary={{ label: "Explore Our Capabilities", href: "#capabilities-list" }}
       />

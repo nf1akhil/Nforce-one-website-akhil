@@ -33,17 +33,16 @@ export default function Navbar() {
         {/* Brand lockup — also links to the landing page */}
         <Link
           href="/"
-          className="flex items-center rounded-full bg-ink/70 px-2.5 py-1.5 backdrop-blur-xl backdrop-saturate-150 transition-transform duration-200 hover:-translate-y-0.5"
+          className="flex items-center transition-transform duration-200 hover:-translate-y-0.5"
           aria-label="NForce One, Let's Do IT!, home"
         >
           <Image
-            src="/images/logos/NFroce-logo-2048x1466.svg"
+            src="/images/logos/round-logo.png"
             alt=""
-            width={2048}
-            height={1466}
+            width={2676}
+            height={2676}
             priority
-            unoptimized
-            className="h-10 w-auto"
+            className="h-12 w-auto"
           />
         </Link>
 
@@ -73,7 +72,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="group hidden items-center gap-2 rounded-full bg-ink/70 px-5 py-3 text-[14px] font-bold text-paper backdrop-blur-xl backdrop-saturate-150 transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
+            className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-bold text-paper backdrop-blur-xl backdrop-saturate-150 transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
           >
             Talk to an Expert
             <ArrowRight

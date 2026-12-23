@@ -63,7 +63,7 @@ export default function Hero() {
       </div>
 
       {/* Centered copy */}
-      <div className="relative z-20 flex flex-col items-center px-5 pt-[clamp(1.5rem,3.5vh,3.25rem)] text-center">
+      <div className="relative z-20 flex flex-1 flex-col items-center px-5 pt-[clamp(1.5rem,3.5vh,3.25rem)] text-center">
         {/* Eyebrow */}
         <motion.div
           {...fade(0)}
@@ -84,15 +84,25 @@ export default function Hero() {
           {...fade(0.12)}
           className="mt-6 text-[clamp(1.95rem,5.4vw,4.55rem)] font-extrabold leading-[0.96] tracking-[-0.035em] text-ink"
         >
-          One Engineering Team,
+          One Engineering Team.
           <br />
-          Multiple <span className="text-accent">Solutions</span>
+          Technology-Agnostic <span className="text-accent">Delivery</span>.
         </motion.h1>
 
-        {/* Compliance trust mark — centered directly under the headline. */}
+        {/* Compliance trust mark — centered under the headline. */}
         <motion.div {...fade(0.3)} className="mt-7">
           <ComplianceBadge />
         </motion.div>
+
+        {/* Subhead — anchored below the hands near the base of the hero. */}
+        <motion.p
+          {...fade(0.42)}
+          className="mt-auto max-w-[90vw] pb-[clamp(1.25rem,4vh,3rem)] pt-10 text-[clamp(0.85rem,1.15vw,1.05rem)] font-medium leading-[1.55] text-ink/70 lg:whitespace-nowrap"
+        >
+          Strategy, requirements, and development under one accountable team,
+          cloud- and SaaS-agnostic and AI-automated to shorten time to
+          production.
+        </motion.p>
 
       </div>
     </section>
