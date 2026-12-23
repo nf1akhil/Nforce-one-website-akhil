@@ -114,6 +114,21 @@ html.lenis body {
   animation: marquee-y-down var(--marquee-duration, 30s) linear infinite;
 }
 
+/* Horizontal marquee — careers film strip. Two identical copies of the frames
+   sit side by side; translating the track by one copy (50% of the doubled
+   width) loops seamlessly with no jump on restart. */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee-x {
+  animation: marquee-x var(--marquee-duration, 45s) linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
