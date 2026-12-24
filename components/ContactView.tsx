@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Phone, MapPin, Check, ArrowRight, ArrowLeft } from "lucide-react";
+import { MapPin, Check, ArrowRight, ArrowLeft } from "lucide-react";
 import { EASE } from "./Reveal";
 
 /* The contact options from the brief — the first question routes the enquiry to
@@ -16,12 +16,27 @@ const INTERESTS = [
 ] as const;
 
 const OFFICES = [
-  { city: "Plano", region: "Texas, USA", role: "Client leadership & engineering" },
-  { city: "Hyderabad", region: "India", role: "Engineering & delivery scale" },
+  {
+    city: "Hyderabad",
+    region: "India",
+    address: "4th Floor, Sanali Spazio, Inorbit Mall Rd, Madhapur, Hyderabad, Telangana, 500081, India",
+    email: "contact@nforceone.com",
+    phoneDisplay: "+91 9346934833",
+    phoneHref: "tel:+919346934833",
+  },
+  {
+    city: "Plano",
+    region: "Texas, USA",
+    address: "5700 Tennyson Parkway, Suite 300, Plano, Texas, 75024",
+    email: "contact@nforceone.com",
+    phoneDisplay: "+1 (972) 499-6667",
+    phoneHref: "tel:+19724996667",
+  },
 ];
 
-const PHONE_DISPLAY = "1-800-356-8933";
-const PHONE_HREF = "tel:+18003568933";
+/* Primary line, used in the submitted-state fallback message. */
+const PHONE_DISPLAY = "+91 9346934833";
+const PHONE_HREF = "tel:+919346934833";
 
 /* A distinct error red, separate from the brand red used for the primary action. */
 const ERROR_RED = "#d92d20";
@@ -215,21 +230,7 @@ export default function ContactView() {
             Book a <span className="text-accent">Free</span> Consultation now
           </h1>
 
-          <div className="mx-auto mt-9 grid max-w-[820px] gap-6 rounded-2xl bg-ink/[0.04] px-6 py-6 text-left ring-1 ring-ink/[0.05] sm:grid-cols-3 sm:px-10 sm:py-7">
-            <div className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">
-                  Talk to us
-                </p>
-                <a
-                  href={PHONE_HREF}
-                  className="mt-1 inline-block text-[16px] font-extrabold tracking-[-0.015em] text-ink transition-colors duration-200 hover:text-accent"
-                >
-                  {PHONE_DISPLAY}
-                </a>
-              </div>
-            </div>
+          <div className="mx-auto mt-9 grid max-w-[820px] gap-8 rounded-2xl bg-ink/[0.04] px-6 py-6 text-left ring-1 ring-ink/[0.05] sm:grid-cols-2 sm:px-10 sm:py-8">
             {OFFICES.map((o) => (
               <div key={o.city} className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
@@ -237,9 +238,21 @@ export default function ContactView() {
                   <p className="text-[15px] font-bold tracking-[-0.01em] text-ink">
                     {o.city}, <span className="text-ink/55">{o.region}</span>
                   </p>
-                  <p className="mt-0.5 text-[13.5px] font-medium leading-[1.45] text-ink/55">
-                    {o.role}
+                  <p className="mt-1 text-[13.5px] font-medium leading-[1.5] text-ink/55">
+                    {o.address}
                   </p>
+                  <a
+                    href={`mailto:${o.email}`}
+                    className="mt-2 block text-[13.5px] font-semibold text-ink/70 transition-colors duration-200 hover:text-accent"
+                  >
+                    {o.email}
+                  </a>
+                  <a
+                    href={o.phoneHref}
+                    className="mt-0.5 block text-[14px] font-bold tracking-[-0.01em] text-ink transition-colors duration-200 hover:text-accent"
+                  >
+                    {o.phoneDisplay}
+                  </a>
                 </div>
               </div>
             ))}
