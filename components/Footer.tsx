@@ -30,8 +30,20 @@ const COMPANY_LINKS: FooterLink[] = [
 ];
 
 const LOCATIONS = [
-  { city: "Plano, Texas", note: "Client leadership & engineering" },
-  { city: "Hyderabad, India", note: "Engineering & delivery scale" },
+  {
+    city: "Hyderabad, India",
+    address: "4th Floor, Sanali Spazio, Inorbit Mall Rd, Madhapur, Hyderabad, Telangana, 500081, India",
+    email: "contact@nforceone.com",
+    phoneDisplay: "+91 9346934833",
+    phoneHref: "tel:+919346934833",
+  },
+  {
+    city: "Plano, Texas, USA",
+    address: "5700 Tennyson Parkway, Suite 300, Plano, Texas, 75024",
+    email: "contact@nforceone.com",
+    phoneDisplay: "+1 (972) 499-6667",
+    phoneHref: "tel:+19724996667",
+  },
 ];
 
 function FooterColumn({ heading, links }: { heading: string; links: FooterLink[] }) {
@@ -107,25 +119,29 @@ export default function Footer() {
             <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-paper/45">
               Contact
             </h3>
-            <ul className="mt-5 flex flex-col gap-5">
+            <ul className="mt-5 flex flex-col gap-6">
               {LOCATIONS.map((loc) => (
                 <li key={loc.city}>
                   <p className="text-[14px] font-bold leading-snug text-paper">
                     {loc.city}
                   </p>
-                  <p className="mt-1 text-[13px] font-medium leading-snug text-paper/55">
-                    {loc.note}
+                  <p className="mt-1.5 text-[13px] font-medium leading-[1.5] text-paper/55">
+                    {loc.address}
                   </p>
+                  <a
+                    href={`mailto:${loc.email}`}
+                    className="mt-2 block text-[13px] font-semibold text-paper/70 transition-colors duration-200 hover:text-paper"
+                  >
+                    {loc.email}
+                  </a>
+                  <a
+                    href={loc.phoneHref}
+                    className="mt-0.5 block text-[13px] font-bold tabular-nums tracking-[0.01em] text-paper/70 transition-colors duration-200 hover:text-accent"
+                  >
+                    {loc.phoneDisplay}
+                  </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="tel:1-800-356-8933"
-                  className="text-[15px] font-bold tabular-nums tracking-[0.01em] text-paper transition-colors duration-200 hover:text-accent"
-                >
-                  1-800-356-8933
-                </a>
-              </li>
             </ul>
           </div>
         </div>
