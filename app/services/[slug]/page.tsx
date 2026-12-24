@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactCTA from "@/components/ContactCTA";
-import ProductView from "@/components/ProductView";
-import { PRODUCTS, getProduct } from "@/components/products";
+import ServiceView from "@/components/ServiceView";
+import { SERVICES, getService } from "@/components/services";
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return SERVICES.map((s) => ({ slug: s.slug }));
 }
 
 export function generateMetadata({
@@ -15,26 +15,26 @@ export function generateMetadata({
 }: {
   params: { slug: string };
 }): Metadata {
-  const product = getProduct(params.slug);
-  if (!product) return { title: "Product | NForce One" };
+  const service = getService(params.slug);
+  if (!service) return { title: "Service | NForce One" };
   return {
-    title: `${product.name} | NForce One`,
-    description: product.tagline,
+    title: `${service.name} | NForce One`,
+    description: service.tagline,
   };
 }
 
-export default function ProductPage({
+export default function ServicePage({
   params,
 }: {
   params: { slug: string };
 }) {
-  const product = getProduct(params.slug);
-  if (!product) notFound();
+  const service = getService(params.slug);
+  if (!service) notFound();
 
   return (
     <main className="relative min-h-screen w-full overflow-x-clip bg-paper">
       <Navbar />
-      <ProductView product={product} />
+      <ServiceView service={service} />
       <ContactCTA
         secondary={{ label: "Explore Our Capabilities", href: "/capabilities" }}
       />

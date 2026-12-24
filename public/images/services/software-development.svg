@@ -1,0 +1,27 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Code editor window with line numbers and syntax lines">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+  <line x1="84" y1="84" x2="84" y2="364" stroke="#080808" stroke-opacity="0.08"/>
+  <rect x="62" y="111" width="12" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+  <rect x="62" y="139" width="12" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+  <rect x="62" y="167" width="12" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+  <rect x="62" y="195" width="12" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+  <rect x="62" y="223" width="12" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+  <rect x="62" y="251" width="12" height="8" rx="4" fill="#080808" fill-opacity="0.12"/>
+  <rect x="100" y="110" width="130" height="10" rx="5" fill="#080808" fill-opacity="0.2"/>
+  <rect x="120" y="138" width="165" height="10" rx="5" fill="#080808" fill-opacity="0.2"/>
+  <rect x="120" y="166" width="84" height="10" rx="5" fill="#D90000"/>
+  <rect x="212" y="166" width="120" height="10" rx="5" fill="#080808" fill-opacity="0.18"/>
+  <rect x="140" y="194" width="95" height="10" rx="5" fill="#080808" fill-opacity="0.2"/>
+  <rect x="243" y="194" width="96" height="10" rx="5" fill="#080808" fill-opacity="0.14"/>
+  <rect x="120" y="222" width="150" height="10" rx="5" fill="#080808" fill-opacity="0.2"/>
+  <rect x="100" y="250" width="120" height="10" rx="5" fill="#080808" fill-opacity="0.18"/>
+  <rect x="56" y="290" width="528" height="58" rx="10" fill="#080808" fill-opacity="0.05" stroke="#080808" stroke-opacity="0.1"/>
+  <path d="M74 309 L82 316 L74 323" stroke="#080808" stroke-opacity="0.4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="312" width="150" height="8" rx="4" fill="#080808" fill-opacity="0.2"/>
+</svg>

@@ -6,12 +6,11 @@ type FooterLink = { label: string; href: string };
 
 type SocialLink = { label: string; href: string; icon: LucideIcon };
 
-// Social profiles. Replace "#" with NForce One's real profile URLs to make these
-// live (external-link attributes are applied automatically).
+// Social profiles (external-link attributes are applied automatically).
 const SOCIAL_LINKS: SocialLink[] = [
-  { label: "Instagram", href: "#", icon: Instagram },
-  { label: "YouTube", href: "#", icon: Youtube },
-  { label: "LinkedIn", href: "#", icon: Linkedin },
+  { label: "Instagram", href: "https://www.instagram.com/nforce_one/", icon: Instagram },
+  { label: "YouTube", href: "https://www.youtube.com/@socialmedia_NForceOne", icon: Youtube },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/nforceone/", icon: Linkedin },
 ];
 
 const CAPABILITY_LINKS: FooterLink[] = [

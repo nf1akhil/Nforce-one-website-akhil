@@ -3,41 +3,51 @@
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ShieldCheck,
-  Trophy,
-  Zap,
-  ListChecks,
-  Eye,
-  Clock,
-  Shirt,
+  Code2,
+  BrainCircuit,
+  Workflow,
+  ClipboardCheck,
+  Infinity as InfinityIcon,
+  Database,
+  BarChart3,
+  Layers,
+  Smartphone,
+  Bot,
+  Headset,
   type LucideIcon,
 } from "lucide-react";
 import { AccentMark } from "./icons";
 
-type OrbitProduct = {
+type OrbitService = {
   name: string;
   icon: LucideIcon;
 };
 
-/** Every own-built product, each with a symbol designated from what it is. */
-const PRODUCTS: OrbitProduct[] = [
-  { name: "QForce AI", icon: ShieldCheck },
-  { name: "NForce Arena", icon: Trophy },
-  { name: "AIKTRA", icon: Zap },
-  { name: "NForce Traction", icon: ListChecks },
-  { name: "NForce Sync", icon: Eye },
-  { name: "NForce Pulse", icon: Clock },
-  { name: "Modozo", icon: Shirt },
+/** Every service, each with a symbol designated from what it is. */
+const SERVICES: OrbitService[] = [
+  { name: "Quality Assurance", icon: ShieldCheck },
+  { name: "Software Development", icon: Code2 },
+  { name: "Artificial Intelligence", icon: BrainCircuit },
+  { name: "Pega Development", icon: Workflow },
+  { name: "Pega Testing", icon: ClipboardCheck },
+  { name: "DevOps", icon: InfinityIcon },
+  { name: "Database Management", icon: Database },
+  { name: "Data Analytics", icon: BarChart3 },
+  { name: "Big Data", icon: Layers },
+  { name: "Digital Apps", icon: Smartphone },
+  { name: "Intelligent RPA", icon: Bot },
+  { name: "Managed IT", icon: Headset },
 ];
 
 /** One full revolution, seconds. Slow enough to read each name as it comes round. */
-const DURATION = 56;
+const DURATION = 72;
 
 /**
- * ProductOrbit — the products ride a circular path and rotate from one to the next,
+ * ServiceOrbit — the services ride a circular path and rotate from one to the next,
  * continuously. They are spaced evenly around the WHOLE ring, but only the LEFT HALF
  * is shown: the circle's centre sits on the right edge of this box, so the right half
  * bleeds off and is clipped away. Cards swing past that seam, disappear, and come
- * round again, reading as a vertical scroll of product names along the visible arc.
+ * round again, reading as a vertical scroll of service names along the visible arc.
  * Spacing therefore comes from the full-circle distribution, never from cramming
  * every node onto the visible arc.
  *
@@ -46,9 +56,9 @@ const DURATION = 56;
  * only the rotation is animated (never the two on one element). Respects
  * prefers-reduced-motion (settles, no spin).
  */
-export default function ProductOrbit({ className = "" }: { className?: string }) {
+export default function ServiceOrbit({ className = "" }: { className?: string }) {
   const reduce = useReducedMotion();
-  const n = PRODUCTS.length;
+  const n = SERVICES.length;
 
   const spin = reduce ? undefined : { rotate: 360 };
   const spinBack = (angle: number) =>
@@ -59,13 +69,13 @@ export default function ProductOrbit({ className = "" }: { className?: string })
 
   return (
     <div
-      className={`relative aspect-[1/2] overflow-hidden ${className}`}
+      className={`relative aspect-[3/5] overflow-hidden ${className}`}
       role="img"
-      aria-label={`NForce One products orbiting: ${PRODUCTS.map((p) => p.name).join(", ")}`}
+      aria-label={`NForce One services orbiting: ${SERVICES.map((s) => s.name).join(", ")}`}
     >
       {/* Full-circle 'world' whose centre sits on the right edge of the box, so
           only the left half is visible; the rest is clipped by overflow-hidden. */}
-      <div className="absolute right-0 top-1/2 aspect-square w-[200%] -translate-y-1/2 translate-x-1/2">
+      <div className="absolute right-0 top-1/2 aspect-square w-[215%] -translate-y-1/2 translate-x-1/2">
         {/* Orbit path + bold accent arc, echoing the design's heavy strokes */}
         <svg
           viewBox="0 0 100 100"
@@ -79,7 +89,7 @@ export default function ProductOrbit({ className = "" }: { className?: string })
             cy="50"
             r="38"
             stroke="#292929"
-            strokeWidth="5"
+            strokeWidth="3.3"
             strokeLinecap="round"
             strokeDasharray="111.4 127.4"
             strokeDashoffset="-123.4"
@@ -91,20 +101,20 @@ export default function ProductOrbit({ className = "" }: { className?: string })
           <AccentMark className="h-4 w-4 text-[#B5121B]" />
         </div>
 
-        {/* The spinning ring carries the product cards */}
+        {/* The spinning ring carries the service cards */}
         <motion.div
           className="absolute inset-0"
           animate={spin}
           transition={loop}
           style={{ transformOrigin: "50% 50%" }}
         >
-          {PRODUCTS.map((p, i) => {
+          {SERVICES.map((s, i) => {
             const angle = (360 / n) * i;
-            const Icon = p.icon;
+            const Icon = s.icon;
             return (
               // Spoke: static rotation places the card at its angle on the ring.
               <div
-                key={p.name}
+                key={s.name}
                 className="absolute inset-0"
                 style={{ transform: `rotate(${angle}deg)` }}
               >
@@ -125,7 +135,7 @@ export default function ProductOrbit({ className = "" }: { className?: string })
                         aria-hidden="true"
                       />
                       <span className="text-[clamp(9.5px,0.72vw,11px)] font-extrabold leading-[1.1] tracking-[-0.01em] text-[#171717]">
-                        {p.name}
+                        {s.name}
                       </span>
                     </motion.div>
                   </div>

@@ -10,7 +10,7 @@ import {
 import type { ReactNode, RefObject } from "react";
 import Image from "next/image";
 import { AccentMark } from "./icons";
-import ProductOrbit from "./ProductOrbit";
+import ServiceOrbit from "./ServiceOrbit";
 
 /**
  * Shared "how we work" imagery — the three scenes the teaser points at and the
@@ -217,8 +217,8 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
             </figure>
             <div className="relative min-w-0">
               <EvolutionCopy />
-              {/* Products orbit — left half of the ring, anchored to the right edge. */}
-              <ProductOrbit className="pointer-events-none absolute right-0 top-1/2 hidden h-[clamp(420px,52vw,640px)] -translate-y-1/2 xl:block" />
+              {/* Services orbit — left half of the ring, anchored to the right edge. */}
+              <ServiceOrbit className="pointer-events-none absolute right-0 top-1/2 hidden h-[clamp(420px,52vw,640px)] -translate-y-1/2 xl:block" />
             </div>
           </div>
 
@@ -375,9 +375,9 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
               <EvolutionCopy />
             </div>
           </div>
-          {/* Products orbit — the left half of the ring, bleeding off the screen's
+          {/* Services orbit — the left half of the ring, bleeding off the screen's
               right edge; names scroll up the visible arc as the ring turns. */}
-          <ProductOrbit className="pointer-events-none absolute right-0 top-1/2 hidden h-[clamp(560px,86vh,920px)] -translate-y-1/2 xl:block" />
+          <ServiceOrbit className="pointer-events-none absolute right-0 top-1/2 hidden h-[clamp(560px,86vh,920px)] -translate-y-1/2 xl:block" />
         </motion.div>
 
         <span className="sr-only">

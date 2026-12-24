@@ -29,7 +29,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      <nav className="mx-auto flex h-16 max-w-shell items-center justify-between px-5 lg:px-10">
+      <nav className="mx-auto flex h-20 max-w-shell items-center justify-between px-5 lg:px-10">
         {/* Brand lockup — also links to the landing page */}
         <Link
           href="/"
@@ -42,7 +42,7 @@ export default function Navbar() {
             width={2676}
             height={2676}
             priority
-            className="h-12 w-auto"
+            className="h-16 w-auto"
           />
         </Link>
 

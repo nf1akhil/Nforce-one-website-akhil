@@ -12,7 +12,7 @@ const INTERESTS = [
   "Explore AI Solutions",
   "Improve Quality Engineering",
   "Discuss Telecom Transformation",
-  "Explore Our Products",
+  "Explore Our Services",
 ] as const;
 
 const OFFICES = [

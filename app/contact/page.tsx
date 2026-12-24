@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Contact | NForce One",
   description:
-    "Tell us what you're trying to solve. Discuss a project, AI solutions, Quality Engineering, telecom transformation or our products with NForce One — US and India offices.",
+    "Tell us what you're trying to solve. Discuss a project, AI solutions, Quality Engineering, telecom transformation or our services with NForce One — US and India offices.",
 };
 
 export default function ContactPage() {

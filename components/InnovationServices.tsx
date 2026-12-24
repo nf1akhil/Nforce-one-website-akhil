@@ -6,10 +6,10 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { AccentMark } from "./icons";
-import { PRODUCTS } from "./products";
+import { SERVICES } from "./services";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const META = "NForce One Product";
+const META = "NForce One Service";
 
 function Reveal({
   children,
@@ -35,17 +35,17 @@ function Reveal({
 }
 
 /**
- * NForce One's own-built products, read from the shared products module. The
- * lineup auto-scrolls as a seamless marquee and pauses while hovered. Hovering a
- * card reveals a short description over it, and the card links to that product's
- * page (or out to its live site). The track renders the lineup twice for the
- * endless loop; the second copy is inert (aria-hidden, not focusable).
+ * NForce One's services, read from the shared services module. The lineup
+ * auto-scrolls as a seamless marquee and pauses while hovered. Hovering a card
+ * reveals a short description over it, and the card links to that service's
+ * page. The track renders the lineup twice for the endless loop; the second
+ * copy is inert (aria-hidden, not focusable).
  */
-export default function InnovationProducts() {
+export default function InnovationServices() {
   return (
     <section
-      id="products"
-      aria-labelledby="products-heading"
+      id="services"
+      aria-labelledby="services-heading"
       className="relative z-10 w-full border-t border-ink/10 bg-paper py-[clamp(5rem,13vh,9rem)]"
     >
       <div className="mx-auto max-w-shell px-5 lg:px-10">
@@ -53,23 +53,28 @@ export default function InnovationProducts() {
         <div className="flex flex-col items-center text-center">
           <Reveal>
             <h2
-              id="products-heading"
+              id="services-heading"
               className="max-w-[46rem] text-[clamp(1.9rem,3.6vw,3.2rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink"
             >
-              We build <span className="text-accent">our own</span> products and
-              accelerators
+              The services we <span className="text-accent">deliver</span>
             </h2>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="mt-5 max-w-[42rem] text-[clamp(1rem,1.2vw,1.15rem)] leading-[1.6] text-ink/65">
+              One engineering team across the whole software lifecycle — from
+              quality and development to AI, data and managed operations.
+            </p>
           </Reveal>
         </div>
 
-        {/* Product cards — one continuous, auto-scrolling marquee that pauses on
+        {/* Service cards — one continuous, auto-scrolling marquee that pauses on
             hover so a card can be read and opened. */}
         <div className="group relative mt-14 overflow-hidden py-3">
           <ul className="animate-marquee flex w-max will-change-transform group-hover:[animation-play-state:paused]">
-            {[...PRODUCTS, ...PRODUCTS].map((p, i) => {
-              const Icon = p.icon;
-              const isDup = i >= PRODUCTS.length;
-              const href = `/products/${p.slug}`;
+            {[...SERVICES, ...SERVICES].map((s, i) => {
+              const Icon = s.icon;
+              const isDup = i >= SERVICES.length;
+              const href = `/services/${s.slug}`;
 
               const cardClass =
                 "group/card relative flex h-full w-full flex-col overflow-hidden rounded-2xl bg-graphite p-3 shadow-[0_22px_48px_-24px_rgba(8,8,8,0.5)] transition-[transform,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-[0_34px_62px_-26px_rgba(8,8,8,0.58)]";
@@ -79,7 +84,7 @@ export default function InnovationProducts() {
                   {/* Media window */}
                   <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-white ring-1 ring-white/10">
                     <img
-                      src={p.image}
+                      src={s.image}
                       alt=""
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.04]"
@@ -97,11 +102,11 @@ export default function InnovationProducts() {
                         />
                       </span>
                       <h3 className="text-[clamp(1.15rem,1.5vw,1.4rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-paper">
-                        {p.name}
+                        {s.name}
                       </h3>
                     </div>
                     <p className="mt-3 text-[clamp(0.95rem,1.05vw,1.05rem)] font-medium leading-[1.5] text-paper/60">
-                      {p.short}
+                      {s.short}
                     </p>
                     <div className="mt-auto flex items-center gap-2 pt-6">
                       <AccentMark className="h-2.5 w-2.5 shrink-0 text-accent" />
@@ -122,14 +127,14 @@ export default function InnovationProducts() {
                         />
                       </span>
                       <h3 className="text-[1.15rem] font-extrabold leading-[1.1] tracking-[-0.02em] text-paper">
-                        {p.name}
+                        {s.name}
                       </h3>
                     </div>
                     <p className="text-[0.95rem] leading-[1.55] text-paper/75">
-                      {p.hoverBlurb}
+                      {s.hoverBlurb}
                     </p>
                     <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-accent">
-                      View product
+                      View service
                       <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
                     </span>
                   </div>
@@ -141,7 +146,7 @@ export default function InnovationProducts() {
 
               return (
                 <li
-                  key={`${p.slug}-${i}`}
+                  key={`${s.slug}-${i}`}
                   aria-hidden={isDup ? true : undefined}
                   className={wrapperSize}
                 >
@@ -171,10 +176,10 @@ export default function InnovationProducts() {
         {/* CTA */}
         <Reveal delay={0.12} className="mt-14 flex justify-center">
           <Link
-            href="/capabilities#products"
+            href="/capabilities#services"
             className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-transparent px-7 py-4 text-[15px] font-bold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper"
           >
-            Explore Our Products
+            Explore Our Services
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
               strokeWidth={2.2}

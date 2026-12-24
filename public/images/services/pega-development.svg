@@ -1,0 +1,36 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Business process flow with start, process steps, a decision diamond and end">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+  <g stroke="#080808" stroke-opacity="0.22" stroke-width="2">
+    <line x1="120" y1="206" x2="138" y2="206"/>
+    <line x1="230" y1="206" x2="248" y2="206"/>
+    <line x1="340" y1="206" x2="361" y2="206"/>
+    <line x1="429" y1="206" x2="445" y2="206"/>
+    <line x1="397" y1="238" x2="397" y2="292"/>
+  </g>
+  <path d="M133 206 L124 201 L124 211 Z" fill="#080808" fill-opacity="0.3"/>
+  <path d="M243 206 L234 201 L234 211 Z" fill="#080808" fill-opacity="0.3"/>
+  <path d="M356 206 L347 201 L347 211 Z" fill="#080808" fill-opacity="0.3"/>
+  <path d="M440 206 L431 201 L431 211 Z" fill="#080808" fill-opacity="0.3"/>
+  <path d="M397 287 L392 278 L402 278 Z" fill="#080808" fill-opacity="0.3"/>
+  <rect x="56" y="188" width="64" height="36" rx="18" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.14"/>
+  <rect x="72" y="202" width="32" height="8" rx="4" fill="#080808" fill-opacity="0.25"/>
+  <rect x="140" y="180" width="90" height="52" rx="10" fill="#080808" fill-opacity="0.05" stroke="#080808" stroke-opacity="0.12"/>
+  <rect x="156" y="196" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.22"/>
+  <rect x="156" y="210" width="40" height="7" rx="3.5" fill="#080808" fill-opacity="0.12"/>
+  <rect x="250" y="180" width="90" height="52" rx="10" fill="#D90000"/>
+  <rect x="266" y="196" width="58" height="8" rx="4" fill="#FFFFFF"/>
+  <rect x="266" y="210" width="40" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.6"/>
+  <path d="M397 174 L429 206 L397 238 L365 206 Z" fill="#080808" fill-opacity="0.05" stroke="#080808" stroke-opacity="0.18"/>
+  <rect x="381" y="202" width="32" height="8" rx="4" fill="#080808" fill-opacity="0.2"/>
+  <rect x="445" y="188" width="64" height="36" rx="18" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.14"/>
+  <rect x="461" y="202" width="32" height="8" rx="4" fill="#080808" fill-opacity="0.25"/>
+  <rect x="350" y="292" width="94" height="44" rx="10" fill="#080808" fill-opacity="0.05" stroke="#080808" stroke-opacity="0.12"/>
+  <rect x="366" y="308" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.2"/>
+  <rect x="366" y="321" width="40" height="7" rx="3.5" fill="#080808" fill-opacity="0.12"/>
+</svg>
