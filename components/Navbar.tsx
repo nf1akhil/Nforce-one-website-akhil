@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -19,6 +19,13 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
+  // The logo shrinks once the page leaves the top. The effect covers loads that
+  // start part-way down (refresh, back navigation, anchor links).
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  useEffect(() => setScrolled(window.scrollY > 24), []);
+
   // Each item owns a route; the active item is the current one. Home ("/") is
   // matched exactly so it lights up only on the landing page, never on the
   // nested routes that all share "/" as a prefix.
@@ -30,19 +37,23 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full">
       <nav className="mx-auto flex h-20 max-w-shell items-center justify-between px-5 lg:px-10">
-        {/* Brand lockup — also links to the landing page */}
+        {/* Brand lockup — also links to the landing page. The bar stays 5rem tall
+            (the hero layout depends on it); only the logo scales on scroll. */}
         <Link
           href="/"
-          className="flex items-center transition-transform duration-200 hover:-translate-y-0.5"
+          className="flex shrink-0 items-center rounded-full transition-transform duration-200 hover:-translate-y-0.5"
           aria-label="NForce One, Let's Do IT!, home"
         >
           <Image
             src="/images/logos/round-logo.png"
             alt=""
-            width={2676}
-            height={2676}
+            width={72}
+            height={72}
+            quality={95}
             priority
-            className="h-16 w-auto"
+            className={`h-16 w-16 origin-left transition-transform duration-300 ease-out motion-reduce:transition-none lg:h-[72px] lg:w-[72px] ${
+              scrolled ? "scale-[0.7]" : "scale-100"
+            }`}
           />
         </Link>
 
