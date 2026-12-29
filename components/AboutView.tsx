@@ -62,10 +62,11 @@ const EVOLUTION: Phase[] = [
 
 /* Real NForce One team photographs from the project assets. No individual names
    or designations exist yet, so none are invented. */
-type Scene = { src: string; caption: string };
+type Scene = { src: string; caption: string; position?: string };
 const TEAM: Scene[] = [
   { src: "/images/team/nforceone-team-office.jpg", caption: "At the office" },
-  { src: "/images/team/team-collaboration.jpg", caption: "Engineers collaborating" },
+  // Shift the crop left so all three people stay in frame in the 4:5 card.
+  { src: "/images/team/team-collaboration.jpg", caption: "Engineers collaborating", position: "left" },
   { src: "/images/team/team-support-operations-wide.jpg", caption: "Support & operations" },
   { src: "/images/team/team-workstations.jpg", caption: "Engineering workstations" },
 ];
@@ -311,6 +312,7 @@ export default function AboutView() {
                     alt={`NForce One, ${m.caption}`}
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
+                    style={m.position ? { objectPosition: m.position } : undefined}
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                   <div
