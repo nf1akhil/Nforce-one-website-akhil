@@ -129,6 +129,27 @@ html.lenis body {
   animation: marquee-x var(--marquee-duration, 45s) linear infinite;
 }
 
+/* Tech stack orbit (TechOrbit): rotate out, then rotate back by the same amount in
+   one transform, so each logo travels the circle (radius 38cqw) but never tilts. */
+@keyframes tech-orbit {
+  from {
+    transform: rotate(0deg) translateY(-38cqw) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateY(-38cqw) rotate(-360deg);
+  }
+}
+.tech-orbit-item {
+  transform: rotate(var(--orbit-angle)) translateY(-38cqw)
+    rotate(calc(-1 * var(--orbit-angle)));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tech-orbit-item {
+    animation: tech-orbit var(--orbit-duration) linear var(--orbit-delay) infinite;
+    will-change: transform;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

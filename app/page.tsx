@@ -7,6 +7,7 @@ import Hero from "@/components/Hero";
 import Capabilities from "@/components/Capabilities";
 import SharedHand from "@/components/SharedHand";
 import AboutHero from "@/components/AboutHero";
+import TechStackBand from "@/components/TechStackBand";
 import WorkingWith from "@/components/WorkingWith";
 import NForcePerspectives from "@/components/NForcePerspectives";
 import InnovationServices from "@/components/InnovationServices";
@@ -43,6 +44,8 @@ export default function Home() {
           the human hand points at three thumbnails, which then zoom open into
           full-size cards, all in one continuous pinned scene. */}
       <AboutHero sectionRef={aboutRef} progress={scrollYProgress} />
+      {/* Tech stack orbit for phones and tablets; from xl it lives inside AboutHero. */}
+      <TechStackBand />
       {/* We are working with — client logo strip right after Our Evolution.
           Honest wordmark placeholders until real client logos are supplied. */}
       <WorkingWith />

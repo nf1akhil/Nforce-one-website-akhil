@@ -2,7 +2,8 @@
 
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 import { ArrowLeft, ArrowRight, Check, UploadCloud } from "lucide-react";
 import { EASE } from "./Reveal";
 import { AccentMark } from "./icons";

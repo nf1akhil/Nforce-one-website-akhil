@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import { ReducedMotionBoundary } from "@/components/reducedMotion";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -54,7 +55,7 @@ export default function RootLayout({
           aria-hidden="true"
           dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }}
         />
-        {children}
+        <ReducedMotionBoundary>{children}</ReducedMotionBoundary>
       </body>
     </html>
   );

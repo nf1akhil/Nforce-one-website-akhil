@@ -10,7 +10,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal, { EASE } from "./Reveal";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 
 /* ───────────────────────── Content (product truth) ─────────────────────────
    Existing NForce One About content, preserved. The redesign changes layout and
@@ -65,7 +66,7 @@ type Scene = { src: string; caption: string };
 const TEAM: Scene[] = [
   { src: "/images/team/nforceone-team-office.jpg", caption: "At the office" },
   { src: "/images/team/team-collaboration.jpg", caption: "Engineers collaborating" },
-  { src: "/images/team/team-support-desk.jpg", caption: "Support & operations" },
+  { src: "/images/team/team-support-operations-wide.jpg", caption: "Support & operations" },
   { src: "/images/team/team-workstations.jpg", caption: "Engineering workstations" },
 ];
 

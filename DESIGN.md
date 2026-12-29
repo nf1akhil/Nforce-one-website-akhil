@@ -42,10 +42,10 @@ global CSS fallback).
 
 ## Materials & components
 
-- **Artwork blend:** the hands PNG (`public/images/hands-visual.png`, 3:1) is laid over paper
-  with `mix-blend-darken` + `filter: saturate(0)` — this drops the image's white ground to paper
-  while keeping the hands at true mid-tone (do NOT use `multiply`; it crushes the lighter human
-  hand into the paper). A soft top paper gradient keeps the headline + description on clean paper
+- **Artwork cutout:** the hands (`public/images/hands-cutout.webp`, 3:1) are a grayscale cutout
+  with a transparent ground, laid over paper with no blend mode or filter. The original
+  (`hands-visual.png`) has an uneven gray ground darker than paper, so it shows a box if placed
+  directly. A soft top paper gradient keeps the headline + description on clean paper
   and a light bottom gradient grounds the base; the hands stay vivid in the central meeting band.
 - **Icons:** Lucide, outline only, nav icons `strokeWidth={2}`–`2.2`. The four-point sparkle and
   NF1 wordmark are authored SVG/text (`components/icons.tsx`). No emoji.
@@ -66,7 +66,7 @@ global CSS fallback).
 - Spacing rhythm: responsive `clamp()` paddings; more air above a heading than below it.
 
 ## Assets to replace / confirm
-- `public/images/hands-visual.png` — the in-page artwork (supplied). Kept as-is.
+- `public/images/hands-visual.png` — the supplied original; the page uses `hands-cutout.webp`, made from it.
 - `public/images/NFroce-logo-2048x1466.jpg` — supplied brand logo (black background). The nav
   wordmark is recreated as live text; swap in an official on-light lockup if one exists.
 - `public/images/hero-refernce.png` — the design reference comp only; not used in the page.

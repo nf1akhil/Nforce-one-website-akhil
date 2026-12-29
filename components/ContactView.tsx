@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 import { MapPin, Check, ArrowRight, ArrowLeft } from "lucide-react";
 import { EASE } from "./Reveal";
 

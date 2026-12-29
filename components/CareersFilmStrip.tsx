@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 
 /* Film-strip of team, festival and celebration photos. Uses the real team
    photos in /public/images/team; add more entries here as new photos land and
