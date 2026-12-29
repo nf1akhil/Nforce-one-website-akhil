@@ -60,7 +60,7 @@ export default function InnovationServices() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="mt-5 max-w-[42rem] text-[clamp(1rem,1.2vw,1.15rem)] leading-[1.6] text-ink/65">
-              One engineering team across the whole software lifecycle — from
+              One engineering team across the whole software lifecycle, from
               quality and development to AI, data and managed operations.
             </p>
           </Reveal>

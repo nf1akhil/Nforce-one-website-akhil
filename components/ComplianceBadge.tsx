@@ -46,7 +46,7 @@ export default function ComplianceBadge({
     </>
   );
 
-  const label = "SOC 2 Compliant — Information Security";
+  const label = "SOC 2 Compliant, Information Security";
 
   if (href) {
     const isExternal = href.startsWith("http");

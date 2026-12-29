@@ -27,7 +27,7 @@ const HIGHLIGHTS: Highlight[] = [
   {
     icon: Globe2,
     title: "US + India Delivery",
-    body: "US-based client leadership in Plano, Texas with engineering and delivery scale in Hyderabad, India — accountability and reach under one team.",
+    body: "US-based client leadership in Plano, Texas with engineering and delivery scale in Hyderabad, India. Accountability and reach under one team.",
   },
   {
     icon: Boxes,
@@ -43,7 +43,7 @@ const EVOLUTION: Phase[] = [
   {
     era: "The foundation",
     title: "Quality Engineering",
-    body: "More than two decades testing mission-critical software — telecom, payments, POS, IoT and enterprise systems. Quality Engineering became our discipline.",
+    body: "More than two decades testing mission-critical software: telecom, payments, POS, IoT and enterprise systems. Quality Engineering became our discipline.",
     icon: ShieldCheck,
   },
   {
@@ -55,7 +55,7 @@ const EVOLUTION: Phase[] = [
   {
     era: "Today",
     title: "AI & Agentic",
-    body: "We design AI-powered applications and intelligent agents — and bring the same assurance discipline to testing the AI we build.",
+    body: "We design AI-powered applications and intelligent agents, and bring the same assurance discipline to testing the AI we build.",
     icon: BrainCircuit,
   },
 ];
@@ -297,7 +297,7 @@ export default function AboutView() {
           </Reveal>
           <Reveal delay={0.06}>
             <p className="mt-5 max-w-[60ch] text-[clamp(1rem,1.2vw,1.2rem)] font-medium leading-[1.6] text-ink/60">
-              One team across Plano and Hyderabad — engineers, testers and product
+              One team across Plano and Hyderabad: engineers, testers and product
               builders who bring the same discipline to every release.
             </p>
           </Reveal>
@@ -308,7 +308,7 @@ export default function AboutView() {
                 <figure className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-ink/10">
                   <Image
                     src={m.src}
-                    alt={`NForce One — ${m.caption}`}
+                    alt={`NForce One, ${m.caption}`}
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
