@@ -198,7 +198,7 @@ export default function TelecomView() {
           <Reveal delay={0.1}>
             <p className="mt-5 max-w-[58ch] text-[clamp(1rem,1.2vw,1.15rem)] font-medium leading-[1.6] text-paper/65">
               From the customer touchpoint through to the data that runs the
-              network — we modernize, integrate and test each layer, and the
+              network, we modernize, integrate and test each layer, and the
               handoffs between them.
             </p>
           </Reveal>

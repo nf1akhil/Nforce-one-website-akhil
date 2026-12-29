@@ -49,13 +49,13 @@ export const SERVICES: Service[] = [
     name: "Quality Assurance",
     short: "Quality engineering at enterprise scale.",
     tagline:
-      "Ship with confidence — quality engineered in, not bolted on at the end.",
+      "Ship with confidence: quality engineered in, not bolted on at the end.",
     hoverBlurb:
       "End-to-end quality engineering: test strategy, manual and automated testing, performance and release readiness, built into your delivery pipeline so defects are caught early.",
     icon: ShieldCheck,
     image: "/images/services/quality-assurance.webp",
     overview: [
-      "Quality Assurance is where NForce One began. We build quality into the delivery process rather than inspecting for it at the end — from test strategy and risk-based planning to automation, performance and release sign-off.",
+      "Quality Assurance is where NForce One began. We build quality into the delivery process rather than inspecting for it at the end, from test strategy and risk-based planning to automation, performance and release sign-off.",
       "Our engineers embed with your teams to make applications testable by design, scale regression coverage as the product evolves, and give you clear, evidence-backed Go/No-Go decisions on every release.",
     ],
     features: [
@@ -73,12 +73,12 @@ export const SERVICES: Service[] = [
     short: "Custom software, built to last.",
     tagline: "Custom applications engineered for reliability and scale.",
     hoverBlurb:
-      "Full-lifecycle software development — from architecture and APIs to production-grade applications — built by engineers who hold quality as a non-negotiable.",
+      "Full-lifecycle software development, from architecture and APIs to production-grade applications, built by engineers who hold quality as a non-negotiable.",
     icon: Code2,
     image: "/images/services/software-development.webp",
     overview: [
       "We design, build and modernize software end to end: web and backend applications, APIs, microservices and enterprise integrations, delivered by one accountable team.",
-      "Our development is grounded in engineering discipline — clean architecture, automated testing and CI/CD from day one — so what we ship is maintainable, observable and ready for production.",
+      "Our development is grounded in engineering discipline (clean architecture, automated testing and CI/CD from day one), so what we ship is maintainable, observable and ready for production.",
     ],
     features: [
       "Web, backend and full-stack development",
@@ -93,13 +93,13 @@ export const SERVICES: Service[] = [
     slug: "artificial-intelligence",
     name: "Artificial Intelligence",
     short: "AI and agents, taken to production.",
-    tagline: "Practical AI — from model and agent plumbing to products people trust.",
+    tagline: "Practical AI: from model and agent plumbing to products people trust.",
     hoverBlurb:
       "We build and assure AI systems: LLM applications, RAG pipelines and agents, with evaluation, guardrails and human review so AI behaves reliably in production.",
     icon: BrainCircuit,
     image: "/images/services/artificial-intelligence.webp",
     overview: [
-      "We help you put AI to work where it genuinely moves the needle — LLM-powered applications, retrieval-augmented generation, and autonomous agents — built end to end and integrated into your workflows.",
+      "We help you put AI to work where it genuinely moves the needle (LLM-powered applications, retrieval-augmented generation, and autonomous agents), built end to end and integrated into your workflows.",
       "Because we come from quality engineering, we also assure what we build: evaluating models and agents for accuracy, hallucination and prompt regressions, with guardrails and human review on the outputs that matter.",
     ],
     features: [
@@ -117,7 +117,7 @@ export const SERVICES: Service[] = [
     short: "Pega apps and BPM workflows.",
     tagline: "Low-code business process applications on the Pega platform.",
     hoverBlurb:
-      "Design and build Pega applications — case management, workflow automation and decisioning — that streamline complex business processes on a low-code foundation.",
+      "Design and build Pega applications (case management, workflow automation and decisioning) that streamline complex business processes on a low-code foundation.",
     icon: Workflow,
     image: "/images/services/pega-development.webp",
     overview: [
@@ -165,7 +165,7 @@ export const SERVICES: Service[] = [
     icon: InfinityIcon,
     image: "/images/services/devops.webp",
     overview: [
-      "We build the delivery backbone that gets good software to production safely and often — CI/CD pipelines, infrastructure as code, containerization and automated environments.",
+      "We build the delivery backbone that gets good software to production safely and often: CI/CD pipelines, infrastructure as code, containerization and automated environments.",
       "With monitoring, alerting and reliability practices built in, your teams ship faster with fewer failures, and you get clear visibility into the health of everything running.",
     ],
     features: [
@@ -183,11 +183,11 @@ export const SERVICES: Service[] = [
     short: "Databases, tuned and dependable.",
     tagline: "Design, optimize and safeguard your data layer.",
     hoverBlurb:
-      "Database design, performance tuning, migration and administration across relational and NoSQL systems — kept fast, secure and reliable as your data grows.",
+      "Database design, performance tuning, migration and administration across relational and NoSQL systems, kept fast, secure and reliable as your data grows.",
     icon: Database,
     image: "/images/services/database-management.webp",
     overview: [
-      "We design and manage the data layer your applications depend on — schema and data modeling, performance tuning, high availability and secure administration across relational and NoSQL systems.",
+      "We design and manage the data layer your applications depend on: schema and data modeling, performance tuning, high availability and secure administration across relational and NoSQL systems.",
       "From migrations and upgrades to backups, monitoring and recovery, we keep your databases fast, consistent and protected as volumes and demands increase.",
     ],
     features: [
@@ -209,7 +209,7 @@ export const SERVICES: Service[] = [
     icon: BarChart3,
     image: "/images/services/data-analytics.webp",
     overview: [
-      "We help you make sense of your data — building the pipelines, models and dashboards that turn scattered sources into reliable, decision-ready insight.",
+      "We help you make sense of your data, building the pipelines, models and dashboards that turn scattered sources into reliable, decision-ready insight.",
       "From KPI definition and reporting to self-service analytics, we focus on numbers your teams can trust and act on, not just charts that look good.",
     ],
     features: [
@@ -231,7 +231,7 @@ export const SERVICES: Service[] = [
     icon: Layers,
     image: "/images/services/big-data.webp",
     overview: [
-      "When data outgrows traditional systems, we engineer platforms that scale — distributed processing, data lakes and streaming pipelines that handle high volume and velocity without buckling.",
+      "When data outgrows traditional systems, we engineer platforms that scale: distributed processing, data lakes and streaming pipelines that handle high volume and velocity without buckling.",
       "We design architectures for batch and real-time workloads alike, so analytics, reporting and AI all draw from a foundation that stays fast and reliable at scale.",
     ],
     features: [
@@ -249,11 +249,11 @@ export const SERVICES: Service[] = [
     short: "Web and mobile apps, end to end.",
     tagline: "Digital products across web and mobile, built to delight.",
     hoverBlurb:
-      "User-facing digital products — responsive web and native-quality mobile apps — designed and engineered end to end, from UX to a dependable backend.",
+      "User-facing digital products (responsive web and native-quality mobile apps), designed and engineered end to end, from UX to a dependable backend.",
     icon: Smartphone,
     image: "/images/services/digital-app-development.webp",
     overview: [
-      "We build the digital products your customers actually use — responsive web apps and native-quality mobile experiences, designed and engineered end to end.",
+      "We build the digital products your customers actually use: responsive web apps and native-quality mobile experiences, designed and engineered end to end.",
       "From UX and interface design to the APIs and backend behind them, we deliver apps that are fast, accessible and reliable, and we assure their quality before they reach users.",
     ],
     features: [
@@ -271,11 +271,11 @@ export const SERVICES: Service[] = [
     short: "Automate the repetitive work.",
     tagline: "Robotic process automation, made intelligent with AI.",
     hoverBlurb:
-      "Automate rule-based, repetitive work with RPA — and make it intelligent with AI for document understanding and decisions — so your teams focus on higher-value work.",
+      "Automate rule-based, repetitive work with RPA, and make it intelligent with AI for document understanding and decisions, so your teams focus on higher-value work.",
     icon: Bot,
     image: "/images/services/intelligent-rpa.webp",
     overview: [
-      "We automate the repetitive, rule-based work that drains your teams — data entry, reconciliation, reporting and hand-offs between systems — with robotic process automation.",
+      "We automate the repetitive, rule-based work that drains your teams (data entry, reconciliation, reporting and hand-offs between systems) with robotic process automation.",
       "By combining RPA with AI for document understanding and decisioning, we move beyond simple bots to intelligent automation that handles exceptions and adapts, with the reliability our QA roots demand.",
     ],
     features: [
@@ -297,7 +297,7 @@ export const SERVICES: Service[] = [
     icon: Headset,
     image: "/images/services/management-services.webp",
     overview: [
-      "We take day-to-day IT operations off your plate — application support, monitoring, maintenance and continuous improvement — so your internal teams can focus on the business.",
+      "We take day-to-day IT operations off your plate (application support, monitoring, maintenance and continuous improvement) so your internal teams can focus on the business.",
       "With a dedicated team, clear SLAs and proactive monitoring, we keep your systems healthy, respond quickly when issues arise, and steadily improve reliability over time.",
     ],
     features: [

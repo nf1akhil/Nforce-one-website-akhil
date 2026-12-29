@@ -79,7 +79,7 @@ const STEPS: StepDef[] = [
     key: "interest",
     kind: "choice",
     question: "What would you like to talk about?",
-    help: "Pick the closest — it points your note at the right team.",
+    help: "Pick the closest. It points your note at the right team.",
     options: INTERESTS,
   },
   {
@@ -104,7 +104,7 @@ const STEPS: StepDef[] = [
     key: "company",
     kind: "text",
     question: "Which company are you with?",
-    help: "Optional — skip it if you'd rather not say.",
+    help: "Optional. Skip it if you'd rather not say.",
     label: "Company",
     placeholder: "Company name",
     autoComplete: "organization",
@@ -313,7 +313,7 @@ export default function ContactView() {
                 >
                   {PHONE_DISPLAY}
                 </a>{" "}
-                and we&apos;ll pick it up right away — direct delivery is being
+                and we&apos;ll pick it up right away. Direct delivery is being
                 wired up now.
               </p>
               <button

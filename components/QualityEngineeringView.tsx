@@ -144,7 +144,7 @@ export default function QualityEngineeringView() {
           >
             We help enterprises improve software quality, reliability and release
             confidence through comprehensive testing, automation and AI assurance
-            — for the traditional software you already run and the AI systems
+            for the traditional software you already run and the AI systems
             you&apos;re putting into production.
           </motion.p>
 
@@ -211,7 +211,7 @@ export default function QualityEngineeringView() {
               id="two-halves-heading"
               className="mt-10 max-w-[26ch] text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-paper"
             >
-              We test the software you run — and the AI you&apos;re building.
+              We test the software you run, and the AI you&apos;re building.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>

@@ -327,7 +327,7 @@ function CapabilityCard({
   return (
     <motion.article
       tabIndex={0}
-      aria-label={`${cap.title} — ${cap.value}`}
+      aria-label={`${cap.title}, ${cap.value}`}
       style={enabled ? { x, y, rotate, scale, zIndex: s.z } : undefined}
       className={`group relative outline-none ${
         enabled
