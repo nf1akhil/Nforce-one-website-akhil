@@ -11,6 +11,7 @@ import type { ReactNode, RefObject } from "react";
 import Image from "next/image";
 import { AccentMark } from "./icons";
 import ServiceOrbit from "./ServiceOrbit";
+import { useIsMobile } from "./useIsMobile";
 
 /**
  * Shared "how we work" imagery — the three scenes the teaser points at and the
@@ -108,6 +109,12 @@ type AboutHeroProps = {
 
 export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
   const reduce = useReducedMotion();
+  // The pinned 320svh choreography is desktop-tuned (the filmstrip shrinks to
+  // unreadable thumbnails and the Evolution copy is crushed to a sliver on a
+  // phone). Below `lg`, render the clean static composition instead — the same
+  // one reduced-motion users get.
+  const isMobile = useIsMobile();
+  const useStatic = reduce || isMobile;
 
   // 1. Entrance — the layer fades in while the robot exits (SharedHand).
   const layerIn = useTransform(progress, [0, 0.16], [0, 1]);
@@ -164,8 +171,9 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
   const contentOpacity = useTransform(progress, [0.9, 1], [0, 1]);
   const contentX = useTransform(progress, [0.9, 1], [48, 0]);
 
-  // Reduced motion: a static, accessible version of the settled composition.
-  if (reduce) {
+  // Reduced motion or small screens: a static, accessible version of the
+  // settled composition.
+  if (useStatic) {
     return (
       <section
         ref={sectionRef}
@@ -183,7 +191,7 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-4 sm:gap-5">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
             {CULTURE.map((c) => (
               <figure key={c.src} className={CARD_SHELL}>
                 <Image

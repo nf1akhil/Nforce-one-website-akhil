@@ -41,7 +41,14 @@ export default function Capabilities() {
       className="relative flex min-h-[100svh] w-full flex-col overflow-hidden"
     >
       {/* The robotic hand on the left is the shared travel layer (SharedHand),
-          which rides down from the hero and sits behind this content. */}
+          which rides down from the hero and sits behind this content. On desktop
+          a 52% spacer column keeps it clear of the copy; on mobile there is no
+          such separation, so a paper scrim softens the hand to a faint texture
+          behind the text to keep the heading and list legible. */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[5] bg-paper/80 lg:hidden"
+        aria-hidden="true"
+      />
 
       {/* Content grid */}
       <div className="relative z-10 mx-auto grid w-full max-w-shell flex-1 grid-cols-1 items-center gap-y-10 px-5 py-[clamp(4rem,10vh,7rem)] lg:grid-cols-[52%_48%] lg:gap-x-0 lg:px-10">
