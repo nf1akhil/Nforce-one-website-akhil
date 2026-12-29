@@ -259,18 +259,18 @@ export default function ContactView() {
           </h1>
 
           <div className="mt-9 flex justify-center">
-            <div className="inline-flex flex-wrap items-stretch justify-center gap-x-10 gap-y-5 rounded-2xl bg-ink/[0.04] px-8 py-6 ring-1 ring-ink/[0.05] sm:gap-x-14 sm:px-12">
+            <div className="inline-flex flex-wrap items-stretch justify-center gap-x-8 gap-y-4 rounded-2xl bg-ink/[0.04] px-6 py-4 ring-1 ring-ink/[0.05] sm:gap-x-10 sm:px-8">
               {PROMO.map((p, i) => (
                 <div
                   key={p.label}
                   className={`text-center ${
-                    i > 0 ? "sm:border-l sm:border-ink/10 sm:pl-10 md:pl-14" : ""
+                    i > 0 ? "sm:border-l sm:border-ink/10 sm:pl-8 md:pl-10" : ""
                   }`}
                 >
-                  <p className="text-[clamp(1.6rem,3vw,2.3rem)] font-extrabold leading-none tracking-[-0.03em] text-ink">
+                  <p className="text-[clamp(1.2rem,2.2vw,1.6rem)] font-extrabold leading-none tracking-[-0.03em] text-ink">
                     {p.value}
                   </p>
-                  <p className="mt-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-ink/45">
+                  <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-ink/45">
                     {p.label}
                   </p>
                 </div>
