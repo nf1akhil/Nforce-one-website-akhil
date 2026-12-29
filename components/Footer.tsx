@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Instagram, Youtube, Linkedin, type LucideIcon } from "lucide-react";
+import { Facebook, Instagram, Youtube, Linkedin, type LucideIcon } from "lucide-react";
 
 type FooterLink = { label: string; href: string };
 
@@ -8,6 +8,7 @@ type SocialLink = { label: string; href: string; icon: LucideIcon };
 
 // Social profiles (external-link attributes are applied automatically).
 const SOCIAL_LINKS: SocialLink[] = [
+  { label: "Facebook", href: "https://www.facebook.com/p/NForce-One-61595726082826/", icon: Facebook },
   { label: "Instagram", href: "https://www.instagram.com/nforce_one/", icon: Instagram },
   { label: "YouTube", href: "https://www.youtube.com/@socialmedia_NForceOne", icon: Youtube },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/nforceone/", icon: Linkedin },

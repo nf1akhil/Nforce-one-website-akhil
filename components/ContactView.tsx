@@ -8,6 +8,7 @@ import {
   Check,
   ArrowRight,
   ArrowLeft,
+  Facebook,
   Instagram,
   Youtube,
   Linkedin,
@@ -59,6 +60,7 @@ const PHONE_HREF = "tel:+919346934833";
    arriving from the "Follow Our Social Media" CTA land on all of them in one
    place. Same accounts as the footer. */
 const SOCIALS = [
+  { label: "Facebook", href: "https://www.facebook.com/p/NForce-One-61595726082826/", icon: Facebook },
   { label: "Instagram", href: "https://www.instagram.com/nforce_one/", icon: Instagram },
   { label: "YouTube", href: "https://www.youtube.com/@socialmedia_NForceOne", icon: Youtube },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/nforceone/", icon: Linkedin },
@@ -562,8 +564,8 @@ export default function ContactView() {
           ))}
         </div>
 
-        {/* Follow us — all social channels, at the very foot of the page. */}
-        <div className="mx-auto mt-8 flex max-w-[820px] flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+        {/* Follow us — label on top, social links centered beneath it. */}
+        <div className="mx-auto mt-8 flex max-w-[820px] flex-col items-center justify-center gap-4 text-center">
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
             Follow us
           </span>
