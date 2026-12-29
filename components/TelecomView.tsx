@@ -4,8 +4,8 @@ import { Fragment } from "react";
 import Link from "next/link";
 import {
   motion,
-  useReducedMotion,
 } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 import {
   ArrowRight,
   Headset,

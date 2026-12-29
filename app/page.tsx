@@ -7,9 +7,10 @@ import Hero from "@/components/Hero";
 import Capabilities from "@/components/Capabilities";
 import SharedHand from "@/components/SharedHand";
 import AboutHero from "@/components/AboutHero";
+import TechStackBand from "@/components/TechStackBand";
 import WorkingWith from "@/components/WorkingWith";
 import NForcePerspectives from "@/components/NForcePerspectives";
-import InnovationProducts from "@/components/InnovationProducts";
+import InnovationServices from "@/components/InnovationServices";
 import WhyNForceOne from "@/components/WhyNForceOne";
 import TelecomHighlight from "@/components/TelecomHighlight";
 import DeliveryModel from "@/components/DeliveryModel";
@@ -43,12 +44,14 @@ export default function Home() {
           the human hand points at three thumbnails, which then zoom open into
           full-size cards, all in one continuous pinned scene. */}
       <AboutHero sectionRef={aboutRef} progress={scrollYProgress} />
+      {/* Tech stack orbit for phones and tablets; from xl it lives inside AboutHero. */}
+      <TechStackBand />
       {/* We are working with — client logo strip right after Our Evolution.
           Honest wordmark placeholders until real client logos are supplied. */}
       <WorkingWith />
-      {/* Innovation & products — the own-built products and accelerators, shown
-          with honest "pending" media until each product's UI is confirmed. */}
-      <InnovationProducts />
+      {/* Services — NForce One's services across the software lifecycle, shown
+          as a marquee of cards, each opening its own service page. */}
+      <InnovationServices />
       {/* Appended homepage sections from the redesign brief (home page outline).
           Case studies & testimonials ship as honest "pending" scaffolds until
           approved client content is supplied. */}

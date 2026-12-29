@@ -1,7 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 
 // Entry easings: a fast decelerating rush in, then a slow settle to a full stop.
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -12,13 +13,13 @@ const easeInOutCubic = (t: number) =>
  * Edge-to-edge monochrome hands. The single source image is drawn twice and
  * clipped at the centre: the robotic (left) half enters from the left, the human
  * (right) half from the right, so the fingertips converge at the centre.
- * mix-blend-darken drops the image's white ground onto the paper seamlessly.
+ * The cutout's ground is transparent, so it needs no blend mode: blends stop at
+ * the stacking contexts that transforms and opacity create.
  */
 export default function HeroArtwork() {
   const reduce = useReducedMotion();
   const base =
-    "pointer-events-none absolute left-[-50%] top-[44%] w-[200%] max-w-none select-none mix-blend-darken will-change-transform sm:left-[-10%] sm:top-[51%] sm:w-[120%] lg:left-[-1%] lg:top-[58%] lg:w-[102%]";
-  const grade = "saturate(0)";
+    "pointer-events-none absolute left-[-50%] top-[44%] w-[200%] max-w-none select-none will-change-transform sm:left-[-10%] sm:top-[51%] sm:w-[120%] lg:left-[-1%] lg:top-[58%] lg:w-[102%]";
 
   // Two-phase convergence: the hands rush into frame fast (~1s), then keep
   // drifting slowly closer for several more seconds after the copy is already up,
@@ -58,11 +59,11 @@ export default function HeroArtwork() {
           ride from the hero down into the next section as the user scrolls. */}
       {/* Human hand — right half */}
       <motion.img
-        src="/images/hands-visual.png"
+        src="/images/hands-cutout.webp"
         alt=""
         draggable={false}
         className={base}
-        style={{ clipPath: "inset(0 0 0 50%)", filter: grade }}
+        style={{ clipPath: "inset(0 0 0 50%)" }}
         {...approach(1)}
       />
 

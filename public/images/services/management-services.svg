@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Operations monitoring panel with service status rows, an uptime graph and a shield">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+  <rect x="60" y="104" width="280" height="210" rx="12" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.1"/>
+  <rect x="78" y="122" width="120" height="10" rx="5" fill="#080808" fill-opacity="0.18"/>
+  <circle cx="92" cy="159" r="7" fill="#080808"/>
+  <rect x="112" y="154" width="150" height="9" rx="4.5" fill="#080808" fill-opacity="0.15"/>
+  <rect x="290" y="152" width="40" height="14" rx="7" fill="#080808" fill-opacity="0.08"/>
+  <circle cx="92" cy="195" r="7" fill="#080808"/>
+  <rect x="112" y="190" width="130" height="9" rx="4.5" fill="#080808" fill-opacity="0.15"/>
+  <rect x="290" y="188" width="40" height="14" rx="7" fill="#080808" fill-opacity="0.08"/>
+  <rect x="61" y="213" width="278" height="36" fill="#D90000" fill-opacity="0.08"/>
+  <circle cx="92" cy="231" r="7" fill="#D90000"/>
+  <rect x="112" y="226" width="140" height="9" rx="4.5" fill="#080808" fill-opacity="0.15"/>
+  <rect x="290" y="224" width="40" height="14" rx="7" fill="#D90000" fill-opacity="0.15"/>
+  <circle cx="92" cy="267" r="7" fill="#080808"/>
+  <rect x="112" y="262" width="120" height="9" rx="4.5" fill="#080808" fill-opacity="0.15"/>
+  <rect x="290" y="260" width="40" height="14" rx="7" fill="#080808" fill-opacity="0.08"/>
+  <rect x="360" y="104" width="200" height="120" rx="12" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.1"/>
+  <rect x="376" y="122" width="80" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <polyline points="376,200 400,190 424,195 448,175 472,180 496,160 520,170 544,150" fill="none" stroke="#080808" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="544" cy="150" r="4" fill="#080808" fill-opacity="0.4"/>
+  <rect x="360" y="240" width="200" height="74" rx="12" fill="#080808" fill-opacity="0.03" stroke="#080808" stroke-opacity="0.1"/>
+  <path d="M396 250 L416 258 L416 280 C416 296 396 304 396 304 C396 304 376 296 376 280 L376 258 Z" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M388 278 L394 284 L404 272" stroke="#080808" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="440" y="262" width="90" height="9" rx="4.5" fill="#080808" fill-opacity="0.15"/>
+  <rect x="440" y="282" width="60" height="8" rx="4" fill="#080808" fill-opacity="0.1"/>
+</svg>

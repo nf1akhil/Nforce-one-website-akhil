@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Analytics dashboard with KPI tiles, a bar chart and a sparkline">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+  <rect x="60" y="100" width="150" height="58" rx="10" fill="#D90000" fill-opacity="0.12" stroke="#D90000" stroke-opacity="0.2"/>
+  <rect x="74" y="114" width="60" height="7" rx="3.5" fill="#080808" fill-opacity="0.2"/>
+  <rect x="74" y="130" width="90" height="14" rx="7" fill="#080808" fill-opacity="0.3"/>
+  <rect x="225" y="100" width="150" height="58" rx="10" fill="#080808" fill-opacity="0.04" stroke="#080808" stroke-opacity="0.1"/>
+  <rect x="239" y="114" width="60" height="7" rx="3.5" fill="#080808" fill-opacity="0.2"/>
+  <rect x="239" y="130" width="80" height="14" rx="7" fill="#080808" fill-opacity="0.22"/>
+  <rect x="390" y="100" width="150" height="58" rx="10" fill="#080808" fill-opacity="0.04" stroke="#080808" stroke-opacity="0.1"/>
+  <rect x="404" y="114" width="60" height="7" rx="3.5" fill="#080808" fill-opacity="0.2"/>
+  <rect x="404" y="130" width="76" height="14" rx="7" fill="#080808" fill-opacity="0.22"/>
+  <line x1="60" y1="300" x2="360" y2="300" stroke="#080808" stroke-opacity="0.15"/>
+  <rect x="70" y="250" width="34" height="50" rx="4" fill="#080808" fill-opacity="0.18"/>
+  <rect x="120" y="220" width="34" height="80" rx="4" fill="#080808" fill-opacity="0.18"/>
+  <rect x="170" y="200" width="34" height="100" rx="4" fill="#080808" fill-opacity="0.18"/>
+  <rect x="220" y="170" width="34" height="130" rx="4" fill="#D90000"/>
+  <rect x="270" y="210" width="34" height="90" rx="4" fill="#080808" fill-opacity="0.18"/>
+  <rect x="320" y="240" width="34" height="60" rx="4" fill="#080808" fill-opacity="0.18"/>
+  <rect x="388" y="180" width="152" height="120" rx="10" fill="#080808" fill-opacity="0.03" stroke="#080808" stroke-opacity="0.1"/>
+  <rect x="404" y="196" width="70" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <polyline points="404,260 424,250 444,264 464,232 484,242 504,214 524,224 530,210" fill="none" stroke="#080808" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="530" cy="210" r="4" fill="#080808" fill-opacity="0.4"/>
+</svg>

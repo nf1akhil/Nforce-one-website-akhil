@@ -6,12 +6,11 @@ type FooterLink = { label: string; href: string };
 
 type SocialLink = { label: string; href: string; icon: LucideIcon };
 
-// Social profiles. Replace "#" with NForce One's real profile URLs to make these
-// live (external-link attributes are applied automatically).
+// Social profiles (external-link attributes are applied automatically).
 const SOCIAL_LINKS: SocialLink[] = [
-  { label: "Instagram", href: "#", icon: Instagram },
-  { label: "YouTube", href: "#", icon: Youtube },
-  { label: "LinkedIn", href: "#", icon: Linkedin },
+  { label: "Instagram", href: "https://www.instagram.com/nforce_one/", icon: Instagram },
+  { label: "YouTube", href: "https://www.youtube.com/@socialmedia_NForceOne", icon: Youtube },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/nforceone/", icon: Linkedin },
 ];
 
 const CAPABILITY_LINKS: FooterLink[] = [
@@ -76,11 +75,12 @@ export default function Footer() {
           {/* Brand */}
           <div className="max-w-sm">
             <Image
-              src="/images/NForce-logo-transparent.png"
+              src="/images/logos/round-logo.png"
               alt="NForce One"
-              width={2048}
-              height={1466}
-              className="h-11 w-auto"
+              width={112}
+              height={112}
+              quality={95}
+              className="h-28 w-28"
             />
             <p className="mt-5 text-[14px] font-medium leading-[1.6] text-paper/60">
               We build, test and modernize AI-powered applications, digital

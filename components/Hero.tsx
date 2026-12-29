@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 import HeroArtwork from "./HeroArtwork";
 import HeroDecor from "./HeroDecor";
 import ComplianceBadge from "./ComplianceBadge";

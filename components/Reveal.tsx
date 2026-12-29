@@ -1,14 +1,15 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 
 /** House load ease — exponential ease-out, matching the hero and section reveals. */
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
  * Quiet fade-up as the element scrolls into view. Mirrors the reveal used in
- * InnovationProducts so the appended homepage sections move the same way, and
+ * InnovationServices so the appended homepage sections move the same way, and
  * settles with no animation under prefers-reduced-motion.
  */
 export default function Reveal({

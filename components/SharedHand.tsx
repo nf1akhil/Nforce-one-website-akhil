@@ -3,10 +3,10 @@
 /* eslint-disable @next/next/no-img-element */
 import {
   motion,
-  useReducedMotion,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 
 // Same entry easings as the hero: a fast decelerating rush in, then a slow settle.
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -37,7 +37,7 @@ export default function SharedHand({ progress }: SharedHandProps) {
   const reduce = useReducedMotion();
 
   const base =
-    "pointer-events-none absolute left-[-50%] top-[44%] w-[200%] max-w-none select-none mix-blend-darken will-change-transform sm:left-[-10%] sm:top-[51%] sm:w-[120%] lg:left-[-1%] lg:top-[58%] lg:w-[102%]";
+    "pointer-events-none absolute left-[-50%] top-[44%] w-[200%] max-w-none select-none will-change-transform sm:left-[-10%] sm:top-[51%] sm:w-[120%] lg:left-[-1%] lg:top-[58%] lg:w-[102%]";
 
   // Robotic hand rushes in from the left and settles — the hero's convergence
   // entrance, now owned by the shared hand.
@@ -88,17 +88,17 @@ export default function SharedHand({ progress }: SharedHandProps) {
         style={reduce ? undefined : { x: exitX, opacity: exitOpacity }}
       >
         <motion.img
-          src="/images/hands-visual.png"
+          src="/images/hands-cutout.webp"
           alt=""
           draggable={false}
           className={base}
-          style={{ clipPath: "inset(0 50% 0 0)", filter: "saturate(0)" }}
+          style={{ clipPath: "inset(0 50% 0 0)" }}
           {...approach()}
         />
       </motion.div>
 
-      {/* Base + top paper fades, matching the hero treatment. The white image
-          ground is already dropped to paper by mix-blend-darken, so no fill is
+      {/* Base + top paper fades, matching the hero treatment. The cutout
+          has a transparent ground, so no fill is
           needed at the centre clip line / fingertips. */}
       <div className="absolute inset-x-0 bottom-0 h-[14%] bg-gradient-to-t from-paper via-paper/70 to-transparent sm:h-[16%] lg:h-[18%]" />
       <div className="absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-paper via-paper/70 to-transparent" />

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Database cylinder beside a data table grid with a highlighted row">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+  <path d="M84 128 L84 258 A56 18 0 0 0 196 258 L196 128" fill="#080808" fill-opacity="0.06" stroke="#080808" stroke-opacity="0.2" stroke-width="1.5"/>
+  <ellipse cx="140" cy="128" rx="56" ry="18" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M84 172 A56 18 0 0 0 196 172" stroke="#080808" stroke-opacity="0.16" stroke-width="1.5" fill="none"/>
+  <path d="M84 215 A56 18 0 0 0 196 215" stroke="#080808" stroke-opacity="0.16" stroke-width="1.5" fill="none"/>
+  <rect x="300" y="110" width="260" height="180" rx="10" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.12"/>
+  <rect x="300" y="110" width="260" height="34" fill="#080808" fill-opacity="0.04"/>
+  <rect x="301" y="180" width="258" height="36" fill="#D90000" fill-opacity="0.12"/>
+  <rect x="300" y="180" width="4" height="36" fill="#D90000"/>
+  <line x1="300" y1="144" x2="560" y2="144" stroke="#080808" stroke-opacity="0.1"/>
+  <line x1="300" y1="180" x2="560" y2="180" stroke="#080808" stroke-opacity="0.1"/>
+  <line x1="300" y1="216" x2="560" y2="216" stroke="#080808" stroke-opacity="0.1"/>
+  <line x1="300" y1="252" x2="560" y2="252" stroke="#080808" stroke-opacity="0.1"/>
+  <line x1="390" y1="110" x2="390" y2="290" stroke="#080808" stroke-opacity="0.1"/>
+  <line x1="480" y1="110" x2="480" y2="290" stroke="#080808" stroke-opacity="0.1"/>
+  <rect x="314" y="122" width="58" height="9" rx="4.5" fill="#080808" fill-opacity="0.25"/>
+  <rect x="404" y="122" width="58" height="9" rx="4.5" fill="#080808" fill-opacity="0.25"/>
+  <rect x="494" y="122" width="50" height="9" rx="4.5" fill="#080808" fill-opacity="0.25"/>
+  <rect x="314" y="158" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <rect x="404" y="158" width="50" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <rect x="494" y="158" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <rect x="314" y="194" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.2"/>
+  <rect x="404" y="194" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.2"/>
+  <rect x="494" y="194" width="44" height="8" rx="4" fill="#080808" fill-opacity="0.2"/>
+  <rect x="314" y="230" width="50" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <rect x="404" y="230" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <rect x="494" y="230" width="52" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <rect x="314" y="266" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <rect x="404" y="266" width="44" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+  <rect x="494" y="266" width="58" height="8" rx="4" fill="#080808" fill-opacity="0.15"/>
+</svg>

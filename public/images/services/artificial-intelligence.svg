@@ -1,0 +1,35 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neural network node graph with a highlighted output node">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+  <g stroke="#080808" stroke-opacity="0.14" stroke-width="1.5">
+    <line x1="150" y1="140" x2="340" y2="140"/>
+    <line x1="150" y1="140" x2="340" y2="224"/>
+    <line x1="150" y1="140" x2="340" y2="308"/>
+    <line x1="150" y1="224" x2="340" y2="140"/>
+    <line x1="150" y1="224" x2="340" y2="224"/>
+    <line x1="150" y1="224" x2="340" y2="308"/>
+    <line x1="150" y1="308" x2="340" y2="140"/>
+    <line x1="150" y1="308" x2="340" y2="224"/>
+    <line x1="150" y1="308" x2="340" y2="308"/>
+  </g>
+  <g stroke="#080808" stroke-opacity="0.22" stroke-width="2">
+    <line x1="340" y1="140" x2="518" y2="224"/>
+    <line x1="340" y1="224" x2="518" y2="224"/>
+    <line x1="340" y1="308" x2="518" y2="224"/>
+  </g>
+  <g fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.2" stroke-width="1.5">
+    <circle cx="150" cy="140" r="16"/>
+    <circle cx="150" cy="224" r="16"/>
+    <circle cx="150" cy="308" r="16"/>
+    <circle cx="340" cy="140" r="16"/>
+    <circle cx="340" cy="224" r="16"/>
+    <circle cx="340" cy="308" r="16"/>
+  </g>
+  <circle cx="518" cy="224" r="22" fill="#D90000"/>
+  <path d="M518 206 L522 220 L536 224 L522 228 L518 242 L514 228 L500 224 L514 220 Z" fill="#FFFFFF"/>
+</svg>

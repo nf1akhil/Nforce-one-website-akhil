@@ -20,10 +20,9 @@ import { AccentMark } from "./icons";
  * of the placeholder. Nothing else changes.
  */
 
-// Real LinkedIn destination for both CTAs. Replace "#" with NForce One's actual
-// LinkedIn company URL to make the CTAs live (external-link attributes are then
-// applied automatically).
-const LINKEDIN_URL = "#";
+// Real LinkedIn destination for both CTAs (external-link attributes are applied
+// automatically).
+const LINKEDIN_URL = "https://www.linkedin.com/company/nforceone/";
 
 type CategoryKey = "ai" | "qe" | "se" | "industry";
 

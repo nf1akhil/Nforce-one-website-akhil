@@ -1,0 +1,56 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Large-scale data pipeline funneling sources into cluster shards">
+  <rect width="640" height="400" fill="#F5F5F5"/>
+  <rect x="40" y="36" width="560" height="328" rx="16" fill="#FFFFFF" stroke="#080808" stroke-opacity="0.08"/>
+  <circle cx="66" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="84" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <circle cx="102" cy="60" r="4.5" fill="#080808" fill-opacity="0.16"/>
+  <rect x="130" y="53" width="150" height="14" rx="7" fill="#080808" fill-opacity="0.06"/>
+  <line x1="40" y1="84" x2="600" y2="84" stroke="#080808" stroke-opacity="0.08"/>
+  <g stroke="#080808" stroke-opacity="0.12" stroke-width="1.4">
+    <line x1="80" y1="120" x2="300" y2="224"/>
+    <line x1="110" y1="150" x2="300" y2="224"/>
+    <line x1="70" y1="180" x2="300" y2="224"/>
+    <line x1="130" y1="200" x2="300" y2="224"/>
+    <line x1="95" y1="225" x2="300" y2="224"/>
+    <line x1="75" y1="255" x2="300" y2="224"/>
+    <line x1="120" y1="270" x2="300" y2="224"/>
+    <line x1="100" y1="300" x2="300" y2="224"/>
+    <line x1="140" y1="135" x2="300" y2="224"/>
+    <line x1="85" y1="290" x2="300" y2="224"/>
+  </g>
+  <g fill="#080808" fill-opacity="0.25">
+    <circle cx="80" cy="120" r="5"/>
+    <circle cx="110" cy="150" r="5"/>
+    <circle cx="70" cy="180" r="5"/>
+    <circle cx="130" cy="200" r="5"/>
+    <circle cx="95" cy="225" r="5"/>
+    <circle cx="75" cy="255" r="5"/>
+    <circle cx="120" cy="270" r="5"/>
+    <circle cx="100" cy="300" r="5"/>
+    <circle cx="140" cy="135" r="5"/>
+    <circle cx="85" cy="290" r="5"/>
+  </g>
+  <g stroke="#080808" stroke-opacity="0.22" stroke-width="2">
+    <line x1="316" y1="224" x2="398" y2="150"/>
+    <line x1="316" y1="224" x2="398" y2="224"/>
+    <line x1="316" y1="224" x2="398" y2="300"/>
+  </g>
+  <circle cx="300" cy="224" r="16" fill="#080808" fill-opacity="0.1" stroke="#080808" stroke-opacity="0.25" stroke-width="1.5"/>
+  <circle cx="300" cy="224" r="5" fill="#080808" fill-opacity="0.4"/>
+  <g>
+    <rect x="400" y="118" width="150" height="14" rx="5" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.12"/>
+    <rect x="400" y="136" width="150" height="14" rx="5" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.12"/>
+    <rect x="400" y="154" width="150" height="14" rx="5" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.12"/>
+  </g>
+  <g>
+    <rect x="400" y="196" width="150" height="14" rx="5" fill="#D90000"/>
+    <rect x="412" y="201" width="90" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.7"/>
+    <rect x="400" y="214" width="150" height="14" rx="5" fill="#D90000" fill-opacity="0.12" stroke="#D90000" stroke-opacity="0.25"/>
+    <rect x="400" y="232" width="150" height="14" rx="5" fill="#D90000" fill-opacity="0.12" stroke="#D90000" stroke-opacity="0.25"/>
+  </g>
+  <g>
+    <rect x="400" y="274" width="150" height="14" rx="5" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.12"/>
+    <rect x="400" y="292" width="150" height="14" rx="5" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.12"/>
+    <rect x="400" y="310" width="150" height="14" rx="5" fill="#080808" fill-opacity="0.08" stroke="#080808" stroke-opacity="0.12"/>
+  </g>
+</svg>
