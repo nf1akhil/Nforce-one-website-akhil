@@ -34,6 +34,14 @@ const OFFICES = [
   },
 ];
 
+/* Minimal proof points shown above the form in place of the address block.
+   Figures match the About page — honest, already-used numbers, no new claims. */
+const PROMO = [
+  { value: "20+", label: "Years of engineering" },
+  { value: "US + India", label: "Plano & Hyderabad" },
+  { value: "12+", label: "Services, AI to platforms" },
+] as const;
+
 /* Primary line, used in the submitted-state fallback message. */
 const PHONE_DISPLAY = "+91 9346934833";
 const PHONE_HREF = "tel:+919346934833";
@@ -230,32 +238,24 @@ export default function ContactView() {
             Book a <span className="text-accent">Free</span> Consultation now
           </h1>
 
-          <div className="mx-auto mt-9 grid max-w-[820px] gap-8 rounded-2xl bg-ink/[0.04] px-6 py-6 text-left ring-1 ring-ink/[0.05] sm:grid-cols-2 sm:px-10 sm:py-8">
-            {OFFICES.map((o) => (
-              <div key={o.city} className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
-                <div>
-                  <p className="text-[15px] font-bold tracking-[-0.01em] text-ink">
-                    {o.city}, <span className="text-ink/55">{o.region}</span>
+          <div className="mt-9 flex justify-center">
+            <div className="inline-flex flex-wrap items-stretch justify-center gap-x-10 gap-y-5 rounded-2xl bg-ink/[0.04] px-8 py-6 ring-1 ring-ink/[0.05] sm:gap-x-14 sm:px-12">
+              {PROMO.map((p, i) => (
+                <div
+                  key={p.label}
+                  className={`text-center ${
+                    i > 0 ? "sm:border-l sm:border-ink/10 sm:pl-10 md:pl-14" : ""
+                  }`}
+                >
+                  <p className="text-[clamp(1.6rem,3vw,2.3rem)] font-extrabold leading-none tracking-[-0.03em] text-ink">
+                    {p.value}
                   </p>
-                  <p className="mt-1 text-[13.5px] font-medium leading-[1.5] text-ink/55">
-                    {o.address}
+                  <p className="mt-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-ink/45">
+                    {p.label}
                   </p>
-                  <a
-                    href={`mailto:${o.email}`}
-                    className="mt-2 block text-[13.5px] font-semibold text-ink/70 transition-colors duration-200 hover:text-accent"
-                  >
-                    {o.email}
-                  </a>
-                  <a
-                    href={o.phoneHref}
-                    className="mt-0.5 block text-[14px] font-bold tracking-[-0.01em] text-ink transition-colors duration-200 hover:text-accent"
-                  >
-                    {o.phoneDisplay}
-                  </a>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
@@ -514,6 +514,35 @@ export default function ContactView() {
             </div>
           )}
         </motion.div>
+
+        {/* Offices — moved below the form so the proof points lead above it. */}
+        <div className="mx-auto mt-[clamp(2.5rem,6vh,4rem)] grid max-w-[860px] gap-8 rounded-2xl bg-ink/[0.04] px-6 py-6 text-left ring-1 ring-ink/[0.05] sm:grid-cols-2 sm:px-10 sm:py-8">
+          {OFFICES.map((o) => (
+            <div key={o.city} className="flex items-start gap-3">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
+              <div>
+                <p className="text-[15px] font-bold tracking-[-0.01em] text-ink">
+                  {o.city}, <span className="text-ink/55">{o.region}</span>
+                </p>
+                <p className="mt-1 text-[13.5px] font-medium leading-[1.5] text-ink/55">
+                  {o.address}
+                </p>
+                <a
+                  href={`mailto:${o.email}`}
+                  className="mt-2 block text-[13.5px] font-semibold text-ink/70 transition-colors duration-200 hover:text-accent"
+                >
+                  {o.email}
+                </a>
+                <a
+                  href={o.phoneHref}
+                  className="mt-0.5 block text-[14px] font-bold tracking-[-0.01em] text-ink transition-colors duration-200 hover:text-accent"
+                >
+                  {o.phoneDisplay}
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
 
       </div>
     </section>
