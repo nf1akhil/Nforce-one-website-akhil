@@ -6,11 +6,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "./reducedMotion";
 import { ArrowRight } from "lucide-react";
-import { AccentMark } from "./icons";
 import { SERVICES } from "./services";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const META = "NForce One Service";
 
 function Reveal({
   children,
@@ -109,12 +107,6 @@ export default function InnovationServices() {
                     <p className="mt-3 text-[clamp(0.95rem,1.05vw,1.05rem)] font-medium leading-[1.5] text-paper/60">
                       {s.short}
                     </p>
-                    <div className="mt-auto flex items-center gap-2 pt-6">
-                      <AccentMark className="h-2.5 w-2.5 shrink-0 text-accent" />
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.13em] text-paper/55">
-                        {META}
-                      </span>
-                    </div>
                   </div>
 
                   {/* Hover reveal — short description + open affordance */}

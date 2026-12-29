@@ -37,7 +37,7 @@ const SCENES = [...CULTURE, OFFICE] as const;
 const STATS = [
   { value: "20+", label: "Years of engineering experience" },
   { value: "US + India", label: "Delivery across Plano & Hyderabad" },
-  { value: "Telecom", label: "Deep OSS/BSS & network domain depth" },
+  { value: "12+", label: "Services across the software lifecycle" },
   { value: "Build + Test", label: "Engineering and Quality under one team" },
 ] as const;
 

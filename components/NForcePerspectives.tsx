@@ -319,8 +319,7 @@ export default function NForcePerspectives() {
                 />
               </Link>
               <Link
-                href={LINKEDIN_URL}
-                {...externalProps}
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3.5 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-ink/[0.04]"
               >
                 <Share2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />

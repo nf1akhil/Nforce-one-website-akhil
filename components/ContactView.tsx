@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "./reducedMotion";
-import { MapPin, Check, ArrowRight, ArrowLeft } from "lucide-react";
+import {
+  MapPin,
+  Check,
+  ArrowRight,
+  ArrowLeft,
+  Instagram,
+  Youtube,
+  Linkedin,
+} from "lucide-react";
 import { EASE } from "./Reveal";
 
 /* The contact options from the brief — the first question routes the enquiry to
@@ -38,6 +46,15 @@ const OFFICES = [
 /* Primary line, used in the submitted-state fallback message. */
 const PHONE_DISPLAY = "+91 9346934833";
 const PHONE_HREF = "tel:+919346934833";
+
+/* Every NForce One social channel — surfaced on the contact page so visitors
+   arriving from the "Follow Our Social Media" CTA land on all of them in one
+   place. Same accounts as the footer. */
+const SOCIALS = [
+  { label: "Instagram", href: "https://www.instagram.com/nforce_one/", icon: Instagram },
+  { label: "YouTube", href: "https://www.youtube.com/@socialmedia_NForceOne", icon: Youtube },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/nforceone/", icon: Linkedin },
+] as const;
 
 /* A distinct error red, separate from the brand red used for the primary action. */
 const ERROR_RED = "#d92d20";
@@ -516,6 +533,29 @@ export default function ContactView() {
           )}
         </motion.div>
 
+        {/* Follow us — all social channels, at the foot of the contact page. */}
+        <div className="mx-auto mt-[clamp(2.5rem,6vh,4rem)] flex max-w-[820px] flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
+            Follow us
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {SOCIALS.map((s) => {
+              const Icon = s.icon;
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-[13.5px] font-semibold text-ink/70 transition-colors duration-200 hover:border-accent hover:text-accent"
+                >
+                  <Icon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                  {s.label}
+                </a>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
