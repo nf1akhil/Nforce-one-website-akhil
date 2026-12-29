@@ -84,7 +84,7 @@ export default function ServiceView({ service }: { service: Service }) {
             <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-white ring-1 ring-white/10">
               <img
                 src={service.image}
-                alt={`${service.name} illustration`}
+                alt=""
                 className="h-full w-full object-cover"
               />
             </div>

@@ -38,15 +38,23 @@ export default function ServicesGrid() {
         <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => {
             const href = `/services/${s.slug}`;
+            const Icon = s.icon;
             const inner = (
               <>
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-ink/10 bg-white">
+                <div className="relative aspect-[16/10] overflow-hidden border-b border-ink/10 bg-graphite">
                   <img
                     src={s.image}
                     alt=""
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
                   />
+                  <span className="absolute bottom-4 left-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink shadow-[0_4px_14px_-4px_rgba(8,8,8,0.45)] ring-1 ring-ink/10 transition-colors duration-300 group-hover/card:bg-accent group-hover/card:text-paper group-focus-visible/card:bg-accent group-focus-visible/card:text-paper">
+                    <Icon
+                      className="h-5 w-5"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                  </span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">

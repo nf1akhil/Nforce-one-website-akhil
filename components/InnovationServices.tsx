@@ -3,7 +3,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { type ReactNode } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 import { ArrowRight } from "lucide-react";
 import { AccentMark } from "./icons";
 import { SERVICES } from "./services";

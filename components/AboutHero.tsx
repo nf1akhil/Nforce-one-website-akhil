@@ -4,13 +4,14 @@
 import {
   motion,
   useTransform,
-  useReducedMotion,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 import type { ReactNode, RefObject } from "react";
 import Image from "next/image";
 import { AccentMark } from "./icons";
-import ServiceOrbit from "./ServiceOrbit";
+import TechOrbit from "./TechOrbit";
+import { TechStatement } from "./TechStackBand";
 import { useIsMobile } from "./useIsMobile";
 
 /**
@@ -70,7 +71,7 @@ const EVOLUTION = {
  */
 
 const HAND_BASE =
-  "pointer-events-none absolute left-[-50%] top-[47%] w-[200%] max-w-none select-none mix-blend-darken will-change-transform sm:left-[-8%] sm:top-[52%] sm:w-[118%] lg:left-[0%] lg:top-[55%] lg:w-[104%]";
+  "pointer-events-none absolute left-[-50%] top-[47%] w-[200%] max-w-none select-none will-change-transform sm:left-[-8%] sm:top-[52%] sm:w-[118%] lg:left-[0%] lg:top-[55%] lg:w-[104%]";
 
 const CARD_SHELL =
   "group relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink/10 shadow-[0_18px_40px_-28px_rgba(8,8,8,0.6)]";
@@ -98,6 +99,10 @@ function EvolutionCopy() {
       <p className="mt-5 text-[clamp(1rem,1.2vw,1.18rem)] font-medium leading-[1.6] text-ink/70">
         {EVOLUTION.body}
       </p>
+      {/* From xl only, beside the orbit. Smaller screens get TechStackBand. */}
+      <div className="mt-8 hidden border-t border-ink/10 pt-7 xl:block">
+        <TechStatement />
+      </div>
     </div>
   );
 }
@@ -223,10 +228,10 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
                 {OFFICE.caption}
               </figcaption>
             </figure>
-            <div className="relative min-w-0">
+            <div className="min-w-0 xl:flex xl:items-center xl:justify-between xl:gap-8">
               <EvolutionCopy />
-              {/* Services orbit — left half of the ring, anchored to the right edge. */}
-              <ServiceOrbit className="pointer-events-none absolute right-0 top-1/2 hidden h-[clamp(420px,52vw,640px)] -translate-y-1/2 xl:block" />
+              {/* Tech stack orbit — left half of the ring, beside the copy. */}
+              <TechOrbit className="pointer-events-none hidden h-[clamp(420px,81vw-480px,640px)] xl:block" />
             </div>
           </div>
 
@@ -263,13 +268,12 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
           <div className="absolute inset-0 bg-paper" />
 
           <motion.img
-            src="/images/hands-visual.png"
+            src="/images/hands-cutout.webp"
             alt=""
             draggable={false}
             className={HAND_BASE}
             style={{
               clipPath: "inset(0 0 0 50%)",
-              filter: "saturate(0)",
               y: "-50%",
               x: handX,
               opacity: handOpacity,
@@ -383,9 +387,10 @@ export default function AboutHero({ sectionRef, progress }: AboutHeroProps) {
               <EvolutionCopy />
             </div>
           </div>
-          {/* Services orbit — the left half of the ring, bleeding off the screen's
-              right edge; names scroll up the visible arc as the ring turns. */}
-          <ServiceOrbit className="pointer-events-none absolute right-0 top-1/2 hidden h-[clamp(560px,86vh,920px)] -translate-y-1/2 xl:block" />
+          {/* Tech stack orbit — the left half of the ring, bleeding off the screen's
+              right edge; logos travel the visible arc as the ring turns. It is a flex
+              sibling of the copy; the vw cap leaves the copy room in narrow windows. */}
+          <TechOrbit className="pointer-events-none top-6 hidden h-[clamp(540px,min(86vh,81vw-480px),920px)] xl:block" />
         </motion.div>
 
         <span className="sr-only">

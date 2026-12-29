@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./reducedMotion";
 import { Quote } from "lucide-react";
 import { AccentMark } from "./icons";
 import Reveal, { EASE } from "./Reveal";

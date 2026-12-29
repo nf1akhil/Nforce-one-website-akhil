@@ -75,11 +75,12 @@ export default function Footer() {
           {/* Brand */}
           <div className="max-w-sm">
             <Image
-              src="/images/NForce-logo-transparent.png"
+              src="/images/logos/round-logo.png"
               alt="NForce One"
-              width={2048}
-              height={1466}
-              className="h-11 w-auto"
+              width={112}
+              height={112}
+              quality={95}
+              className="h-28 w-28"
             />
             <p className="mt-5 text-[14px] font-medium leading-[1.6] text-paper/60">
               We build, test and modernize AI-powered applications, digital
