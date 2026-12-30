@@ -44,15 +44,19 @@ type Post = {
    *  of the placeholder — a pure visual, no controls and no link. Takes
    *  precedence over `image`. */
   video?: string;
+  /** Tailwind object-position class for the cover-cropped video. The clips are
+   *  9:16 shown in a 4:5 frame, so top/bottom are cropped; defaults to centered.
+   *  Use `object-top` to reveal a subject sitting high in the frame. */
+  videoPosition?: string;
 };
 
 /* Content data, kept separate from the animation logic. Three columns; adjacent
    columns scroll in opposite directions.
 
-   The left column plays the three available muted video clips as a reel; the
-   middle and right columns show the post graphics. `topic`/`hook`/`category` are
-   retained only as the placeholder fallback — they do not render once
-   `video`/`image` is set. */
+   The left and right columns play muted video clips as a reel; the middle
+   column shows the post graphics. `topic`/`hook`/`category` are retained only
+   as the placeholder fallback — they do not render once `video`/`image` is
+   set. */
 const COLUMN_A: Post[] = [
   { topic: "Multimodal AI", hook: "", category: "ai", video: "/videos/perspectives/clip-1.mp4" },
   { topic: "AI inference", hook: "", category: "ai", video: "/videos/perspectives/clip-5.mp4" },
@@ -65,8 +69,9 @@ const COLUMN_B: Post[] = [
 ];
 
 const COLUMN_C: Post[] = [
-  { topic: "Perspective", hook: "", category: "ai", image: "/images/perspectives/knowing-one-skill-is-not-enough-3.jpg" },
-  { topic: "Perspective", hook: "", category: "industry", image: "/images/perspectives/knowing-one-skill-is-not-enough-4.jpg" },
+  { topic: "Flaky tests", hook: "", category: "qe", video: "/videos/perspectives/clip-7.mp4" },
+  { topic: "Careers", hook: "", category: "industry", video: "/videos/perspectives/clip-8.mp4" },
+  { topic: "Debugging", hook: "", category: "se", video: "/videos/perspectives/clip-9.mp4", videoPosition: "object-top" },
 ];
 
 /* Minimal line-art motifs, one per category, in the house ink + red palette.
@@ -157,7 +162,7 @@ function PostCard({ post }: { post: Post }) {
           playsInline
           preload="auto"
           disablePictureInPicture
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full object-cover ${post.videoPosition ?? ""}`}
         />
       </article>
     );

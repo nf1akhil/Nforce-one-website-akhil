@@ -31,10 +31,10 @@ export default function ContactCTA({ secondary }: ContactCTAProps) {
           quality or taking AI into production, tell us what you&rsquo;re trying
           to solve.
         </p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
           <Link
             href="/contact"
-            className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-accent px-6 py-3.5 text-[15px] font-bold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-600 hover:bg-accent-600"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-accent bg-accent px-6 py-3.5 text-[15px] font-bold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-600 hover:bg-accent-600 sm:w-auto"
           >
             Talk to Our Team
             <ArrowRight
@@ -45,7 +45,7 @@ export default function ContactCTA({ secondary }: ContactCTAProps) {
           {secondary && (
             <Link
               href={secondary.href}
-              className="inline-flex items-center justify-center rounded-full border border-ink/20 px-6 py-3.5 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-ink/[0.04]"
+              className="inline-flex w-full items-center justify-center rounded-full border border-ink/20 px-6 py-3.5 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-ink/[0.04] sm:w-auto"
             >
               {secondary.label}
             </Link>
