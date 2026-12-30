@@ -65,8 +65,8 @@ const EVOLUTION: Phase[] = [
 type Scene = { src: string; caption: string; position?: string };
 const TEAM: Scene[] = [
   { src: "/images/team/nforceone-team-office.jpg", caption: "At the office" },
-  // Shift the crop left so all three people stay in frame in the 4:5 card.
-  { src: "/images/team/team-collaboration.jpg", caption: "Engineers collaborating", position: "left" },
+  // Keep all three people in frame in the 4:5 card, nudged slightly right of the left edge.
+  { src: "/images/team/team-collaboration.jpg", caption: "Engineers collaborating", position: "20% center" },
   { src: "/images/team/team-support-operations-wide.jpg", caption: "Support & operations" },
   { src: "/images/team/team-workstations.jpg", caption: "Engineering workstations" },
 ];
