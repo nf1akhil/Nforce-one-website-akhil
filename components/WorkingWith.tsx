@@ -19,10 +19,10 @@ type Client = {
  * instead — nothing else changes.
  */
 const CLIENTS: Client[] = [
-  { name: "Fidium", image: "/images/client-logos/fidium-logo.svg" },
-  { name: "Metronet", image: "/images/client-logos/metronet-logo-transparent.svg" },
-  { name: "Modozo", image: "/images/client-logos/modozo-logo.svg" },
-  { name: "ked's", image: "/images/client-logos/keds-ice-cream-logo.png" },
+  { name: "Client 01" },
+  { name: "Client 02" },
+  { name: "Client 03" },
+  { name: "Client 04" },
 ];
 
 function LogoCard({ client }: { client: Client }) {

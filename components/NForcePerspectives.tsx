@@ -49,26 +49,24 @@ type Post = {
 /* Content data, kept separate from the animation logic. Three columns; adjacent
    columns scroll in opposite directions.
 
-   Per the brief: columns 1 and 3 play short muted video clips, the middle column
-   shows the post graphics. `topic`/`hook`/`category` are retained only as the
-   placeholder fallback — they do not render once `video`/`image` is set. */
+   The left column plays the three available muted video clips as a reel; the
+   middle and right columns show the post graphics. `topic`/`hook`/`category` are
+   retained only as the placeholder fallback — they do not render once
+   `video`/`image` is set. */
 const COLUMN_A: Post[] = [
   { topic: "Multimodal AI", hook: "", category: "ai", video: "/videos/perspectives/clip-1.mp4" },
-  { topic: "On the ground", hook: "", category: "industry", video: "/videos/perspectives/clip-3.mp4" },
   { topic: "AI inference", hook: "", category: "ai", video: "/videos/perspectives/clip-5.mp4" },
+  { topic: "Code quiz", hook: "", category: "se", video: "/videos/perspectives/clip-6.mp4" },
 ];
 
 const COLUMN_B: Post[] = [
   { topic: "Evals", hook: "", category: "qe", image: "/images/perspectives/knowing-one-skill-is-not-enough-1.jpg" },
   { topic: "Skills", hook: "", category: "se", image: "/images/perspectives/knowing-one-skill-is-not-enough-2.jpg" },
-  { topic: "Perspective", hook: "", category: "ai", image: "/images/perspectives/knowing-one-skill-is-not-enough-3.jpg" },
-  { topic: "Perspective", hook: "", category: "industry", image: "/images/perspectives/knowing-one-skill-is-not-enough-4.jpg" },
 ];
 
 const COLUMN_C: Post[] = [
-  { topic: "Support, reimagined", hook: "", category: "ai", video: "/videos/perspectives/clip-2.mp4" },
-  { topic: "Quality, inspected", hook: "", category: "qe", video: "/videos/perspectives/clip-4.mp4" },
-  { topic: "Code quiz", hook: "", category: "se", video: "/videos/perspectives/clip-6.mp4" },
+  { topic: "Perspective", hook: "", category: "ai", image: "/images/perspectives/knowing-one-skill-is-not-enough-3.jpg" },
+  { topic: "Perspective", hook: "", category: "industry", image: "/images/perspectives/knowing-one-skill-is-not-enough-4.jpg" },
 ];
 
 /* Minimal line-art motifs, one per category, in the house ink + red palette.
@@ -319,8 +317,7 @@ export default function NForcePerspectives() {
                 />
               </Link>
               <Link
-                href={LINKEDIN_URL}
-                {...externalProps}
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3.5 text-[15px] font-bold text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-ink/[0.04]"
               >
                 <Share2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -339,11 +336,11 @@ export default function NForcePerspectives() {
             className="relative h-[460px] overflow-hidden sm:h-[560px] lg:h-[clamp(600px,72vh,780px)]"
           >
             <div className="grid h-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-              {/* Column 1 — up, moderate */}
+              {/* Column 1 — video reel, up, moderate */}
               <MarqueeColumn posts={COLUMN_A} direction="up" duration={28} />
-              {/* Column 2 — down, slower */}
+              {/* Column 2 — post graphics, down, slower */}
               <MarqueeColumn posts={COLUMN_B} direction="down" duration={36} />
-              {/* Column 3 — up, different speed (hidden on mobile for a calmer, 2-column wall) */}
+              {/* Column 3 — post graphics, up, different speed (hidden on mobile for a calmer, 2-column wall) */}
               <MarqueeColumn
                 posts={COLUMN_C}
                 direction="up"
